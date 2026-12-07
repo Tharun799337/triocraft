@@ -1,12 +1,15 @@
 import React from 'react';
 import { FloatingNavbar } from '../components/FloatingNavbar';
 import { LuxuryHero } from '../components/LuxuryHero';
-import { QuickOffers } from '../components/QuickOffers';
-import { AboutSection } from '../components/AboutSection';
+import { BuildPromoteSection } from '../components/BuildPromoteSection';
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { AgencyServices } from '../components/AgencyServices';
-import { HowWeDoIt } from '../components/HowWeDoIt';
+import { PricingSection } from '../components/PricingSection';
 import { AgencyTestimonials } from '../components/AgencyTestimonials';
+import { WhyTrioCraftStrip } from '../components/WhyTrioCraftStrip';
+import { FreeAuditSection } from '../components/FreeAuditSection';
+import { RiskFreeStrip } from '../components/RiskFreeStrip';
+import { FreeMockupSection } from '../components/FreeMockupSection';
 import { AgencyFAQ } from '../components/AgencyFAQ';
 import { AgencyContact } from '../components/AgencyContact';
 import { Footer } from '../components/Footer';
@@ -60,26 +63,35 @@ export const HomePage: React.FC = () => {
 
       {/* Main Agency Viewport */}
       <main className="w-full flex flex-col items-center">
-        {/* Split Hero with 3D Developer & Outline Typography */}
+        {/* 1. Hero */}
         <LuxuryHero />
 
-        {/* Quick Offers 4-card strip */}
-        <QuickOffers />
+        {/* 2. Build + Promote */}
+        <BuildPromoteSection />
 
-        {/* About Trio Craft Section */}
-        <AboutSection />
-
-        {/* Featured Projects Showcase (Replaces Clients with High Quality Visuals) */}
-        <ProjectShowcase />
-
-        {/* Comprehensive Capabilities & Agency Services */}
+        {/* 3. Services */}
         <AgencyServices />
 
-        {/* 4-Phase Agency Workflow: How We Do It */}
-        <HowWeDoIt />
+        {/* 4. Pricing */}
+        <PricingSection />
 
-        {/* Client Success Stories & Reviews */}
+        {/* 5. Projects */}
+        <ProjectShowcase />
+
+        {/* 6. Testimonials */}
         <AgencyTestimonials />
+
+        {/* 7. Why TrioCraft strip */}
+        <WhyTrioCraftStrip />
+
+        {/* Free Website Audit Lead Magnet */}
+        <FreeAuditSection />
+
+        {/* Work With Us, Risk-Free */}
+        <RiskFreeStrip />
+
+        {/* Free Mockup Offer (off by default via ENABLE_FREE_MOCKUP_OFFER) */}
+        <FreeMockupSection />
 
         {/* Frequently Asked Questions */}
         <AgencyFAQ />

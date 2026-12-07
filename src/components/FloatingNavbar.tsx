@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site';
 import {
   Menu,
   X,
   ChevronDown,
   ArrowRight,
+  Phone,
   TrendingUp,
   Megaphone,
   Globe,
@@ -446,14 +448,22 @@ export const FloatingNavbar: React.FC = () => {
           </NavLink>
         </nav>
 
-        {/* Right CTA Button */}
-        <div className="hidden sm:flex items-center gap-4">
+        {/* Right CTA Button & Click-to-Call */}
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href={`tel:${SITE_PHONE_TEL}`}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-amber-600 transition-colors px-2 py-1.5 rounded-lg"
+            title={`Call ${SITE_PHONE_DISPLAY}`}
+          >
+            <Phone className="w-3.5 h-3.5 text-amber-600" />
+            <span className="hidden xl:inline">{SITE_PHONE_DISPLAY}</span>
+          </a>
           <Link
             to="/contact"
             onClick={closeAll}
             className="btn-raiseup-gold px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
           >
-            <span>Get Started</span>
+            <span>Get a Free Quote</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -465,7 +475,7 @@ export const FloatingNavbar: React.FC = () => {
             onClick={closeAll}
             className="btn-raiseup-gold px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center"
           >
-            Get Started
+            Get a Free Quote
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

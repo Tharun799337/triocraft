@@ -14,6 +14,7 @@ import confetti from 'canvas-confetti';
 interface FormData {
   name: string;
   email: string;
+  phone: string;
   company: string;
   service: string;
   budget: string;
@@ -27,17 +28,28 @@ interface FormErrors {
   message?: string;
 }
 
+const RUPEE_BUDGET_OPTIONS = [
+  'Under ₹25,000',
+  '₹25,000 – ₹75,000',
+  '₹75,000 – ₹2,00,000',
+  '₹2,00,000+',
+  'Not sure yet — need consultation',
+];
+
 export const ContactForm: React.FC = () => {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service') || '';
+  const budgetParam = searchParams.get('budget') || 'Not sure yet — need consultation';
+  const messageParam = searchParams.get('message') || '';
 
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
+    phone: '',
     company: '',
     service: serviceParam,
-    budget: '$500 - $1,500',
-    message: ''
+    budget: budgetParam,
+    message: messageParam,
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -184,7 +196,7 @@ export const ContactForm: React.FC = () => {
   const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
     `Project Enquiry: ${getSelectedServiceTitle()}`
   )}&body=${encodeURIComponent(
-    `Hi TrioCraft Team,\n\nName: ${formData.name}\nCompany: ${formData.company || 'N/A'}\nEmail: ${formData.email}\nService: ${getSelectedServiceTitle()}\nBudget: ${formData.budget}\n\nProject Details:\n${formData.message}\n`
+    `Hi TrioCraft Team,\n\nName: ${formData.name}\nPhone / WhatsApp: ${formData.phone || 'N/A'}\nEmail: ${formData.email}\nService: ${getSelectedServiceTitle()}\n\nProject Details:\n${formData.message}\n`
   )}`;
 
   return (
@@ -200,9 +212,17 @@ export const ContactForm: React.FC = () => {
               Enquiry Prepared Successfully!
             </h3>
             {endpointConfigured ? (
-              <p className="text-[#5B5D7A] text-sm max-w-md mx-auto leading-relaxed">
-                Thank you, <strong className="text-[#25263A]">{formData.name}</strong>. Your message has been sent directly to our inbox. We will review your requirements and respond within 24 hours.
-              </p>
+              <>
+                <p className="text-[#5B5D7A] text-sm max-w-md mx-auto leading-relaxed">
+                  Thank you, <strong className="text-[#25263A]">{formData.name}</strong>. We reply within 2 hours, 7 days a week.
+                </p>
+                <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-[#475569] space-y-1.5">
+                  <div className="font-bold text-[#1a1f22] uppercase tracking-wider font-mono text-[11px]">What happens next:</div>
+                  <div>1. We review your details and reply within 2 hours</div>
+                  <div>2. Free consultation call to align on goals</div>
+                  <div>3. Clear fixed quote &amp; delivery timeline</div>
+                </div>
+              </>
             ) : (
               <div className="space-y-4 max-w-md mx-auto text-left">
                 <p className="text-[#5B5D7A] text-sm leading-relaxed">
@@ -232,9 +252,10 @@ export const ContactForm: React.FC = () => {
               setFormData({
                 name: '',
                 email: '',
+                phone: '',
                 company: '',
                 service: '',
-                budget: '$500 - $1,500',
+                budget: 'Not sure yet — need consultation',
                 message: ''
               });
             }}
@@ -320,18 +341,18 @@ export const ContactForm: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {/* Company (Optional) */}
+            {/* Phone / WhatsApp */}
             <div>
-              <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-                Company / Organization <span className="text-[#8E90A6] text-[11px] font-normal">(Optional)</span>
+              <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
+                Phone / WhatsApp
               </label>
               <input
-                id="company"
-                name="company"
-                type="text"
-                value={formData.company}
+                id="phone"
+                name="phone"
+                type="tel"
+                value={formData.phone}
                 onChange={handleChange}
-                placeholder="e.g. Acme Studio"
+                placeholder="Your WhatsApp number"
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
               />
             </div>
@@ -370,30 +391,48 @@ export const ContactForm: React.FC = () => {
             </div>
           </div>
 
-          {/* Budget Range */}
-          <div>
-            <label htmlFor="budget" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-              Estimated Budget <span className="text-[#8E90A6] text-[11px] font-normal">(Optional)</span>
-            </label>
-            <select
-              id="budget"
-              name="budget"
-              value={formData.budget}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl bg-slate-50 text-[#25263A] text-sm border border-slate-200 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
-            >
-              <option value="< $500">&lt; $500 (Small Task / Prototype)</option>
-              <option value="$500 - $1,500">$500 - $1,500 (Standard MVP / Landing Page)</option>
-              <option value="$1,500 - $3,000">$1,500 - $3,000 (Full-Stack Web App / Custom RAG)</option>
-              <option value="$3,000+">$3,000+ (End-to-End Enterprise Solution)</option>
-              <option value="Flexible / Need Advice">Flexible / Need Consultation</option>
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* Company (Optional) */}
+            <div>
+              <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
+                Company <span className="text-[#8E90A6] text-[11px] font-normal">(Optional)</span>
+              </label>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                value={formData.company}
+                onChange={handleChange}
+                placeholder="Your business or brand name"
+                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
+              />
+            </div>
+
+            {/* Estimated Budget (INR) */}
+            <div>
+              <label htmlFor="budget" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
+                Estimated Budget (₹)
+              </label>
+              <select
+                id="budget"
+                name="budget"
+                value={formData.budget}
+                onChange={handleChange}
+                className="w-full px-4 py-3 rounded-xl bg-slate-50 text-[#25263A] text-sm border border-slate-200 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
+              >
+                {RUPEE_BUDGET_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          {/* Project Description */}
+          {/* Project Details */}
           <div>
             <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-              Project Description <span className="text-indigo-600">*</span>
+              Project Details <span className="text-indigo-600">*</span>
             </label>
             <textarea
               id="message"
@@ -427,11 +466,11 @@ export const ContactForm: React.FC = () => {
             icon={Send}
             className="w-full"
           >
-            Send Project Enquiry
+            Get Free Consultation &amp; Quote
           </Button>
 
           <p className="text-center text-xs text-[#5B5D7A] font-mono">
-            ⚡ Quick turnaround • 24-hour response guarantee • 100% confidential
+            We reply within 2 hours, 7 days a week.
           </p>
         </form>
       )}

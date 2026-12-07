@@ -1,4 +1,5 @@
 import type { SkillGroup, ValueItem, ProcessStep } from '../types';
+import { SITE_EMAIL, SITE_LINKEDIN } from '../config/site';
 
 export const PROFILE = {
   name: "TrioCraft",
@@ -9,8 +10,8 @@ export const PROFILE = {
   subheadline: 
     "Helping startups, founders, and growing businesses turn ideas into high-performing web platforms, intelligent RAG systems, AI agents, and workflow automations that scale.",
   location: "India (Serving Global Clients)",
-  email: import.meta.env.VITE_CONTACT_EMAIL || "trioocraaft@gmail.com",
-  linkedin: import.meta.env.VITE_LINKEDIN_URL || "https://linkedin.com/in/tharun-dev",
+  email: import.meta.env.VITE_CONTACT_EMAIL || SITE_EMAIL,
+  linkedin: import.meta.env.VITE_LINKEDIN_URL || SITE_LINKEDIN,
   bioIntro: 
     "I am a full-stack engineer and AI developer focused on creating reliable digital products. From high-converting corporate web applications to custom generative AI pipelines and browser extensions, I build technology that solves operational bottlenecks.",
   bioDetailed: [

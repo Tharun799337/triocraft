@@ -4,6 +4,16 @@ import { TrendingUp, Users, Globe, Building2, Bot, Video, ArrowRight, Check } fr
 
 const agencyServices = [
   {
+    id: 'web-development',
+    title: 'Website & Web App Development',
+    subtitle: 'Custom Modern Web Engineering',
+    desc: 'Fast, secure, responsive web applications built with modern React 19, Next.js, and Node.js. Optimized for 98+ Lighthouse scores and maximum conversion.',
+    deliverables: ['Full-Stack React & Next.js Architecture', 'Festival & Community Puja Portals', 'SaaS Recurring Revenue Dashboards', 'Sub-second Page Load Speeds'],
+    icon: Globe,
+    badgeColor: 'bg-blue-100 text-blue-800',
+    iconColor: 'text-blue-600',
+  },
+  {
     id: 'digital-marketing',
     title: 'Digital Marketing & SEO',
     subtitle: '360° Data-Driven Lead Generation',
@@ -24,14 +34,14 @@ const agencyServices = [
     iconColor: 'text-rose-600',
   },
   {
-    id: 'web-development',
-    title: 'Website & Web App Development',
-    subtitle: 'Custom Modern Web Engineering',
-    desc: 'Fast, secure, responsive web applications built with modern React 19, Next.js, and Node.js. Optimized for 98+ Lighthouse scores and maximum conversion.',
-    deliverables: ['Full-Stack React & Next.js Architecture', 'Festival & Community Puja Portals', 'SaaS Recurring Revenue Dashboards', 'Sub-second Page Load Speeds'],
-    icon: Globe,
-    badgeColor: 'bg-blue-100 text-blue-800',
-    iconColor: 'text-blue-600',
+    id: 'ai-chatbots',
+    title: 'Real-Time AI & Chatbots',
+    subtitle: '24/7 Intelligent Automation',
+    desc: 'Deploy autonomous conversational agents trained on clinical protocols and company knowledge. Handles patient triage, customer queries, and instant booking.',
+    deliverables: ['Streaming WebSocket Conversational AI', 'Symptom Triage & Emergency Red Flags', 'WhatsApp & Web Widget Embeds', 'EHR & CRM Database Integrations'],
+    icon: Bot,
+    badgeColor: 'bg-purple-100 text-purple-800',
+    iconColor: 'text-purple-600',
   },
   {
     id: 'hospital-systems',
@@ -42,16 +52,6 @@ const agencyServices = [
     icon: Building2,
     badgeColor: 'bg-emerald-100 text-emerald-800',
     iconColor: 'text-emerald-600',
-  },
-  {
-    id: 'ai-chatbots',
-    title: 'Real-Time AI & Chatbots',
-    subtitle: '24/7 Intelligent Automation',
-    desc: 'Deploy autonomous conversational agents trained on clinical protocols and company knowledge. Handles patient triage, customer queries, and instant booking.',
-    deliverables: ['Streaming WebSocket Conversational AI', 'Symptom Triage & Emergency Red Flags', 'WhatsApp & Web Widget Embeds', 'EHR & CRM Database Integrations'],
-    icon: Bot,
-    badgeColor: 'bg-purple-100 text-purple-800',
-    iconColor: 'text-purple-600',
   },
   {
     id: 'video-design',
@@ -127,7 +127,7 @@ export const AgencyServices: React.FC = () => {
                   to="/contact"
                   className="w-full py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 bg-slate-50 hover:bg-[#32C8BF] hover:text-white text-[#1a1f22] border border-slate-200 transition-all cursor-pointer group-hover:border-[#32C8BF]"
                 >
-                  <span>Request Proposal</span>
+                  <span>Get a Free Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

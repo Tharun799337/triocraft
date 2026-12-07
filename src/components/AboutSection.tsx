@@ -100,7 +100,7 @@ export const AboutSection: React.FC = () => {
                 to="/contact"
                 className="btn-raiseup-gold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider font-bold inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>Work With Us</span>
+                <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

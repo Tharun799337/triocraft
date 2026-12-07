@@ -7,6 +7,13 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
+import { BlogPostPage } from './pages/BlogPostPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { TermsPage } from './pages/TermsPage';
+import { RestaurantWebsitesPage } from './pages/RestaurantWebsitesPage';
+import { PujaPortalsPage } from './pages/PujaPortalsPage';
+import { ClinicWebsitesPage } from './pages/ClinicWebsitesPage';
+import { EstimatePage } from './pages/EstimatePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminPage } from './pages/AdminPage';
 
@@ -23,6 +30,13 @@ export function App() {
           <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="blog" element={<BlogPage />} />
+          <Route path="blog/:slug" element={<BlogPostPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="restaurant-websites" element={<RestaurantWebsitesPage />} />
+          <Route path="puja-portals" element={<PujaPortalsPage />} />
+          <Route path="clinic-websites" element={<ClinicWebsitesPage />} />
+          <Route path="estimate" element={<EstimatePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

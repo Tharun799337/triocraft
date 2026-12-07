@@ -83,7 +83,7 @@ export const ServicesSection: React.FC = () => {
                     href="#terminal"
                     className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-white/5 hover:bg-amber-500/15 text-xs font-mono text-slate-300 hover:text-amber-300 transition-colors cursor-pointer border border-white/5 hover:border-amber-500/30"
                   >
-                    <span>Request Proposal</span>
+                    <span>Get a Free Quote</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>

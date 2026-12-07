@@ -20,7 +20,7 @@ export const ProjectDetailPage: React.FC = () => {
   if (!project) {
     return (
       <div className="py-24 text-center max-w-md mx-auto px-4">
-        <h2 className="text-2xl font-bold text-white mb-4">Project Not Found</h2>
+        <h2 className="text-2xl font-bold text-[#1a1f22] mb-4">Project Not Found</h2>
         <p className="text-slate-400 text-sm mb-6">
           The requested project case study could not be located.
         </p>
@@ -47,7 +47,7 @@ export const ProjectDetailPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-400 transition-colors group"
+              className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-cyan-400 transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               <span>Back to all projects</span>
@@ -64,16 +64,16 @@ export const ProjectDetailPage: React.FC = () => {
               <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-cyan-300">
                 {project.status}
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-slate-600 font-mono">
                 Engineered by Vijay
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1a1f22] tracking-tight leading-tight">
               {project.title}
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
+            <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
               {project.overview}
             </p>
           </div>
@@ -117,7 +117,7 @@ export const ProjectDetailPage: React.FC = () => {
                 <AlertTriangle className="w-5 h-5" />
                 <h3>The Business &amp; Technical Problem</h3>
               </div>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
                 {project.problemSolved}
               </p>
             </div>
@@ -128,7 +128,7 @@ export const ProjectDetailPage: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5" />
                 <h3>The Engineering Solution</h3>
               </div>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
                 {project.solutionImplemented}
               </p>
             </div>
@@ -136,12 +136,12 @@ export const ProjectDetailPage: React.FC = () => {
 
           {/* Architecture Pipeline Note */}
           {project.architectureNote && (
-            <div className="rounded-2xl glass-card p-6 sm:p-8 border border-cyan-500/30">
-              <div className="flex items-center gap-2.5 text-cyan-400 font-bold text-base mb-3">
+            <div className="rounded-2xl glass-card p-6 sm:p-8 border border-slate-200">
+              <div className="flex items-center gap-2.5 text-teal-700 font-bold text-base mb-3">
                 <Layers className="w-5 h-5" />
                 <h3>System Architecture &amp; Data Flow</h3>
               </div>
-              <div className="p-4 rounded-xl bg-slate-950 font-mono text-xs sm:text-sm text-cyan-300 border border-slate-800 leading-relaxed overflow-x-auto">
+              <div className="p-4 rounded-xl bg-[#FAF7F2] font-mono text-xs sm:text-sm text-[#1a1f22] border border-slate-200 leading-relaxed overflow-x-auto">
                 {project.architectureNote}
               </div>
             </div>
@@ -149,15 +149,15 @@ export const ProjectDetailPage: React.FC = () => {
 
           {/* Key Features Implemented */}
           <div className="rounded-2xl glass-card p-6 sm:p-8 border border-slate-800 space-y-4">
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold text-[#1a1f22] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               Key Features &amp; Capabilities
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {project.keyFeatures.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span className="text-xs sm:text-sm text-slate-200 leading-normal">{feature}</span>
+                <li key={idx} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF7F2] border border-slate-200">
+                  <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-[#1a1f22] font-medium leading-normal">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -165,7 +165,7 @@ export const ProjectDetailPage: React.FC = () => {
 
           {/* Implementation Challenges & Solutions */}
           <div className="rounded-2xl glass-card p-6 sm:p-8 border border-slate-800 space-y-6">
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold text-[#1a1f22] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-purple-400" />
               Technical Challenges Overcome
             </h3>
@@ -196,7 +196,7 @@ export const ProjectDetailPage: React.FC = () => {
               </p>
             </div>
             <Link to="/contact" className="shrink-0">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" className="text-white border-white/40 hover:bg-white/10">
                 Request Code Walkthrough
               </Button>
             </Link>
@@ -204,10 +204,10 @@ export const ProjectDetailPage: React.FC = () => {
 
           {/* Bottom Project Conversion CTA */}
           <div className="p-8 sm:p-12 rounded-3xl glass-card border border-cyan-500/40 text-center space-y-6 bg-gradient-to-b from-cyan-950/20 to-transparent">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1a1f22]">
               Interested in implementing a solution like this for your company?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 max-w-xl mx-auto leading-relaxed">
               I can build a custom variation tailored to your exact data models, workflow rules, and branding. Let's discuss your timeline and technical scope.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

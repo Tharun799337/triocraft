@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { FloatingNavbar } from '../components/FloatingNavbar';
 import { Footer } from '../components/Footer';
 import { ScrollToTop } from '../components/ScrollToTop';
+import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
+import { MobileStickyBar } from '../components/MobileStickyBar';
+
+const TrioCraftChatbot = React.lazy(() =>
+  import('../components/TrioCraftChatbot').then((m) => ({ default: m.TrioCraftChatbot }))
+);
 
 export const RootLayout: React.FC = () => {
   const location = useLocation();
@@ -22,6 +28,11 @@ export const RootLayout: React.FC = () => {
           <Footer />
         </>
       )}
+      <Suspense fallback={null}>
+        <TrioCraftChatbot />
+      </Suspense>
+      <FloatingWhatsApp />
+      <MobileStickyBar />
     </div>
   );
 };

@@ -130,7 +130,7 @@ export const CyberTerminal: React.FC = () => {
           {dispatched && (
             <div className="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono text-center flex items-center justify-center gap-2 animate-in fade-in">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>Transmission dispatched successfully! The Trio Craft team will respond within 24 hours.</span>
+              <span>Transmission dispatched successfully! The Trio Craft team will respond within 2 hours.</span>
             </div>
           )}
 

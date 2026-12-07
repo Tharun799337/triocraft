@@ -18,22 +18,27 @@ export const LuxuryHero: React.FC = () => {
           {/* Left Column: Bold Typography & Action Module (Raiseup Style) */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             
-            {/* Welcome Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/90 text-amber-800 text-xs font-mono font-bold tracking-wider uppercase mb-5 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>WELCOME TO TRIO CRAFT STUDIO</span>
+            {/* Availability & Welcome Tag */}
+            <div className="flex flex-wrap items-center gap-2 mb-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Currently accepting new projects</span>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/90 text-amber-800 text-xs font-mono font-bold tracking-wider uppercase shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <span>WELCOME TO TRIO CRAFT STUDIO</span>
+              </div>
             </div>
 
-            {/* Giant Headline with Solid + Outline Effect */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-[#1a1f22] leading-[1.06]">
-              GROW YOUR <br />
-              <span className="text-[#991B1B]">BUSINESS</span> <br />
-              <span className="text-outline-crimson tracking-wider">DIGITALLY</span>
+            {/* Giant Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#1a1f22] leading-[1.08]">
+              We Build Websites That{' '}
+              <span className="text-[#991B1B]">Bring You Customers.</span>
             </h1>
 
             {/* Subtitle Value Proposition */}
             <p className="mt-6 text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl">
-              From high-traffic web applications, festival puja platforms, and revenue tracking engines to hospital management systems, viral influencer marketing, and 24/7 real-time AI chatbots.
+              TrioCraft is a Hyderabad design &amp; development studio. We build your website — and our promotion team brings your first customers to it.
             </p>
 
             {/* Action Buttons */}
@@ -42,7 +47,7 @@ export const LuxuryHero: React.FC = () => {
                 to="/contact"
                 className="btn-raiseup-gold px-8 py-4 rounded-full text-sm uppercase tracking-wider font-bold inline-flex items-center gap-2.5 cursor-pointer"
               >
-                <span>Get Started</span>
+                <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -50,7 +55,7 @@ export const LuxuryHero: React.FC = () => {
                 to="/projects"
                 className="px-7 py-4 rounded-full bg-white hover:bg-slate-50 text-[#1a1f22] border border-slate-300 font-bold text-sm shadow-sm hover:border-amber-400 transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Explore Projects</span>
+                <span>See Our Work</span>
               </Link>
             </div>
 

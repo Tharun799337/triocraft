@@ -154,22 +154,18 @@ export const AboutPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {SKILL_GROUPS.map((group, idx) => (
                 <div key={idx} className="rounded-2xl glass-card p-8 bg-white/95 border border-slate-200 shadow-card-3d">
-                  <h3 className="text-xl font-bold font-display text-[#25263A] mb-6 flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                  <h3 className="text-xl font-bold font-display text-[#1a1f22] mb-6 flex items-center gap-2.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-teal-600" />
                     {group.category}
                   </h3>
                   <div className="grid grid-cols-2 gap-3">
                     {group.skills.map((skill, sIdx) => (
                       <div
                         key={sIdx}
-                        className={`p-3 rounded-xl border flex items-center gap-2 ${
-                          skill.highlight
-                            ? 'bg-indigo-50 border-indigo-200 text-indigo-700 font-semibold'
-                            : 'bg-slate-50 border-slate-200 text-[#5B5D7A]'
-                        }`}
+                        className="p-3 rounded-xl border bg-[#FAF7F2] border-slate-200 text-[#1a1f22] flex items-center gap-2"
                       >
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 ${skill.highlight ? 'text-indigo-600' : 'text-slate-400'}`} />
-                        <span className="text-xs font-mono">{skill.name}</span>
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-teal-600" />
+                        <span className="text-xs font-mono font-medium">{skill.name}</span>
                       </div>
                     ))}
                   </div>
@@ -232,6 +228,34 @@ export const AboutPage: React.FC = () => {
             </div>
           </section>
 
+          {/* Team Section */}
+          <section className="py-12 border-t border-slate-200">
+            <SectionHeading
+              badge="Our Team"
+              title="Meet the"
+              highlight="Builders"
+              description="The team behind TrioCraft's engineering, design, and promotion."
+              align="center"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {[1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl glass-card p-6 bg-white/95 border border-slate-200 text-center shadow-card-3d space-y-3"
+                >
+                  <div className="w-20 h-20 mx-auto rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-mono text-slate-400">
+                    [TO FILL]
+                  </div>
+                  <h4 className="text-base font-bold font-display text-[#25263A]">
+                    Team Member {idx} [TO FILL]
+                  </h4>
+                  <p className="text-xs font-mono text-[#5B5D7A]">Role [TO FILL]</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* Bottom CTA */}
           <section className="p-8 sm:p-12 rounded-3xl glass-card bg-white/95 border border-slate-200 text-center space-y-6 shadow-card-3d">
             <h3 className="text-2xl sm:text-3xl font-extrabold font-display text-[#25263A]">
@@ -243,7 +267,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link to="/contact">
                 <Button variant="primary" size="lg" icon={Sparkles}>
-                  Start a Conversation
+                  Get a Free Quote
                 </Button>
               </Link>
               <a href={`mailto:${PROFILE.email}`}>

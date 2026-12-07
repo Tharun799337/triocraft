@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Star, Quote, PenLine, CheckCircle2, MessageSquareQuote, Send, Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Star, Quote, CheckCircle2, MessageSquareQuote, Send, Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Review {
@@ -302,20 +302,6 @@ export const AgencyTestimonials: React.FC = () => {
               </span>
             </button>
 
-            <button
-              onClick={() => setActiveTab('write')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                activeTab === 'write'
-                  ? 'bg-white text-[#1a1f22] shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <PenLine className="w-4 h-4 text-amber-600" />
-              <span>Leave a Review</span>
-              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-emerald-100 text-emerald-800 uppercase font-semibold">
-                Live
-              </span>
-            </button>
           </div>
         </div>
 
@@ -372,13 +358,6 @@ export const AgencyTestimonials: React.FC = () => {
                   Share your experience with our engineering and marketing team.
                 </p>
               </div>
-              <button
-                onClick={() => setActiveTab('write')}
-                className="btn-raiseup-gold px-6 py-2.5 rounded-full text-xs uppercase font-bold tracking-wider inline-flex items-center gap-2 flex-shrink-0 cursor-pointer"
-              >
-                <PenLine className="w-3.5 h-3.5" />
-                <span>Write a Review</span>
-              </button>
             </div>
           </div>
         )}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
+import { SITE_LINKEDIN, SITE_INSTAGRAM } from '../config/site';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -36,13 +37,28 @@ export const Footer: React.FC = () => {
 
             <div className="flex items-center gap-2 pt-2">
               <a
-                href="https://linkedin.com"
+                href={SITE_LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-amber-600 hover:border-amber-400 transition-colors shadow-xs"
                 title="LinkedIn"
+                aria-label="TrioCraft LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={SITE_INSTAGRAM || '#'}
+                target={SITE_INSTAGRAM ? '_blank' : undefined}
+                rel={SITE_INSTAGRAM ? 'noopener noreferrer' : undefined}
+                className="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-amber-600 hover:border-amber-400 transition-colors shadow-xs"
+                title={SITE_INSTAGRAM ? 'Instagram' : 'Instagram [TO FILL]'}
+                aria-label="TrioCraft Instagram"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
               </a>
             </div>
           </div>
@@ -141,8 +157,12 @@ export const Footer: React.FC = () => {
             &copy; {currentYear} TrioCraft Digital &amp; AI Agency. All rights reserved.
           </div>
           <div className="flex items-center gap-5 sm:gap-6">
-            <span className="text-slate-400">Privacy Policy</span>
-            <span className="text-slate-400">Terms of Service</span>
+            <Link to="/privacy" className="text-slate-500 hover:text-[#1a1f22] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="text-slate-500 hover:text-[#1a1f22] transition-colors">
+              Terms of Service
+            </Link>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="hover:text-[#1a1f22] transition-colors cursor-pointer"
