@@ -1,7 +1,8 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: './server/.env' });
-dotenv.config();
+import { fileURLToPath } from 'node:url';
 import { neon } from '@neondatabase/serverless';
+import dotenv from 'dotenv';
+
+dotenv.config({ path: fileURLToPath(new URL('.env', import.meta.url)) });
 
 const sql = neon(process.env.DATABASE_URL);
 

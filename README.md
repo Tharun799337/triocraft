@@ -67,7 +67,7 @@ A cutting-edge, luxury 3D interactive portfolio engineered with **React 19**, **
 7. **SEO & Accessibility**
    - Dynamic page titles, meta descriptions, and Open Graph social cards on every route.
    - Custom high-tech SVG favicon and Open Graph metadata.
-   - `robots.txt` and `sitemap.xml` included in `public/`.
+   - `robots.txt` and `sitemap.xml` included in `frontend/public/`.
    - Accessible ARIA labels, focus states, and reduced-motion media query support.
 
 ---
@@ -87,93 +87,50 @@ A cutting-edge, luxury 3D interactive portfolio engineered with **React 19**, **
 
 ```
 tharun-portfolio/
-├── public/
-│   ├── favicon.svg                   # Custom futuristic SVG favicon
-│   ├── robots.txt                    # Search crawler rules
-│   ├── sitemap.xml                   # SEO sitemap
-│   ├── tharun-portrait-placeholder.svg # High-fidelity developer portrait
-│   └── projects/                     # High-resolution vector diagrams
-│       ├── rag-assistant.svg
-│       ├── oracle-advisor.svg
-│       ├── hospital-system.svg
-│       ├── face-attendance.svg
-│       ├── stock-prediction.svg
-│       ├── ganesh-committee.svg
-│       └── couples-website.svg
-├── src/
-│   ├── components/                   # Modular reusable UI components
-│   │   ├── Badge.tsx
-│   │   ├── Button.tsx
-│   │   ├── Card.tsx
-│   │   ├── ContactForm.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Icons.tsx                 # Clean GitHub & LinkedIn SVGs
-│   │   ├── Navbar.tsx
-│   │   ├── ProjectCard.tsx
-│   │   ├── SectionHeading.tsx
-│   │   ├── SEO.tsx
-│   │   └── ServiceCard.tsx
-│   ├── data/                         # Centralized editable data
-│   │   ├── blogs.ts                  # Technical articles & guides
-│   │   ├── profile.ts                # Tharun's bio, contacts & skills
-│   │   ├── projects.ts               # 7 verified projects & architecture
-│   │   ├── services.ts               # 8 freelance service packages
-│   │   └── testimonials.ts           # Testimonials & partnership invitation
-│   ├── layouts/
-│   │   └── RootLayout.tsx            # App shell with Navbar & Footer
-│   ├── lib/
-│   │   └── utils.ts                  # ClassName merger
-│   ├── pages/                        # Route pages
-│   │   ├── AboutPage.tsx
-│   │   ├── BlogPage.tsx
-│   │   ├── ContactPage.tsx
-│   │   ├── HomePage.tsx
-│   │   ├── NotFoundPage.tsx
-│   │   ├── ProjectDetailPage.tsx
-│   │   ├── ProjectsPage.tsx
-│   │   └── ServicesPage.tsx
-│   ├── types/
-│   │   └── index.ts                  # TypeScript data interfaces
-│   ├── App.tsx                       # React Router configuration
-│   ├── index.css                     # Tailwind v4 theme, neon glow & glassmorphism
-│   └── main.tsx                      # Vite React entry point
-├── .env.example                      # Environment variables documentation
-├── vercel.json                       # Vercel SPA rewrite configuration
-├── package.json
-└── tsconfig.json
+├── frontend/
+│   ├── public/          # Static assets and SEO files
+│   ├── src/             # React UI, routes, and content
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.ts
+├── backend/
+│   ├── routes/          # Reviews, contacts, and admin endpoints
+│   ├── .env.example
+│   ├── db.js            # Neon PostgreSQL connection
+│   ├── index.js         # Express API entry point
+│   └── package.json
+├── render.yaml
+└── vercel.json
 ```
 
 ---
 
 ## 💻 Local Development Setup
 
-### 1. Prerequisites
-- **Node.js:** v18 or higher (v20+ recommended)
-- **npm:** v9 or higher
+Use Node.js 20.19+ (on the 20.x line) or 22.12+. Run these commands from the repository root.
 
-### 2. Installation
 ```bash
-# Clone the repository or navigate to the workspace
-cd "Tharun portfolio"
-
-# Install dependencies
-npm install
+npm --prefix frontend ci
+npm --prefix backend ci
 ```
 
-### 3. Run Development Server
-```bash
-npm run dev
-```
-Open your browser at `http://localhost:5173/`
+For API-backed features, copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`. Start the API in one terminal and Vite in another.
 
-### 4. Build for Production
 ```bash
-npm run build
+npm --prefix backend run dev
 ```
 
-### 5. Preview Production Build
 ```bash
-npm run preview
+npm --prefix frontend run dev
+```
+
+The frontend runs at `http://localhost:5173/`. Vite proxies relative `/api` requests to `http://localhost:4000`. For optional frontend settings, copy `frontend/.env.example` to `frontend/.env`.
+
+Build or preview the frontend with:
+
+```bash
+npm --prefix frontend run build
+npm --prefix frontend run preview
 ```
 
 ---
@@ -181,7 +138,7 @@ npm run preview
 ## ⚙️ Customization Guide
 
 ### 1. Update Contact & Social Information
-Open `src/data/profile.ts`:
+Open `frontend/src/data/profile.ts`:
 ```ts
 export const PROFILE = {
   name: "Tharun",
@@ -195,14 +152,14 @@ export const PROFILE = {
 ```
 
 ### 2. Replace the Portrait Image with Your Own Photo
-1. Place your photo in the `public/` folder as `public/tharun-portrait.jpg` (or `.png`).
-2. In `src/pages/HomePage.tsx` and `src/pages/AboutPage.tsx`, update the image `src`:
+1. Place your photo in the `frontend/public/` folder as `frontend/public/tharun-portrait.jpg` (or `.png`).
+2. In `frontend/src/pages/HomePage.tsx` and `frontend/src/pages/AboutPage.tsx`, update the image `src`:
 ```tsx
 <img src="/tharun-portrait.jpg" alt="Tharun Portrait" />
 ```
 
 ### 3. Add or Modify Projects
-Open `src/data/projects.ts` to add new projects or update existing ones with live URLs and GitHub repository links when ready:
+Open `frontend/src/data/projects.ts` to add new projects or update existing ones with live URLs and GitHub repository links when ready:
 ```ts
 {
   id: "your-new-project-slug",
@@ -226,7 +183,7 @@ Open `src/data/projects.ts` to add new projects or update existing ones with liv
 ### 4. Configure Contact Form Submissions (Optional)
 The contact form works out of the box with direct email and WhatsApp shortcuts. If you wish to receive form submissions directly into your email without an email client:
 1. Get a free access key from [Web3Forms](https://web3forms.com) (no signup required, free for 250 submissions/month).
-2. Create a `.env` file in the root folder:
+2. Create a `frontend/.env` file:
    ```env
    VITE_WEB3FORMS_ACCESS_KEY=your_access_key_here
    ```
@@ -238,7 +195,7 @@ The contact form works out of the box with direct email and WhatsApp shortcuts. 
 
 ### Deploying to Vercel (Recommended - 100% Free)
 
-`vercel.json` is already configured with SPA routing rules to prevent 404s on page refresh.
+Keep the repository root as the Vercel project root. `vercel.json` builds the Vite app from `frontend/`, serves `frontend/dist/`, and configures SPA routing.
 
 #### Method 1: Using GitHub + Vercel Dashboard (Easiest)
 1. Push your project to GitHub:
@@ -252,8 +209,8 @@ The contact form works out of the box with direct email and WhatsApp shortcuts. 
    ```
 2. Go to [vercel.com](https://vercel.com) and log in with your GitHub account.
 3. Click **"Add New Project"** and import your `portfolio` repository.
-4. Framework Preset will automatically detect **Vite**.
-5. Under **Environment Variables**, add any optional keys from `.env.example` (such as `VITE_WEB3FORMS_ACCESS_KEY`).
+4. Keep the Root Directory set to the repository root.
+5. Under **Environment Variables**, add any optional keys from `frontend/.env.example` (such as `VITE_WEB3FORMS_ACCESS_KEY`).
 6. Click **Deploy**. Your portfolio will be live in under 60 seconds with free HTTPS!
 
 #### Method 2: Using Vercel CLI
