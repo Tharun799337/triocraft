@@ -57,7 +57,7 @@ A cutting-edge, luxury 3D interactive portfolio engineered with **React 19**, **
      - **WhatsApp / Phone:** `+91 7993376939`
      - **GitHub:** `https://github.com/Tharun799337`
      - **LinkedIn:** Configurable profile link
-   - Flexible form delivery: Works immediately via Email/WhatsApp triggers or automated inbox integration via Web3Forms/Formspree.
+   - Quote requests are stored by the Express API and appear under Quote Requests in the admin portal.
    - Hiring FAQ covering pricing structures, turnaround times, IP ownership, and post-launch support.
 
 6. **Technical Articles & Guides (`/blog`)**
@@ -180,14 +180,11 @@ Open `frontend/src/data/projects.ts` to add new projects or update existing ones
 }
 ```
 
-### 4. Configure Contact Form Submissions (Optional)
-The contact form works out of the box with direct email and WhatsApp shortcuts. If you wish to receive form submissions directly into your email without an email client:
-1. Get a free access key from [Web3Forms](https://web3forms.com) (no signup required, free for 250 submissions/month).
-2. Create a `frontend/.env` file:
-   ```env
-   VITE_WEB3FORMS_ACCESS_KEY=your_access_key_here
-   ```
-3. Submissions will now be delivered straight to your email!
+### 4. Configure Quote Requests
+
+The quote forms send requests to the Express API, which saves them in Neon. For local development, run both apps so Vite can proxy the API requests. On a hosted frontend, set `VITE_API_URL` to the backend URL.
+
+If your Neon database is new, run `(cd backend && node setup-contacts.js)` after configuring `backend/.env` to create the contacts table. Set `RESEND_API_KEY` on the backend if you also want email notifications.
 
 ---
 
@@ -210,7 +207,7 @@ Keep the repository root as the Vercel project root. `vercel.json` builds the Vi
 2. Go to [vercel.com](https://vercel.com) and log in with your GitHub account.
 3. Click **"Add New Project"** and import your `portfolio` repository.
 4. Keep the Root Directory set to the repository root.
-5. Under **Environment Variables**, add any optional keys from `frontend/.env.example` (such as `VITE_WEB3FORMS_ACCESS_KEY`).
+5. Under **Environment Variables**, set `VITE_API_URL` to the URL of your deployed Express API.
 6. Click **Deploy**. Your portfolio will be live in under 60 seconds with free HTTPS!
 
 #### Method 2: Using Vercel CLI

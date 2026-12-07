@@ -259,7 +259,11 @@ export const AdminPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (token) fetchData(token);
+    if (!token) return;
+    const refresh = () => void fetchData(token);
+    refresh();
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
   }, [token, fetchData]);
 
   const handleLogout = async () => {

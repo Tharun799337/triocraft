@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SERVICES } from '../data/services';
 import { PROFILE } from '../data/profile';
+import { submitContact } from '../lib/contacts';
 import { Button } from './Button';
 import { 
   Send, 
   CheckCircle2, 
-  AlertCircle, 
-  Mail 
+  AlertCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -55,7 +55,6 @@ export const ContactForm: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [endpointConfigured, setEndpointConfigured] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Auto-sync search param service if set
@@ -64,11 +63,6 @@ export const ContactForm: React.FC = () => {
       setFormData(prev => ({ ...prev, service: serviceParam }));
     }
   }, [serviceParam]);
-
-  // Check if live API endpoint is configured in env
-  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-  const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
-  const customApiUrl = import.meta.env.VITE_CONTACT_API_URL;
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -117,60 +111,20 @@ export const ContactForm: React.FC = () => {
     setSubmitError(null);
 
     try {
-      // Case 1: Web3Forms configured
-      if (web3FormsKey) {
-        setEndpointConfigured(true);
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            subject: `New Freelance Enquiry from ${formData.name} - ${formData.service}`,
-            from_name: formData.name,
-            ...formData
-          })
-        });
-        const data = await res.json();
-        if (data.success) {
-          triggerSuccess();
-        } else {
-          throw new Error(data.message || 'Submission failed');
-        }
-      } 
-      // Case 2: Formspree configured
-      else if (formspreeEndpoint) {
-        setEndpointConfigured(true);
-        const res = await fetch(formspreeEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(formData)
-        });
-        if (res.ok) {
-          triggerSuccess();
-        } else {
-          throw new Error('Formspree endpoint returned error');
-        }
-      }
-      // Case 3: Custom API configured
-      else if (customApiUrl) {
-        setEndpointConfigured(true);
-        const res = await fetch(customApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData)
-        });
-        if (res.ok) {
-          triggerSuccess();
-        } else {
-          throw new Error('API server returned error');
-        }
-      }
-      // Case 4: No third-party API key yet (Local / Direct Email mode)
-      else {
-        // Honest disclosure: Form validated locally, provide direct email & whatsapp links
-        setEndpointConfigured(false);
-        triggerSuccess();
-      }
+      const selectedService = SERVICES.find(service => service.id === formData.service);
+      await submitContact({
+        ...formData,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        service: selectedService?.title ?? formData.service,
+        message: formData.message.trim(),
+      });
+      setSubmitSuccess(true);
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+      });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Failed to send message. Please reach out directly.';
       setSubmitError(message);
@@ -178,26 +132,6 @@ export const ContactForm: React.FC = () => {
       setIsSubmitting(false);
     }
   };
-
-  const triggerSuccess = () => {
-    setSubmitSuccess(true);
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-  };
-
-  const getSelectedServiceTitle = () => {
-    const s = SERVICES.find(srv => srv.id === formData.service);
-    return s ? s.title : formData.service || 'Website / AI Project';
-  };
-
-  const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `Project Enquiry: ${getSelectedServiceTitle()}`
-  )}&body=${encodeURIComponent(
-    `Hi TrioCraft Team,\n\nName: ${formData.name}\nPhone / WhatsApp: ${formData.phone || 'N/A'}\nEmail: ${formData.email}\nService: ${getSelectedServiceTitle()}\n\nProject Details:\n${formData.message}\n`
-  )}`;
 
   return (
     <div className="w-full max-w-2xl mx-auto rounded-2xl glass-card p-6 sm:p-10 bg-white/95 border border-slate-200 shadow-card-3d text-[#25263A]">
@@ -209,41 +143,17 @@ export const ContactForm: React.FC = () => {
 
           <div>
             <h3 className="text-2xl font-bold font-display text-[#25263A] mb-2">
-              Enquiry Prepared Successfully!
+              Quote request received
             </h3>
-            {endpointConfigured ? (
-              <>
-                <p className="text-[#5B5D7A] text-sm max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-[#25263A]">{formData.name}</strong>. We reply within 2 hours, 7 days a week.
-                </p>
-                <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-[#475569] space-y-1.5">
-                  <div className="font-bold text-[#1a1f22] uppercase tracking-wider font-mono text-[11px]">What happens next:</div>
-                  <div>1. We review your details and reply within 2 hours</div>
-                  <div>2. Free consultation call to align on goals</div>
-                  <div>3. Clear fixed quote &amp; delivery timeline</div>
-                </div>
-              </>
-            ) : (
-              <div className="space-y-4 max-w-md mx-auto text-left">
-                <p className="text-[#5B5D7A] text-sm leading-relaxed">
-                  Thank you, <strong className="text-[#25263A]">{formData.name}</strong>! Your details have been validated. To ensure instant delivery, click below to send via your email client:
-                </p>
-
-                <div className="pt-2">
-                  <a
-                    href={mailtoUrl}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25263A] hover:bg-indigo-600 text-white font-semibold text-sm shadow-md transition-all"
-                  >
-                    <Mail className="w-4 h-4" />
-                    Send via Email App ({PROFILE.email})
-                  </a>
-                </div>
-
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-[#5B5D7A] font-mono">
-                  💡 <strong>Deployment Note:</strong> Form messages can also be bound to <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code> for direct webhook delivery.
-                </div>
-              </div>
-            )}
+            <p className="text-[#5B5D7A] text-sm max-w-md mx-auto leading-relaxed">
+              Thank you, <strong className="text-[#25263A]">{formData.name}</strong>. We reply within 2 hours, 7 days a week.
+            </p>
+            <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-[#475569] space-y-1.5">
+              <div className="font-bold text-[#1a1f22] uppercase tracking-wider font-mono text-[11px]">What happens next</div>
+              <div>1. We review your details and reply within 2 hours</div>
+              <div>2. Free consultation call to align on goals</div>
+              <div>3. Clear fixed quote &amp; delivery timeline</div>
+            </div>
           </div>
 
           <button
@@ -267,7 +177,7 @@ export const ContactForm: React.FC = () => {
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {submitError && (
-            <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3 text-red-800 text-sm">
+            <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3 text-red-800 text-sm">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
               <div>
                 <p className="font-semibold">Unable to submit form</p>

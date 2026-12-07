@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Send, CheckCircle2, Clock, Calendar } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL ?? '';
+import { submitContact } from '../lib/contacts';
 
 export const AgencyContact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -21,15 +21,7 @@ export const AgencyContact: React.FC = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`${API}/api/contacts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (!res.ok) {
-        const d = await res.json();
-        throw new Error(d.error || 'Submission failed');
-      }
+      await submitContact(formData);
       setSubmitted(true);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
