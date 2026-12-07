@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 import { SITE_LINKEDIN, SITE_INSTAGRAM } from '../config/site';
 
@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#FFFFFF] border-t border-slate-200 text-[#1a1f22] pt-16 pb-12 w-full">
+    <footer className="bg-[#FFFFFF] border-t border-slate-200 text-[#1a1f22] pt-16 pb-20 md:pb-12 w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main Footer Columns */}
@@ -156,7 +156,15 @@ export const Footer: React.FC = () => {
           <div>
             &copy; {currentYear} TrioCraft Digital &amp; AI Agency. All rights reserved.
           </div>
-          <div className="flex items-center gap-5 sm:gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+            <Link
+              to="/admin"
+              aria-label="Admin login"
+              title="Admin login"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-slate-600 hover:bg-amber-50 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 transition-colors"
+            >
+              <ShieldCheck className="size-4" aria-hidden="true" />
+            </Link>
             <Link to="/privacy" className="text-slate-500 hover:text-[#1a1f22] transition-colors">
               Privacy Policy
             </Link>

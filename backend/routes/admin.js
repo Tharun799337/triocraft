@@ -3,8 +3,8 @@ import sql from '../db.js';
 
 const router = Router();
 
-const ADMIN_USER = process.env.ADMIN_USERNAME || 'triocraft_admin';
-const ADMIN_PASS = process.env.ADMIN_PASSWORD || 'TrioCraft@2024!';
+const ADMIN_USER = process.env.ADMIN_USERNAME;
+const ADMIN_PASS = process.env.ADMIN_PASSWORD;
 
 // Simple token store (in-memory — fine for single admin use)
 const validTokens = new Set();
@@ -19,6 +19,9 @@ function requireAuth(req, res, next) {
 
 // POST /api/admin/login
 router.post('/login', (req, res) => {
+  if (!ADMIN_USER || !ADMIN_PASS) {
+    return res.status(503).json({ error: 'Admin login is unavailable' });
+  }
   const { username, password } = req.body ?? {};
   if (username === ADMIN_USER && password === ADMIN_PASS) {
     const token = `tc_${Date.now()}_${Math.random().toString(36).slice(2)}`;
