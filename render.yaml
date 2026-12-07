@@ -9,7 +9,7 @@ services:
     pullRequestPreviewsEnabled: false
     envVars:
       - key: VITE_API_URL
-        value: https://triocraft-api.onrender.com
+        value: https://triocraft-backend.onrender.com
     headers:
       - path: /*
         name: Cache-Control

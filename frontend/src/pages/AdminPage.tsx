@@ -34,12 +34,17 @@ const LoginScreen: React.FC<{ onLogin: (token: string) => void }> = ({ onLogin }
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Login failed');
+      const data = await res.json().catch(() => null);
+      if (!res.ok || typeof data?.token !== 'string' || !data.token) {
+        setError(typeof data?.error === 'string' && data.error
+          ? data.error
+          : 'Admin login service is unavailable. Please try again later.');
+        return;
+      }
       sessionStorage.setItem(TOKEN_KEY, data.token);
       onLogin(data.token);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+    } catch {
+      setError('Could not reach the admin login service. Please try again later.');
     } finally {
       setLoading(false);
     }
