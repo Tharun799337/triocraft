@@ -23,10 +23,13 @@ const allowedOrigins = [
   'http://localhost:4173',
 ];
 
+const localDevOrigin = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/;
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const isLocalDev = process.env.NODE_ENV !== 'production' && localDevOrigin.test(origin ?? '');
+      if (!origin || allowedOrigins.includes(origin) || isLocalDev) {
         return callback(null, true);
       }
       callback(new Error(`CORS: origin "${origin}" not allowed`));

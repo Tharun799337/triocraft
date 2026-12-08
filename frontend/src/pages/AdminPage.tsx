@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Shield, LogOut, Star, Trash2, CheckCircle, XCircle,
@@ -215,8 +215,13 @@ const ContactRow: React.FC<{ c: Contact; token: string; onRefresh: () => void }>
           </div>
         </div>
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <button onClick={() => setExpanded(!expanded)} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
-            <Eye className="w-4 h-4" />
+          <button
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-100 text-xs text-slate-600 transition-colors"
+          >
+            <Eye className="w-4 h-4" aria-hidden="true" />
+            {expanded ? 'Hide details' : 'View details'}
           </button>
           <button onClick={remove} className="p-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 transition-colors">
             <Trash2 className="w-4 h-4" />
@@ -225,7 +230,7 @@ const ContactRow: React.FC<{ c: Contact; token: string; onRefresh: () => void }>
       </div>
       {expanded && (
         <div className="mt-3 pl-12 text-sm text-slate-700 border-t border-slate-200/60 pt-3">
-          <p className="text-slate-600">{c.message}</p>
+          <p className="whitespace-pre-wrap break-words text-slate-600">{c.message}</p>
           <div className="text-xs text-slate-400 mt-2 font-mono">
             {new Date(c.created_at).toLocaleString('en-IN')}
           </div>
@@ -243,33 +248,57 @@ export const AdminPage: React.FC = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const loadId = useRef(0);
 
-  const fetchData = useCallback(async (t: string) => {
-    setLoading(true);
+  const fetchData = useCallback(async (t: string, showLoading = true) => {
+    const id = ++loadId.current;
+    if (showLoading) setLoading(true);
+
     try {
-      const [revRes, conRes] = await Promise.all([
-        fetch(`${API}/api/admin/reviews`, { headers: { 'x-admin-token': t } }),
-        fetch(`${API}/api/admin/contacts`, { headers: { 'x-admin-token': t } }),
+      const headers = { 'x-admin-token': t };
+      const responses = await Promise.allSettled([
+        fetch(`${API}/api/admin/reviews`, { headers, cache: 'no-store' }),
+        fetch(`${API}/api/admin/contacts`, { headers, cache: 'no-store' }),
       ]);
-      if (revRes.status === 401 || conRes.status === 401) {
+      if (id !== loadId.current) return;
+      if (responses.some(result => result.status === 'fulfilled' && result.value.status === 401)) {
         sessionStorage.removeItem(TOKEN_KEY);
         setToken(null);
         return;
       }
-      setReviews(await revRes.json());
-      setContacts(await conRes.json());
+
+      const [nextReviews, nextContacts] = await Promise.all(responses.map(async result => {
+        if (result.status !== 'fulfilled' || !result.value.ok) return null;
+        const data = await result.value.json().catch(() => null);
+        return Array.isArray(data) ? data : null;
+      }));
+      if (id !== loadId.current) return;
+      if (nextReviews) setReviews(nextReviews);
+      if (nextContacts) setContacts(nextContacts);
+      setDataError(!nextContacts
+        ? 'Could not refresh quote requests. Please try again.'
+        : !nextReviews ? 'Could not refresh reviews. Please try again.' : null);
     } finally {
-      setLoading(false);
+      if (id === loadId.current) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     if (!token) return;
-    const refresh = () => void fetchData(token);
-    refresh();
+    void fetchData(token);
+    const refresh = () => void fetchData(token, false);
     window.addEventListener('focus', refresh);
     return () => window.removeEventListener('focus', refresh);
   }, [token, fetchData]);
+
+  useEffect(() => {
+    if (!token || tab !== 'contacts') return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void fetchData(token, false);
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [token, tab, fetchData]);
 
   const handleLogout = async () => {
     if (token) {
@@ -342,6 +371,12 @@ export const AdminPage: React.FC = () => {
             {pendingReviews.length > 0 && <span className="ml-2 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">{pendingReviews.length}</span>}
           </button>
         </div>
+
+        {dataError && (
+          <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {dataError}
+          </p>
+        )}
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
