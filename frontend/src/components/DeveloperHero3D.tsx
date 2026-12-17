@@ -1,3 +1,4 @@
+import { palette } from '../config/palette';
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
@@ -35,21 +36,21 @@ export const DeveloperHero3D: React.FC = () => {
     scene.add(masterGroup);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(palette.linen, 0.9);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffeedd, 1.8);
+    const keyLight = new THREE.DirectionalLight(palette.sand, 1.8);
     keyLight.position.set(5, 8, 5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
     keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
-    const blueRimLight = new THREE.PointLight(0x3b82f6, 3, 15);
+    const blueRimLight = new THREE.PointLight(palette.sage, 3, 15);
     blueRimLight.position.set(-4, 3, 1);
     scene.add(blueRimLight);
 
-    const warmAccentLight = new THREE.PointLight(0xf59e0b, 2.5, 12);
+    const warmAccentLight = new THREE.PointLight(palette.clay, 2.5, 12);
     warmAccentLight.position.set(3, 4, 2);
     scene.add(warmAccentLight);
 
@@ -61,13 +62,13 @@ export const DeveloperHero3D: React.FC = () => {
     const codeTexture = new THREE.CanvasTexture(canvas);
 
     // Materials
-    const deskMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 });
-    const chairMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
-    const chairAccentMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 });
-    const hoodieMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 });
-    const techMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2 });
+    const deskMat = new THREE.MeshStandardMaterial({ color: palette.forest, roughness: 0.3 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: palette.linen, roughness: 0.2 });
+    const chairMat = new THREE.MeshStandardMaterial({ color: palette.forest, roughness: 0.4 });
+    const chairAccentMat = new THREE.MeshStandardMaterial({ color: palette.sage, roughness: 0.3 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: palette.clay, roughness: 0.6 });
+    const hoodieMat = new THREE.MeshStandardMaterial({ color: palette.clay, roughness: 0.5 });
+    const techMat = new THREE.MeshStandardMaterial({ color: palette.sage, roughness: 0.2 });
     const glowScreenMat = new THREE.MeshBasicMaterial({ map: codeTexture });
 
     // 1. Desk
@@ -78,7 +79,7 @@ export const DeveloperHero3D: React.FC = () => {
 
     // Desk Legs (Minimalist Metal)
     const legGeo = new THREE.CylinderGeometry(0.04, 0.04, 1.6, 16);
-    const legMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 });
+    const legMat = new THREE.MeshStandardMaterial({ color: palette.sand, metalness: 0.8, roughness: 0.2 });
     const leg1 = new THREE.Mesh(legGeo, legMat);
     leg1.position.set(-2.1, 0.8, 0.9);
     masterGroup.add(leg1);
@@ -124,7 +125,7 @@ export const DeveloperHero3D: React.FC = () => {
 
     const sideScreen = new THREE.Mesh(
       new THREE.PlaneGeometry(0.72, 1.3),
-      new THREE.MeshBasicMaterial({ color: 0x064e3b })
+      new THREE.MeshBasicMaterial({ color: palette.forest })
     );
     sideScreen.position.set(1.68, 2.55, -0.16);
     sideScreen.rotation.y = -0.35;
@@ -214,7 +215,7 @@ export const DeveloperHero3D: React.FC = () => {
     // Stylish Visor / Glasses
     const glasses = new THREE.Mesh(
       new THREE.BoxGeometry(0.38, 0.09, 0.1),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.1, metalness: 0.9 })
+      new THREE.MeshStandardMaterial({ color: palette.sage, roughness: 0.1, metalness: 0.9 })
     );
     glasses.position.set(0, 0.02, -0.28);
     headGroup.add(glasses);
@@ -257,7 +258,7 @@ export const DeveloperHero3D: React.FC = () => {
     const floorDisk = new THREE.Mesh(
       new THREE.CircleGeometry(2.8, 32),
       new THREE.MeshBasicMaterial({
-        color: 0xe2e8f0,
+        color: palette.sand,
         transparent: true,
         opacity: 0.6,
       })
@@ -291,26 +292,26 @@ export const DeveloperHero3D: React.FC = () => {
     let typedLines: string[] = [];
 
     const updateCodeTexture = () => {
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = palette.forest;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Window Header
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = palette.forest;
       ctx.fillRect(0, 0, canvas.width, 34);
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = palette.clay;
       ctx.beginPath();
       ctx.arc(20, 17, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#f59e0b';
+      ctx.fillStyle = palette.clay;
       ctx.beginPath();
       ctx.arc(38, 17, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#10b981';
+      ctx.fillStyle = palette.sage;
       ctx.beginPath();
       ctx.arc(56, 17, 6, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = palette.sand;
       ctx.font = '13px monospace';
       ctx.fillText('triocraft-core.tsx — Visual Studio Code', 80, 22);
 
@@ -318,13 +319,13 @@ export const DeveloperHero3D: React.FC = () => {
       ctx.font = '15px "Courier New", monospace';
       typedLines.forEach((line, i) => {
         if (line.startsWith('//')) {
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = palette.sage;
         } else if (line.includes('import') || line.includes('const') || line.includes('function')) {
-          ctx.fillStyle = '#f43f5e';
+          ctx.fillStyle = palette.clay;
         } else if (line.includes('"')) {
-          ctx.fillStyle = '#10b981';
+          ctx.fillStyle = palette.sage;
         } else {
-          ctx.fillStyle = '#38bdf8';
+          ctx.fillStyle = palette.sage;
         }
         ctx.fillText(line, 24, 65 + i * 20);
       });
@@ -332,7 +333,7 @@ export const DeveloperHero3D: React.FC = () => {
       // Cursor
       if (Math.floor(clock.getElapsedTime() * 2) % 2 === 0) {
         const lastY = 65 + typedLines.length * 20;
-        ctx.fillStyle = '#f59e0b';
+        ctx.fillStyle = palette.clay;
         ctx.fillRect(24, lastY - 14, 10, 16);
       }
 
@@ -444,56 +445,56 @@ export const DeveloperHero3D: React.FC = () => {
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-4 left-2 sm:top-8 sm:left-8 bg-white/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-top-left"
+        className="absolute top-4 left-2 sm:top-8 sm:left-8 bg-linen/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl shadow-lg border border-line/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-top-left"
       >
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sage-ink/10 flex items-center justify-center text-sage-ink">
           <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </div>
         <div className="text-left">
-          <div className="text-[11px] sm:text-xs font-bold text-[#1a1f22]">Full-Stack Web &amp; Apps</div>
-          <div className="text-[9px] sm:text-[10px] text-slate-500 font-mono">React 19 • Next.js • Node</div>
+          <div className="text-[11px] sm:text-xs font-bold text-forest">Full-Stack Web &amp; Apps</div>
+          <div className="text-[9px] sm:text-[10px] text-muted font-mono">React 19 • Next.js • Node</div>
         </div>
       </motion.div>
 
       <motion.div
         animate={{ y: [0, 9, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="absolute top-16 right-2 sm:top-24 sm:right-6 bg-white/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-top-right"
+        className="absolute top-16 right-2 sm:top-24 sm:right-6 bg-linen/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-lg border border-line/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-top-right"
       >
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-clay-ink/10 flex items-center justify-center text-clay-ink">
           <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </div>
         <div className="text-left">
-          <div className="text-[11px] sm:text-xs font-bold text-[#1a1f22]">Digital Growth &amp; ROI</div>
-          <div className="text-[9px] sm:text-[10px] text-emerald-600 font-bold">▲ 10X Reach</div>
+          <div className="text-[11px] sm:text-xs font-bold text-forest">Digital Growth &amp; ROI</div>
+          <div className="text-[9px] sm:text-[10px] text-sage-ink font-bold">▲ 10X Reach</div>
         </div>
       </motion.div>
 
       <motion.div
         animate={{ y: [0, -7, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="hidden sm:flex absolute bottom-12 left-6 sm:left-12 bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-slate-200/80 items-center gap-2.5 z-20 pointer-events-none"
+        className="hidden sm:flex absolute bottom-12 left-6 sm:left-12 bg-linen/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-line/80 items-center gap-2.5 z-20 pointer-events-none"
       >
-        <div className="w-8 h-8 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-600">
+        <div className="w-8 h-8 rounded-xl bg-clay-ink/10 flex items-center justify-center text-clay-ink">
           <HeartHandshake className="w-4 h-4" />
         </div>
         <div className="text-left">
-          <div className="text-xs font-bold text-[#1a1f22]">Influencer Marketing</div>
-          <div className="text-[10px] text-slate-500 font-mono">Viral Social Campaigns</div>
+          <div className="text-xs font-bold text-forest">Influencer Marketing</div>
+          <div className="text-[10px] text-muted font-mono">Viral Social Campaigns</div>
         </div>
       </motion.div>
 
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-        className="absolute bottom-4 right-2 sm:bottom-16 sm:right-10 bg-white/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl shadow-lg border border-slate-200/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-bottom-right"
+        className="absolute bottom-4 right-2 sm:bottom-16 sm:right-10 bg-linen/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl shadow-lg border border-line/80 flex items-center gap-2 z-20 pointer-events-none scale-90 sm:scale-100 origin-bottom-right"
       >
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sage-ink/10 flex items-center justify-center text-sage-ink">
           <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </div>
         <div className="text-left">
-          <div className="text-[11px] sm:text-xs font-bold text-[#1a1f22]">AI &amp; Hospital Systems</div>
-          <div className="text-[9px] sm:text-[10px] text-indigo-600 font-mono">24/7 Smart Triage</div>
+          <div className="text-[11px] sm:text-xs font-bold text-forest">AI &amp; Hospital Systems</div>
+          <div className="text-[9px] sm:text-[10px] text-sage-ink font-mono">24/7 Smart Triage</div>
         </div>
       </motion.div>
     </div>

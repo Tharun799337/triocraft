@@ -12,19 +12,19 @@ export const RiskFreeStrip: React.FC = () => {
   return (
     <section
       aria-label="Work With Us Risk-Free"
-      className="w-full py-10 bg-teal-950 text-white border-y border-teal-800/60"
+      className="w-full py-10 bg-forest-deep text-linen border-y border-sage/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 text-center">
         <h3 className="text-lg sm:text-xl font-display font-extrabold">
-          Work With Us, <span className="text-teal-400">Risk-Free</span>
+          Work With Us, <span className="text-sand">Risk-Free</span>
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm text-left">
           {POLICIES.map((policy) => (
             <div
               key={policy}
-              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/5 border border-white/10"
+              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-linen/5 border border-linen/10"
             >
-              <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-sand shrink-0 mt-0.5" />
               <span>{policy}</span>
             </div>
           ))}

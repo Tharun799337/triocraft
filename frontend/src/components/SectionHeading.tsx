@@ -25,23 +25,23 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       className
     )}>
       {badge && (
-        <div className={cn("inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold mb-4 bg-white text-indigo-700 border border-indigo-200/90 shadow-2xs font-mono",
+        <div className={cn("inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold mb-4 bg-linen text-sage-ink border border-sand/90 shadow-2xs font-mono",
           align === 'center' && "mx-auto"
         )}>
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-sage-ink animate-pulse" />
           {badge}
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-[#25263A] mb-4 leading-tight">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-forest mb-4 leading-tight">
         {title}{' '}
         {highlight && (
-          <span className="text-gradient-extraordinary">
+          <span className="text-gradient-earth">
             {highlight}
           </span>
         )}
       </h2>
       {description && (
-        <p className="text-base sm:text-lg text-[#5B5D7A] leading-relaxed font-normal">
+        <p className="text-base sm:text-lg text-muted leading-relaxed font-normal">
           {description}
         </p>
       )}

@@ -1,33 +1,35 @@
 /**
  * Estimate Calculator Configuration
- * Replace null values with real INR numbers when ready.
- * While null, the calculator displays "[TO FILL]" instead of inventing prices.
+ * Pricing and delivery estimates aligned with TrioCraft Launch (₹4,999 / 3 days),
+ * Grow (₹9,999 / 7 days), and Scale (₹14,999 / 15 days) tiers.
  */
 export interface EstimateOption {
   id: string;
   label: string;
-  minPrice: number | null; // [TO FILL]
-  maxPrice: number | null; // [TO FILL]
+  minPrice: number;
+  maxPrice: number;
+  minDays: number;
+  maxDays: number;
 }
 
 export const PROJECT_TYPES: EstimateOption[] = [
-  { id: 'business-website', label: 'Business Website', minPrice: null, maxPrice: null },
-  { id: 'ecommerce', label: 'E-Commerce', minPrice: null, maxPrice: null },
-  { id: 'web-app', label: 'Web App', minPrice: null, maxPrice: null },
-  { id: 'ai-chatbot', label: 'AI Chatbot', minPrice: null, maxPrice: null },
-  { id: 'puja-portal', label: 'Puja Portal', minPrice: null, maxPrice: null },
+  { id: 'business-website', label: 'Business Website', minPrice: 4999, maxPrice: 7999, minDays: 3, maxDays: 5 },
+  { id: 'ecommerce', label: 'E-Commerce', minPrice: 9999, maxPrice: 14999, minDays: 7, maxDays: 12 },
+  { id: 'web-app', label: 'Web App', minPrice: 14999, maxPrice: 24999, minDays: 12, maxDays: 18 },
+  { id: 'ai-chatbot', label: 'AI Chatbot', minPrice: 7999, maxPrice: 12999, minDays: 5, maxDays: 8 },
+  { id: 'puja-portal', label: 'Puja Portal', minPrice: 9999, maxPrice: 14999, minDays: 7, maxDays: 12 },
 ];
 
 export const FEATURE_ADDONS: EstimateOption[] = [
-  { id: 'online-payments', label: 'Online Payments (UPI / Cards)', minPrice: null, maxPrice: null },
-  { id: 'booking-system', label: 'Booking System', minPrice: null, maxPrice: null },
-  { id: 'admin-dashboard', label: 'Admin Dashboard', minPrice: null, maxPrice: null },
-  { id: 'whatsapp-integration', label: 'WhatsApp Integration', minPrice: null, maxPrice: null },
-  { id: 'promotion-launch', label: 'Promotion Launch Package', minPrice: null, maxPrice: null },
-  { id: 'multi-language', label: 'Multi-language Support', minPrice: null, maxPrice: null },
+  { id: 'online-payments', label: 'Online Payments (UPI / Cards)', minPrice: 1500, maxPrice: 2500, minDays: 1, maxDays: 2 },
+  { id: 'booking-system', label: 'Booking System', minPrice: 2500, maxPrice: 4000, minDays: 2, maxDays: 3 },
+  { id: 'admin-dashboard', label: 'Admin Dashboard', minPrice: 3000, maxPrice: 5000, minDays: 2, maxDays: 4 },
+  { id: 'whatsapp-integration', label: 'WhatsApp Integration', minPrice: 1000, maxPrice: 1500, minDays: 1, maxDays: 1 },
+  { id: 'promotion-launch', label: 'Promotion Launch Package', minPrice: 4000, maxPrice: 6000, minDays: 3, maxDays: 5 },
+  { id: 'multi-language', label: 'Multi-language Support', minPrice: 2000, maxPrice: 3500, minDays: 2, maxDays: 3 },
 ];
 
 export const TIMELINE_MULTIPLIERS = {
-  standard: { label: 'Standard Timeline', multiplier: 1 },
-  urgent: { label: 'Urgent Delivery', multiplier: 1.25 },
+  standard: { label: 'Standard Timeline', multiplier: 1, daysMultiplier: 1 },
+  urgent: { label: 'Urgent Delivery', multiplier: 1.25, daysMultiplier: 0.6 },
 };

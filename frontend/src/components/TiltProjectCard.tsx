@@ -83,37 +83,37 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onIns
       <div
         className="pointer-events-none absolute -inset-0.5 rounded-2xl transition-opacity duration-300 -z-10 blur-xl"
         style={{
-          background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(245, 158, 11, 0.45), rgba(244, 63, 94, 0.2), transparent 70%)`,
+          background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(201,111,79,0.45), rgba(201,111,79,0.2), transparent 70%)`,
           opacity: glarePosition.opacity
         }}
       />
 
       {/* Main Glassmorphic Card Container */}
-      <div className="relative rounded-2xl glass-card-luxury overflow-hidden border border-white/10 group-hover:border-amber-500/40 transition-colors shadow-2xl flex flex-col h-full bg-[#0a0c13]/90">
+      <div className="relative rounded-2xl glass-card-luxury overflow-hidden border border-linen/10 group-hover:border-clay/40 transition-colors shadow-2xl flex flex-col h-full bg-forest-deep/90">
         
         {/* macOS Style Realistic Chrome Window Top Bar */}
         <div
-          className="px-4 py-2.5 bg-[#0e111a] border-b border-white/10 flex items-center justify-between gap-3"
+          className="px-4 py-2.5 bg-forest-deep border-b border-linen/10 flex items-center justify-between gap-3"
           style={{ transform: 'translateZ(20px)' }}
         >
           {/* Traffic light control dots */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/90 shadow-sm" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/90 shadow-sm" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/90 shadow-sm" />
+            <span className="w-2.5 h-2.5 rounded-full bg-clay/90 shadow-sm" />
+            <span className="w-2.5 h-2.5 rounded-full bg-clay/90 shadow-sm" />
+            <span className="w-2.5 h-2.5 rounded-full bg-sage/90 shadow-sm" />
           </div>
 
           {/* Internal simulated hostname */}
           <div className="flex-1 max-w-[200px] truncate text-center">
-            <span className="text-[11px] font-mono text-slate-400 select-none">
+            <span className="text-[11px] font-mono text-sand select-none">
               {getEndpoint(project.id)}
             </span>
           </div>
 
           {/* SLA badge */}
-          <div className="flex items-center gap-1.5 shrink-0 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] font-mono text-emerald-400 font-semibold">
+          <div className="flex items-center gap-1.5 shrink-0 px-2 py-0.5 rounded-full bg-forest-deep/60 border border-sage/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-sage-ink animate-pulse" />
+            <span className="text-[10px] font-mono text-sand font-semibold">
               Operational
             </span>
           </div>
@@ -121,7 +121,7 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onIns
 
         {/* 16:9 Realistic Preview Viewport */}
         <div
-          className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-white/5 hologram-scanline"
+          className="relative aspect-[16/9] w-full overflow-hidden bg-forest-deep border-b border-linen/5 hologram-scanline"
           style={{ transform: 'translateZ(25px)' }}
         >
           <img
@@ -130,19 +130,19 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onIns
             loading="lazy"
             className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c13] via-[#0a0c13]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/25 to-transparent" />
 
           {/* Real-time telemetry metric overlay pill */}
           <div className="absolute top-3 right-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-[10px] font-mono text-amber-300 shadow-md">
-              <Activity className="w-3 h-3 text-amber-400 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest-deep/85 backdrop-blur-md border border-clay/40 text-[10px] font-mono text-sand shadow-md">
+              <Activity className="w-3 h-3 text-sand animate-pulse" />
               <span>{getMetricPill(project.id)}</span>
             </div>
           </div>
 
           {/* Category micro badge */}
           <div className="absolute bottom-3 left-3">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#050508]/85 backdrop-blur-md border border-white/10 text-[11px] font-mono text-slate-200">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-forest-deep/85 backdrop-blur-md border border-linen/10 text-[11px] font-mono text-sand">
               {project.category}
             </span>
           </div>
@@ -151,29 +151,29 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onIns
         {/* Card Body Content with 3D Depth Layering */}
         <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between space-y-3">
           <div style={{ transform: 'translateZ(30px)' }}>
-            <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-1 mb-1.5">
+            <h3 className="text-base sm:text-lg font-bold text-linen group-hover:text-sand transition-colors line-clamp-1 mb-1.5">
               {project.title}
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+            <p className="text-xs text-sand leading-relaxed line-clamp-2">
               {project.shortDescription}
             </p>
           </div>
 
           {/* Tech Stack Chips */}
           <div
-            className="flex flex-wrap gap-1.5 pt-2 border-t border-white/5"
+            className="flex flex-wrap gap-1.5 pt-2 border-t border-linen/5"
             style={{ transform: 'translateZ(25px)' }}
           >
             {project.techStack.slice(0, 4).map((tech, idx) => (
               <span
                 key={idx}
-                className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/10"
+                className="text-[10px] font-mono px-2 py-0.5 rounded bg-linen/[0.04] text-sand border border-linen/10"
               >
                 {tech}
               </span>
             ))}
             {project.techStack.length > 4 && (
-              <span className="text-[10px] font-mono px-1.5 py-0.5 text-slate-400">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 text-sand">
                 +{project.techStack.length - 4}
               </span>
             )}
@@ -181,13 +181,13 @@ export const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onIns
 
           {/* Dual Action Triggers */}
           <div
-            className="pt-4 border-t border-white/10 flex items-center justify-between gap-3"
+            className="pt-4 border-t border-linen/10 flex items-center justify-between gap-3"
             style={{ transform: 'translateZ(35px)' }}
           >
             {/* Primary: Inspect Architecture Blueprint */}
             <button
               onClick={() => onInspect(project)}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-all hover:scale-[1.01] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-clay-ink/15 hover:bg-clay-ink/25 text-sand border border-clay/40 text-xs font-semibold transition-all hover:scale-[1.01] cursor-pointer"
             >
               <Cpu className="w-3.5 h-3.5" />
               <span>Inspect Architecture Blueprint</span>

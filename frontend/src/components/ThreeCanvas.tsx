@@ -1,3 +1,4 @@
+import { palette } from '../config/palette';
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
@@ -11,7 +12,7 @@ export const ThreeCanvas: React.FC = () => {
 
     // 1. Scene, Camera, High-Performance WebGL Renderer
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xfffcf7, 0.0008);
+    scene.fog = new THREE.FogExp2(palette.linen, 0.0008);
 
     const camera = new THREE.PerspectiveCamera(
       60,
@@ -30,26 +31,26 @@ export const ThreeCanvas: React.FC = () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // 2. Vibrant Studio Colorful Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    // 2. Earth-tone lighting
+    const ambientLight = new THREE.AmbientLight(palette.linen, 1.2);
     scene.add(ambientLight);
 
-    const cobaltLight = new THREE.PointLight(0x3b66f5, 4.0, 95);
-    cobaltLight.position.set(20, 20, 20);
-    scene.add(cobaltLight);
+    const sageLight = new THREE.PointLight(palette.sage, 4.0, 95);
+    sageLight.position.set(20, 20, 20);
+    scene.add(sageLight);
 
-    const coralLight = new THREE.PointLight(0xff6b6b, 3.5, 95);
-    coralLight.position.set(-20, -20, 20);
-    scene.add(coralLight);
+    const clayLight = new THREE.PointLight(palette.clay, 3.5, 95);
+    clayLight.position.set(-20, -20, 20);
+    scene.add(clayLight);
 
-    const lavenderLight = new THREE.PointLight(0x8b5cf6, 3.0, 85);
-    lavenderLight.position.set(0, 30, -10);
-    scene.add(lavenderLight);
+    const sandLight = new THREE.PointLight(palette.sand, 3.0, 85);
+    sandLight.position.set(0, 30, -10);
+    scene.add(sandLight);
 
-    // 3. Central Faceted Polyhedron (Cobalt & Lavender Wireframe)
+    // 3. Faceted sage wireframe
     const icoGeo = new THREE.IcosahedronGeometry(11.5, 1);
     const icoMat = new THREE.MeshStandardMaterial({
-      color: 0x3b66f5,
+      color: palette.sage,
       wireframe: true,
       transparent: true,
       opacity: 0.45,
@@ -59,10 +60,10 @@ export const ThreeCanvas: React.FC = () => {
     const icosahedronMesh = new THREE.Mesh(icoGeo, icoMat);
     scene.add(icosahedronMesh);
 
-    // 4. Inner Concentric Torus Ring (Coral & Peach)
+    // 4. Inner clay ring
     const ringGeo = new THREE.TorusGeometry(15.5, 0.36, 16, 100);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xff6b6b,
+      color: palette.clay,
       wireframe: true,
       transparent: true,
       opacity: 0.5,
@@ -71,10 +72,10 @@ export const ThreeCanvas: React.FC = () => {
     champagneRing.rotation.x = Math.PI / 3.2;
     scene.add(champagneRing);
 
-    // 5. Outer Concentric Torus Ring (Cobalt & Mint)
+    // 5. Outer sand ring
     const outerRingGeo = new THREE.TorusGeometry(21.5, 0.32, 16, 120);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x8b5cf6,
+      color: palette.sand,
       wireframe: true,
       transparent: true,
       opacity: 0.45,
@@ -83,16 +84,14 @@ export const ThreeCanvas: React.FC = () => {
     outerRing.rotation.x = -Math.PI / 3.5;
     scene.add(outerRing);
 
-    // 6. Colorful Studio Confetti & Stardust Constellation (1,500 particles)
+    // 6. Background particles
     const particleCount = 1500;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const colorCobalt = new THREE.Color(0x3b66f5);
-    const colorCoral = new THREE.Color(0xff6b6b);
-    const colorLavender = new THREE.Color(0x8b5cf6);
-    const colorMint = new THREE.Color(0x10b981);
-    const colorSunny = new THREE.Color(0xf59e0b);
+    const sageColor = new THREE.Color(palette.sage);
+    const clayColor = new THREE.Color(palette.clay);
+    const sandColor = new THREE.Color(palette.sand);
 
     for (let i = 0; i < particleCount * 3; i += 3) {
       positions[i] = (Math.random() - 0.5) * 160;
@@ -100,11 +99,10 @@ export const ThreeCanvas: React.FC = () => {
       positions[i + 2] = (Math.random() - 0.5) * 160;
 
       const rand = Math.random();
-      let selectedColor = colorCobalt;
-      if (rand > 0.8) selectedColor = colorCoral;
-      else if (rand > 0.6) selectedColor = colorLavender;
-      else if (rand > 0.4) selectedColor = colorMint;
-      else if (rand > 0.2) selectedColor = colorSunny;
+      let selectedColor = sageColor;
+      if (rand > 0.8) selectedColor = clayColor;
+      else if (rand > 0.6) selectedColor = sandColor;
+      else if (rand > 0.2 && rand <= 0.4) selectedColor = clayColor;
 
       colors[i] = selectedColor.r;
       colors[i + 1] = selectedColor.g;

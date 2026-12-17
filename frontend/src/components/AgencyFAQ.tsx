@@ -32,19 +32,19 @@ export const AgencyFAQ: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-[#FFFFFF] w-full border-b border-slate-100">
+    <section id="faq" className="py-20 sm:py-28 bg-linen w-full border-b border-line">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/90 text-amber-800 text-xs font-mono font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clay-tint border border-sand/90 text-clay-ink text-xs font-mono font-semibold mb-3">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>✦ GOT QUESTIONS? WE HAVE ANSWERS</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-[#1a1f22]">
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-forest">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base">
+          <p className="mt-3 text-muted text-sm sm:text-base">
             Everything you need to know about working with Trio Craft, our timelines, and technology stack.
           </p>
         </div>
@@ -56,24 +56,24 @@ export const AgencyFAQ: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="card-hover-smooth rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#32C8BF] overflow-hidden"
+                className="card-hover-smooth rounded-2xl bg-linen border border-line/90 shadow-xs hover:border-sage overflow-hidden"
               >
                 <button
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-panel transition-colors"
                 >
-                  <span className="font-display font-bold text-base sm:text-lg text-[#1a1f22]">
+                  <span className="font-display font-bold text-base sm:text-lg text-forest">
                     {faq.q}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-amber-600' : ''
+                    className={`w-5 h-5 text-muted flex-shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-180 text-clay-ink' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-muted text-sm leading-relaxed border-t border-line bg-panel/50">
                     {faq.a}
                   </div>
                 )}

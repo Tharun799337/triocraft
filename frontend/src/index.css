@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --color-bg-ivory: #FFFCF7;
-    --color-bg-cream: #F8F5EF;
-    --color-bg-white: #FFFFFF;
-    --color-ink-primary: #25263A;
-    --color-ink-secondary: #5B5D7A;
-    --color-ink-muted: #8E90A6;
-    
-    /* Vibrant Studio Accents */
-    --color-cobalt: #3B66F5;
-    --color-mint: #10B981;
-    --color-lavender: #8B5CF6;
-    --color-peach: #FF8A65;
-    --color-coral: #FF6B6B;
-    --color-sunny: #F59E0B;
-  }
+@theme {
+  --color-forest: #2E3A2F;
+  --color-sage: #6B7F5B;
+  --color-sand: #D9C9B2;
+  --color-clay: #C96F4F;
+  --color-linen: #F8F6EE;
 
+  --color-forest-deep: color-mix(in srgb, var(--color-forest) 82%, black);
+  --color-sage-ink: color-mix(in srgb, var(--color-sage) 62%, var(--color-forest));
+  --color-clay-ink: color-mix(in srgb, var(--color-clay) 49%, var(--color-forest));
+  --color-clay-action: color-mix(in srgb, var(--color-clay) 66%, var(--color-forest));
+  --color-muted: color-mix(in srgb, var(--color-sage) 42%, var(--color-forest));
+  --color-panel: color-mix(in srgb, var(--color-sand) 34%, var(--color-linen));
+  --color-line: color-mix(in srgb, var(--color-sand) 86%, var(--color-sage));
+  --color-sage-tint: color-mix(in srgb, var(--color-sage) 12%, var(--color-linen));
+  --color-clay-tint: color-mix(in srgb, var(--color-clay) 13%, var(--color-linen));
+}
+
+@layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FFFFFF;
-    color: #1a1f22;
+    background-color: var(--color-linen);
+    color: var(--color-forest);
     color-scheme: light;
   }
 
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: #FFFFFF;
-    color: #1a1f22;
+    background-color: var(--color-linen);
+    color: var(--color-forest);
   }
 
   ::selection {
-    background: #FEE2E2;
-    color: #991B1B;
+    background: var(--color-clay-tint);
+    color: var(--color-clay-ink);
   }
 }
 
@@ -45,21 +46,21 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: var(--color-linen);
 }
 ::-webkit-scrollbar-thumb {
-  background: #E2E8F0;
+  background: var(--color-sand);
   border-radius: 9999px;
-  border: 2px solid #FFFFFF;
+  border: 2px solid var(--color-linen);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #32C8BF;
+  background: var(--color-sage);
 }
 
-/* ✦ Ultra-Smooth Card Hover & Brilliant White Elevation */
+/* Card hover */
 .card-hover-smooth {
   position: relative;
-  background-color: #FFFFFF;
+  background-color: var(--color-linen);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.3s ease;
@@ -67,9 +68,9 @@
 }
 .card-hover-smooth:hover {
   transform: translateY(-8px);
-  box-shadow: 0 22px 44px -12px rgba(50, 200, 191, 0.28),
-              0 8px 20px -6px rgba(15, 23, 42, 0.06);
-  border-color: #32C8BF !important;
+  box-shadow: 0 22px 44px -12px color-mix(in srgb, var(--color-sage) 28%, transparent),
+              0 8px 20px -6px color-mix(in srgb, var(--color-forest) 6%, transparent);
+  border-color: var(--color-sage) !important;
 }
 
 /* Shiny reflection glare effect across card on hover */
@@ -86,9 +87,9 @@
   height: 100%;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.4) 50%,
-    rgba(255, 255, 255, 0) 100%
+    transparent 0%,
+    color-mix(in srgb, var(--color-linen) 40%, transparent) 50%,
+    transparent 100%
   );
   transform: skewX(-20deg);
   pointer-events: none;
@@ -101,24 +102,24 @@
 
 /* Premium Light Frosted Glass Panels */
 .glass-card {
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--color-linen) 85%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(37, 38, 58, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(37, 38, 58, 0.05), 0 1px 3px rgba(37, 38, 58, 0.03);
+  border: 1px solid color-mix(in srgb, var(--color-forest) 8%, transparent);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-forest) 5%, transparent), 0 1px 3px color-mix(in srgb, var(--color-forest) 3%, transparent);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-card:hover {
-  border-color: rgba(59, 102, 245, 0.28);
-  box-shadow: 0 20px 40px -15px rgba(59, 102, 245, 0.12), 0 0 0 1px rgba(59, 102, 245, 0.15);
+  border-color: color-mix(in srgb, var(--color-sage) 28%, transparent);
+  box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--color-sage) 12%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-sage) 15%, transparent);
 }
 
 .glass-island {
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--color-linen) 92%, transparent);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(37, 38, 58, 0.08);
-  box-shadow: 0 20px 45px -12px rgba(37, 38, 58, 0.08), 0 1px 2px rgba(37, 38, 58, 0.04);
+  border: 1px solid color-mix(in srgb, var(--color-forest) 8%, transparent);
+  box-shadow: 0 20px 45px -12px color-mix(in srgb, var(--color-forest) 8%, transparent), 0 1px 2px color-mix(in srgb, var(--color-forest) 4%, transparent);
 }
 
 /* 3D Tilt Card Base */
@@ -146,8 +147,8 @@
 /* Subtle Scanlines Overlay */
 .scanlines-overlay {
   background: linear-gradient(
-    rgba(255, 255, 255, 0) 50%, 
-    rgba(37, 38, 58, 0.03) 50%
+    transparent 50%,
+    color-mix(in srgb, var(--color-forest) 3%, transparent) 50%
   );
   background-size: 100% 4px;
   pointer-events: none;
@@ -157,57 +158,14 @@
 .luxury-grid {
   background-size: 44px 44px;
   background-image: 
-    linear-gradient(to right, rgba(37, 38, 58, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 38, 58, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-forest) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-forest) 3.5%, transparent) 1px, transparent 1px);
 }
 
-/* Vibrant Colorful Brand Gradients */
-.text-gradient-primary {
-  background: linear-gradient(135deg, #25263A 0%, #3B66F5 50%, #8B5CF6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-extraordinary {
-  background: linear-gradient(135deg, #3B66F5 0%, #8B5CF6 35%, #FF6B6B 75%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-coral-peach {
-  background: linear-gradient(135deg, #FF6B6B 0%, #FF8A65 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-cobalt-lavender {
-  background: linear-gradient(135deg, #3B66F5 0%, #8B5CF6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-mint-teal {
-  background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* TrioCraft Brand Gradients (Cobalt & Coral) */
-.text-gradient-copper-teal {
-  background: linear-gradient(135deg, #3B66F5 0%, #8B5CF6 45%, #FF6B6B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-copper {
-  background: linear-gradient(135deg, #FF6B6B 0%, #FF8A65 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-teal {
-  background: linear-gradient(135deg, #3B66F5 0%, #06B6D4 100%);
-  -webkit-background-clip: text;
+/* Earth-tone headline accent */
+.text-gradient-earth {
+  background: linear-gradient(120deg, var(--color-forest) 5%, var(--color-clay-ink) 95%);
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -220,7 +178,7 @@
   margin-left: -300px;
   margin-top: -300px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 210, 255, 0.45) 0%, rgba(255, 213, 191, 0.3) 35%, rgba(188, 234, 213, 0.15) 60%, transparent 75%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-sand) 45%, transparent) 0%, color-mix(in srgb, var(--color-clay) 30%, transparent) 35%, color-mix(in srgb, var(--color-sage) 15%, transparent) 60%, transparent 75%);
   z-index: 1;
   transition: opacity 0.3s ease;
 }
@@ -233,21 +191,21 @@
   transform: scale(1.05);
 }
 
-/* Colorful Studio Shadows */
+/* Card shadows */
 .shadow-glow-cobalt {
-  box-shadow: 0 10px 25px -5px rgba(59, 102, 245, 0.3);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--color-sage) 30%, transparent);
 }
 .shadow-glow-coral {
-  box-shadow: 0 10px 25px -5px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--color-clay) 30%, transparent);
 }
 .shadow-glow-lavender {
-  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--color-sage) 25%, transparent);
 }
 .shadow-glow-mint {
-  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--color-sage) 25%, transparent);
 }
 .shadow-card-3d {
-  box-shadow: 0 20px 40px -15px rgba(37, 38, 58, 0.08), 0 0 15px -3px rgba(59, 102, 245, 0.05);
+  box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--color-forest) 8%, transparent), 0 0 15px -3px color-mix(in srgb, var(--color-sage) 5%, transparent);
 }
 
 /* Typography display */
@@ -255,33 +213,33 @@
   font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Raiseup Agency Banner Outline Text Effect */
+/* Banner outline text */
 .text-outline-crimson {
   color: transparent;
-  -webkit-text-stroke: 2px #991B1B;
+  -webkit-text-stroke: 2px var(--color-clay-ink);
 }
 @media (min-width: 768px) {
   .text-outline-crimson {
-    -webkit-text-stroke: 2.5px #991B1B;
+    -webkit-text-stroke: 2.5px var(--color-clay-ink);
   }
 }
 
 .text-outline-slate {
   color: transparent;
-  -webkit-text-stroke: 2px #1E293B;
+  -webkit-text-stroke: 2px var(--color-forest);
 }
 
-/* Raiseup Vibrant Golden Button */
-.btn-raiseup-gold {
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  color: #FFFFFF;
+/* Primary action */
+.btn-brand {
+  background: var(--color-clay-action);
+  color: var(--color-linen);
   font-weight: 700;
-  box-shadow: 0 8px 24px -4px rgba(217, 119, 6, 0.4);
+  box-shadow: 0 8px 24px -4px color-mix(in srgb, var(--color-clay) 40%, transparent);
   transition: all 0.25s ease;
 }
-.btn-raiseup-gold:hover {
-  background: linear-gradient(135deg, #FBBF24 0%, #EA580C 100%);
+.btn-brand:hover {
+  background: var(--color-forest);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(217, 119, 6, 0.5);
+  box-shadow: 0 12px 28px -4px color-mix(in srgb, var(--color-clay) 50%, transparent);
 }
 

@@ -1,3 +1,4 @@
+import { palette } from '../config/palette';
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
@@ -52,18 +53,18 @@ export const TrioCraft3DLogo: React.FC<TrioCraft3DLogoProps> = ({
     scene.add(logoGroup);
 
     // 3. Dynamic Specular Lights (Cyan & Copper)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(palette.linen, 0.9);
     scene.add(ambientLight);
 
-    const cyanLight = new THREE.PointLight(0x00e5c9, 3.5, 35);
+    const cyanLight = new THREE.PointLight(palette.sage, 3.5, 35);
     cyanLight.position.set(-8, 8, 12);
     scene.add(cyanLight);
 
-    const copperLight = new THREE.PointLight(0xf59e0b, 3.5, 35);
+    const copperLight = new THREE.PointLight(palette.clay, 3.5, 35);
     copperLight.position.set(8, -8, 12);
     scene.add(copperLight);
 
-    const frontSpecular = new THREE.DirectionalLight(0xffffff, 1.2);
+    const frontSpecular = new THREE.DirectionalLight(palette.linen, 1.2);
     frontSpecular.position.set(0, 0, 20);
     scene.add(frontSpecular);
 
@@ -108,8 +109,8 @@ export const TrioCraft3DLogo: React.FC<TrioCraft3DLogoProps> = ({
 
     // Material 1: Metallic Cyan / Teal
     const tealMaterial = new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9,
-      emissive: 0x004e5b,
+      color: palette.sage,
+      emissive: palette.forest,
       emissiveIntensity: 0.35,
       metalness: 0.9,
       roughness: 0.15,
@@ -117,8 +118,8 @@ export const TrioCraft3DLogo: React.FC<TrioCraft3DLogoProps> = ({
 
     // Material 2: Metallic Copper / Bronze
     const copperMaterial = new THREE.MeshStandardMaterial({
-      color: 0xf59e0b,
-      emissive: 0x451a03,
+      color: palette.clay,
+      emissive: palette.forest,
       emissiveIntensity: 0.35,
       metalness: 0.92,
       roughness: 0.18,
@@ -172,7 +173,7 @@ export const TrioCraft3DLogo: React.FC<TrioCraft3DLogoProps> = ({
           side: THREE.DoubleSide,
           metalness: 0.85,
           roughness: 0.2,
-          emissive: 0x05131f,
+          emissive: palette.forest,
           emissiveIntensity: 0.4,
         });
 
@@ -321,7 +322,7 @@ export const TrioCraft3DLogo: React.FC<TrioCraft3DLogoProps> = ({
           className="absolute inset-0 rounded-full blur-xl pointer-events-none transition-opacity duration-500 -z-10"
           style={{
             background:
-              'radial-gradient(circle, rgba(14, 165, 233, 0.35) 0%, rgba(245, 158, 11, 0.25) 50%, transparent 75%)',
+              'radial-gradient(circle, rgba(107,127,91,0.35) 0%, rgba(201,111,79,0.25) 50%, transparent 75%)',
             opacity: isHovered ? 0.9 : 0.55,
             transform: `scale(${isHovered ? 1.3 : 1.1})`,
           }}

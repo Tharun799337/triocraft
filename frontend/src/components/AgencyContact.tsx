@@ -31,74 +31,74 @@ export const AgencyContact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-[#FFFFFF] w-full border-b border-slate-100">
+    <section id="contact" className="py-20 sm:py-28 bg-linen w-full border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           {/* Left Column: Direct Agency Contact Details (Raiseup Contact Style) */}
           <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <span className="text-xs font-mono font-bold tracking-widest text-amber-600 uppercase">
+            <span className="text-xs font-mono font-bold tracking-widest text-clay-ink uppercase">
               ✦ LET&apos;S TALK BUSINESS
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-[#1a1f22] mt-2">
+            <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-forest mt-2">
               Ready to Build Something Extraordinary?
             </h2>
 
-            <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-muted text-sm sm:text-base leading-relaxed">
               Whether you need a full hospital management system, a festival event portal, viral influencer marketing, or a custom AI bot, our team is ready to deliver.
             </p>
 
             <div className="mt-8 space-y-6 w-full">
               {/* Channel 1: Location */}
-              <div className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 flex-shrink-0">
+              <div className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-linen border border-line/90 shadow-xs">
+                <div className="w-12 h-12 rounded-xl bg-clay-tint border border-sand flex items-center justify-center text-clay-ink flex-shrink-0">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono font-bold text-slate-400 uppercase">Studio Headquarters</div>
-                  <div className="text-sm font-bold text-[#1a1f22] mt-0.5">Hyderabad, Telangana, India</div>
-                  <div className="text-xs text-slate-500">Delivering for clients globally (US, UK, UAE, India)</div>
+                  <div className="text-xs font-mono font-bold text-muted uppercase">Studio Headquarters</div>
+                  <div className="text-sm font-bold text-forest mt-0.5">Hyderabad, Telangana, India</div>
+                  <div className="text-xs text-muted">Delivering for clients globally (US, UK, UAE, India)</div>
                 </div>
               </div>
 
               {/* Channel 2: Consultation */}
               <a
                 href="mailto:trioocraaft@gmail.com?subject=Project%20Discovery%20Call%20Request"
-                className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs block text-left group"
+                className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-linen border border-line/90 shadow-xs block text-left group"
               >
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-sage-tint border border-sand flex items-center justify-center text-sage-ink flex-shrink-0 group-hover:scale-110 transition-transform">
                   <Calendar className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono font-bold text-slate-400 uppercase">Consultation &amp; Scoping</div>
-                  <div className="text-sm font-bold text-[#1a1f22] group-hover:text-emerald-700 transition-colors mt-0.5">
+                  <div className="text-xs font-mono font-bold text-muted uppercase">Consultation &amp; Scoping</div>
+                  <div className="text-sm font-bold text-forest group-hover:text-sage-ink transition-colors mt-0.5">
                     Schedule Discovery Call
                   </div>
-                  <div className="text-xs text-emerald-600 font-semibold">Free architecture &amp; feasibility session ➔</div>
+                  <div className="text-xs text-sage-ink font-semibold">Free architecture &amp; feasibility session ➔</div>
                 </div>
               </a>
 
               {/* Channel 3: Email */}
               <a
                 href="mailto:trioocraaft@gmail.com"
-                className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs block text-left group"
+                className="card-hover-smooth card-shine flex items-start gap-4 p-4 rounded-2xl bg-linen border border-line/90 shadow-xs block text-left group"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 flex-shrink-0 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-sage-tint border border-sand flex items-center justify-center text-sage-ink flex-shrink-0 group-hover:scale-110 transition-transform">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono font-bold text-slate-400 uppercase">Official Inquiries</div>
-                  <div className="text-sm font-bold text-[#1a1f22] group-hover:text-amber-600 transition-colors mt-0.5">
+                  <div className="text-xs font-mono font-bold text-muted uppercase">Official Inquiries</div>
+                  <div className="text-sm font-bold text-forest group-hover:text-clay-ink transition-colors mt-0.5">
                    trioocraaft@gmail.com
                   </div>
-                  <div className="text-xs text-slate-500">Fast 2-hour response guarantee</div>
+                  <div className="text-xs text-muted">Fast 2-hour response guarantee</div>
                 </div>
               </a>
 
               {/* Guarantee Pill */}
-              <div className="flex items-center gap-2 text-xs font-mono text-slate-600 pt-2">
-                <Clock className="w-4 h-4 text-amber-500" />
+              <div className="flex items-center gap-2 text-xs font-mono text-muted pt-2">
+                <Clock className="w-4 h-4 text-clay-ink" />
                 <span>NDA &amp; Intellectual Property Protection Guaranteed</span>
               </div>
             </div>
@@ -107,18 +107,18 @@ export const AgencyContact: React.FC = () => {
 
           {/* Right Column: Clean Consultation Form (Raiseup Style) */}
           <div className="lg:col-span-7 w-full">
-            <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl">
+            <div className="p-8 sm:p-10 rounded-3xl bg-linen border border-line shadow-xl">
               
               {submitted ? (
                 <div className="py-12 flex flex-col items-center text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-sage-tint text-sage-ink flex items-center justify-center">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
-                  <h3 className="font-display font-extrabold text-2xl text-[#1a1f22]">
+                  <h3 className="font-display font-extrabold text-2xl text-forest">
                     Proposal Request Received!
                   </h3>
-                  <p className="text-sm text-slate-600 max-w-md">
-                    Thank you, <strong className="text-[#1a1f22]">{formData.name}</strong>. Our senior solutions architect will contact you at <strong className="text-[#1a1f22]">{formData.email}</strong> within 2 hours with project estimates.
+                  <p className="text-sm text-muted max-w-md">
+                    Thank you, <strong className="text-forest">{formData.name}</strong>. Our senior solutions architect will contact you at <strong className="text-forest">{formData.email}</strong> within 2 hours with project estimates.
                   </p>
                   <button
                     onClick={() => {
@@ -132,23 +132,23 @@ export const AgencyContact: React.FC = () => {
                         message: '',
                       });
                     }}
-                    className="btn-raiseup-gold px-6 py-2.5 rounded-full text-xs font-bold uppercase mt-4 cursor-pointer"
+                    className="btn-brand px-6 py-2.5 rounded-full text-xs font-bold uppercase mt-4 cursor-pointer"
                   >
                     Submit Another Query
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 text-left">
-                  <h3 className="font-display font-extrabold text-2xl text-[#1a1f22] mb-1">
+                  <h3 className="font-display font-extrabold text-2xl text-forest mb-1">
                     Request a Free Quote
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mb-6">
+                  <p className="text-xs sm:text-sm text-muted mb-6">
                     Fill out your requirements below and receive an architectural scope &amp; budget estimate.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-2">
                         Your Name *
                       </label>
                       <input
@@ -157,12 +157,12 @@ export const AgencyContact: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. John Doe"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-line focus:border-clay focus:ring-2 focus:ring-sand outline-none text-sm transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-2">
                         Email Address *
                       </label>
                       <input
@@ -171,14 +171,14 @@ export const AgencyContact: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="john@company.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-line focus:border-clay focus:ring-2 focus:ring-sand outline-none text-sm transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-2">
                         Phone / WhatsApp
                       </label>
                       <input
@@ -186,18 +186,18 @@ export const AgencyContact: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="Your WhatsApp number"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-line focus:border-clay focus:ring-2 focus:ring-sand outline-none text-sm transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-2">
                         Service Required *
                       </label>
                       <select
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm bg-white cursor-pointer transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-line focus:border-clay focus:ring-2 focus:ring-sand outline-none text-sm bg-linen cursor-pointer transition-all"
                       >
                         <option value="Website & App Development">Website &amp; App Development</option>
                         <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO Growth</option>
@@ -212,7 +212,7 @@ export const AgencyContact: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-2">
                       Project Details &amp; Objectives *
                     </label>
                     <textarea
@@ -221,12 +221,12 @@ export const AgencyContact: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your timeline, expected features, goals, or current bottlenecks..."
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-line focus:border-clay focus:ring-2 focus:ring-sand outline-none text-sm transition-all"
                     />
                   </div>
 
                   {error && (
-                    <div className="flex items-center gap-2 text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm">
+                    <div className="flex items-center gap-2 text-clay-ink bg-clay-tint border border-sand rounded-xl px-4 py-3 text-sm">
                       <span>⚠️</span> {error}
                     </div>
                   )}
@@ -234,7 +234,7 @@ export const AgencyContact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full btn-raiseup-gold py-4 rounded-xl text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
+                    className="w-full btn-brand py-4 rounded-xl text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
                   >
                     {loading ? (
                       <span>Transmitting Query...</span>

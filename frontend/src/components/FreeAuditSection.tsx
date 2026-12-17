@@ -34,22 +34,22 @@ export const FreeAuditSection: React.FC = () => {
   };
 
   return (
-    <section id="free-audit" className="w-full py-16 sm:py-20 bg-[#FAF7F2] border-y border-slate-200">
+    <section id="free-audit" className="w-full py-16 sm:py-20 bg-panel border-y border-line">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white border border-slate-200 p-7 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-3xl bg-linen border border-line p-7 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-mono font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-clay-tint border border-sand text-clay-ink text-xs font-mono font-bold uppercase tracking-wider">
               <Video className="w-3.5 h-3.5" />
               <span>Free Website Audit</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-[#1a1f22]">
+            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-forest">
               3 Things Losing You Customers
             </h2>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="text-sm sm:text-base text-muted leading-relaxed">
               We record a short video audit of your website — 3 things losing you customers — free, no obligation.
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs font-mono text-slate-500">
-              <FileDown className="w-4 h-4 text-teal-600 shrink-0" />
+            <div className="pt-2 flex items-center gap-2 text-xs font-mono text-muted">
+              <FileDown className="w-4 h-4 text-sage-ink shrink-0" />
               <span>
                 Bonus: 10-Point Website Checklist for Business Owners (PDF [TO FILL] — sent via auto-reply)
               </span>
@@ -58,10 +58,10 @@ export const FreeAuditSection: React.FC = () => {
 
           <div className="lg:col-span-6">
             {submitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                <div className="font-display font-bold text-[#1a1f22]">Audit Request Received!</div>
-                <p className="text-xs text-[#475569]">
+              <div className="p-6 rounded-2xl bg-sage-tint border border-sand text-center space-y-2">
+                <CheckCircle2 className="w-8 h-8 text-sage-ink mx-auto" />
+                <div className="font-display font-bold text-forest">Audit Request Received!</div>
+                <p className="text-xs text-muted">
                   We reply within 2 hours, 7 days a week, with your video audit &amp; checklist.
                 </p>
               </div>
@@ -73,7 +73,7 @@ export const FreeAuditSection: React.FC = () => {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="Your website URL (e.g. https://yourbusiness.com)"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-[#1a1f22] focus:outline-none focus:border-teal-500"
+                  className="w-full px-4 py-3 rounded-xl bg-panel border border-line text-sm text-forest focus:outline-none focus:border-sage"
                 />
                 <input
                   type="text"
@@ -81,12 +81,12 @@ export const FreeAuditSection: React.FC = () => {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="Your WhatsApp number or Email"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-[#1a1f22] focus:outline-none focus:border-teal-500"
+                  className="w-full px-4 py-3 rounded-xl bg-panel border border-line text-sm text-forest focus:outline-none focus:border-sage"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full btn-raiseup-gold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full btn-brand py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{loading ? 'Sending...' : 'Send My Free Audit'}</span>

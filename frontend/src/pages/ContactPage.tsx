@@ -77,49 +77,49 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               
               {/* Availability & Response Box */}
-              <div className="rounded-2xl glass-card p-6 bg-white/95 border border-slate-200 shadow-card-3d space-y-4">
+              <div className="rounded-2xl glass-card p-6 bg-linen/95 border border-line shadow-card-3d space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                  <h3 className="text-base font-bold font-display text-[#25263A]">Studio Availability</h3>
+                  <span className="w-3 h-3 rounded-full bg-sage-ink animate-pulse" />
+                  <h3 className="text-base font-bold font-display text-forest">Studio Availability</h3>
                 </div>
 
-                <p className="text-xs text-[#5B5D7A] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   Currently accepting new projects for Q4 &amp; 2027. Available for direct contracts, advisory consultations, healthcare platforms, and rapid MVP builds.
                 </p>
 
-                <div className="pt-2 border-t border-slate-200 space-y-2.5 text-xs text-[#5B5D7A] font-mono">
+                <div className="pt-2 border-t border-line space-y-2.5 text-xs text-muted font-mono">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <Clock className="w-4 h-4 text-sage-ink shrink-0" />
                     <span>Response Time: We reply within 2 hours</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <MapPin className="w-4 h-4 text-sage-ink shrink-0" />
                     <span>{PROFILE.location}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-sage-ink shrink-0" />
                     <span>NDA &amp; IP Protection Friendly</span>
                   </div>
                 </div>
               </div>
 
               {/* Direct Channels Cards */}
-              <div className="rounded-2xl glass-card p-6 bg-white/95 border border-slate-200 shadow-card-3d space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#25263A] font-mono">
+              <div className="rounded-2xl glass-card p-6 bg-linen/95 border border-line shadow-card-3d space-y-3">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-forest font-mono">
                   Direct Contact Channels
                 </h3>
 
                 {/* 1. Phone (Click-to-call) */}
                 <a
                   href={`tel:${SITE_PHONE_TEL}`}
-                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 flex items-center gap-3 transition-colors"
+                  className="p-3.5 rounded-xl bg-panel border border-line hover:border-sage flex items-center gap-3 transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-sage-tint border border-sand flex items-center justify-center text-sage-ink shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <div className="text-[11px] text-[#5B5D7A] font-medium font-mono">Call Us</div>
-                    <div className="text-xs font-semibold text-[#25263A]">{SITE_PHONE_DISPLAY}</div>
+                    <div className="text-[11px] text-muted font-medium font-mono">Call Us</div>
+                    <div className="text-xs font-semibold text-forest">{SITE_PHONE_DISPLAY}</div>
                   </div>
                 </a>
 
@@ -128,36 +128,36 @@ export const ContactPage: React.FC = () => {
                   href={SITE_WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 hover:bg-[#25D366]/20 flex items-center gap-3 transition-colors"
+                  className="p-3.5 rounded-xl bg-sage-ink/10 border border-sage/30 hover:bg-sage-ink/20 flex items-center gap-3 transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#25D366] flex items-center justify-center text-white shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-sage-ink flex items-center justify-center text-linen shrink-0">
                     <MessageCircle className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <div className="text-[11px] text-[#15803d] font-medium font-mono">WhatsApp Chat</div>
-                    <div className="text-xs font-semibold text-[#25263A]">Message on WhatsApp</div>
+                    <div className="text-[11px] text-sage-ink font-medium font-mono">WhatsApp Chat</div>
+                    <div className="text-xs font-semibold text-forest">Message on WhatsApp</div>
                   </div>
                 </a>
 
                 {/* 3. Email with copy */}
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-xl bg-panel border border-line flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-sage-tint border border-sand flex items-center justify-center text-sage-ink shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="truncate">
-                      <div className="text-[11px] text-[#5B5D7A] font-medium font-mono">Direct Email</div>
-                      <a href={`mailto:${SITE_EMAIL}`} className="text-xs font-semibold text-[#25263A] hover:text-indigo-600 truncate block">
+                      <div className="text-[11px] text-muted font-medium font-mono">Direct Email</div>
+                      <a href={`mailto:${SITE_EMAIL}`} className="text-xs font-semibold text-forest hover:text-sage-ink truncate block">
                         {SITE_EMAIL}
                       </a>
                     </div>
                   </div>
                   <button
                     onClick={copyEmail}
-                    className="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[#25263A] transition-colors cursor-pointer shrink-0 shadow-2xs"
+                    className="p-2 rounded-lg bg-linen border border-line hover:bg-panel text-forest transition-colors cursor-pointer shrink-0 shadow-2xs"
                     title="Copy Email"
                   >
-                    {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <Check className="w-4 h-4 text-sage-ink" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
@@ -167,28 +167,28 @@ export const ContactPage: React.FC = () => {
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center gap-2.5 text-xs text-[#25263A] hover:text-indigo-600 hover:border-indigo-400 transition-colors w-full"
+                    className="p-3 rounded-xl bg-panel border border-line flex items-center justify-center gap-2.5 text-xs text-forest hover:text-sage-ink hover:border-sage transition-colors w-full"
                   >
-                    <LinkedinIcon className="w-4 h-4 text-[#25263A]" />
+                    <LinkedinIcon className="w-4 h-4 text-forest" />
                     <span>LinkedIn Profile</span>
                   </a>
                 </div>
               </div>
 
               {/* FAQ Accordion Box */}
-              <div className="rounded-2xl glass-card p-6 bg-white/95 border border-slate-200 shadow-card-3d space-y-4">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#25263A] flex items-center gap-2 font-mono">
-                  <HelpCircle className="w-4 h-4 text-indigo-600" />
+              <div className="rounded-2xl glass-card p-6 bg-linen/95 border border-line shadow-card-3d space-y-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-forest flex items-center gap-2 font-mono">
+                  <HelpCircle className="w-4 h-4 text-sage-ink" />
                   Frequently Asked Questions
                 </h3>
 
                 <div className="space-y-3">
                   {faqs.map((faq, idx) => (
-                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <div className="text-xs font-bold text-[#25263A]">
+                    <div key={idx} className="p-3.5 rounded-xl bg-panel border border-line space-y-1.5">
+                      <div className="text-xs font-bold text-forest">
                         {faq.q}
                       </div>
-                      <div className="text-xs text-[#5B5D7A] leading-relaxed">
+                      <div className="text-xs text-muted leading-relaxed">
                         {faq.a}
                       </div>
                     </div>

@@ -15,7 +15,7 @@ export const RootLayout: React.FC = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1a1f22] selection:bg-[#FEE2E2] selection:text-[#991B1B] relative">
+    <div className="min-h-screen flex flex-col bg-linen text-forest selection:bg-clay-tint selection:text-clay-ink relative">
       <ScrollToTop />
       {isHome ? (
         <Outlet />

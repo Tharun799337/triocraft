@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SERVICES } from '../data/services';
 import { PROFILE } from '../data/profile';
+import { palette } from '../config/palette';
 import { submitContact } from '../lib/contacts';
 import { Button } from './Button';
 import { 
@@ -122,6 +123,7 @@ export const ContactForm: React.FC = () => {
       setSubmitSuccess(true);
       confetti({
         particleCount: 80,
+        colors: [palette.forest, palette.sage, palette.sand, palette.clay],
         spread: 70,
         origin: { y: 0.6 },
       });
@@ -134,22 +136,22 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-2xl glass-card p-6 sm:p-10 bg-white/95 border border-slate-200 shadow-card-3d text-[#25263A]">
+    <div className="w-full max-w-2xl mx-auto rounded-2xl glass-card p-6 sm:p-10 bg-linen/95 border border-line shadow-card-3d text-forest">
       {submitSuccess ? (
         <div className="text-center py-8 space-y-6">
-          <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 mx-auto flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-sage-tint border border-sand text-sage-ink mx-auto flex items-center justify-center">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
           <div>
-            <h3 className="text-2xl font-bold font-display text-[#25263A] mb-2">
+            <h3 className="text-2xl font-bold font-display text-forest mb-2">
               Quote request received
             </h3>
-            <p className="text-[#5B5D7A] text-sm max-w-md mx-auto leading-relaxed">
-              Thank you, <strong className="text-[#25263A]">{formData.name}</strong>. We reply within 2 hours, 7 days a week.
+            <p className="text-muted text-sm max-w-md mx-auto leading-relaxed">
+              Thank you, <strong className="text-forest">{formData.name}</strong>. We reply within 2 hours, 7 days a week.
             </p>
-            <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-[#475569] space-y-1.5">
-              <div className="font-bold text-[#1a1f22] uppercase tracking-wider font-mono text-[11px]">What happens next</div>
+            <div className="mt-4 p-4 rounded-xl bg-panel border border-line text-left text-xs text-muted space-y-1.5">
+              <div className="font-bold text-forest uppercase tracking-wider font-mono text-[11px]">What happens next</div>
               <div>1. We review your details and reply within 2 hours</div>
               <div>2. Free consultation call to align on goals</div>
               <div>3. Clear fixed quote &amp; delivery timeline</div>
@@ -169,7 +171,7 @@ export const ContactForm: React.FC = () => {
                 message: ''
               });
             }}
-            className="text-xs text-indigo-600 hover:underline inline-block pt-2 font-medium"
+            className="text-xs text-sage-ink hover:underline inline-block pt-2 font-medium"
           >
             ← Submit Another Enquiry
           </button>
@@ -177,14 +179,14 @@ export const ContactForm: React.FC = () => {
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {submitError && (
-            <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3 text-red-800 text-sm">
-              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+            <div role="alert" className="p-4 rounded-xl bg-clay-tint border border-sand flex items-start gap-3 text-clay-ink text-sm">
+              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-clay-ink" />
               <div>
                 <p className="font-semibold">Unable to submit form</p>
-                <p className="text-xs mt-1 text-red-700">{submitError}</p>
+                <p className="text-xs mt-1 text-clay-ink">{submitError}</p>
                 <p className="text-xs mt-2">
                   You can email us directly at{' '}
-                  <a href={`mailto:${PROFILE.email}`} className="underline font-bold text-[#25263A]">
+                  <a href={`mailto:${PROFILE.email}`} className="underline font-bold text-forest">
                     {PROFILE.email}
                   </a>
                 </p>
@@ -195,8 +197,8 @@ export const ContactForm: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Name */}
             <div>
-              <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-                Your Name <span className="text-indigo-600">*</span>
+              <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
+                Your Name <span className="text-sage-ink">*</span>
               </label>
               <input
                 id="name"
@@ -205,16 +207,16 @@ export const ContactForm: React.FC = () => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g. Alex Rivera"
-                className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl bg-panel border text-forest text-sm placeholder-muted focus:outline-none focus:bg-linen focus:ring-2 transition-all ${
                   errors.name 
-                    ? 'border-red-400 focus:ring-red-200' 
-                    : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                    ? 'border-clay focus:ring-sand'
+                    : 'border-line focus:border-sage focus:ring-sand'
                 }`}
                 aria-invalid={!!errors.name}
                 aria-describedby={errors.name ? 'name-error' : undefined}
               />
               {errors.name && (
-                <p id="name-error" className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-mono">
+                <p id="name-error" className="mt-1.5 text-xs text-clay-ink flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.name}
                 </p>
@@ -223,8 +225,8 @@ export const ContactForm: React.FC = () => {
 
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-                Your Email <span className="text-indigo-600">*</span>
+              <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
+                Your Email <span className="text-sage-ink">*</span>
               </label>
               <input
                 id="email"
@@ -233,16 +235,16 @@ export const ContactForm: React.FC = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="alex@company.com"
-                className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl bg-panel border text-forest text-sm placeholder-muted focus:outline-none focus:bg-linen focus:ring-2 transition-all ${
                   errors.email 
-                    ? 'border-red-400 focus:ring-red-200' 
-                    : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                    ? 'border-clay focus:ring-sand'
+                    : 'border-line focus:border-sage focus:ring-sand'
                 }`}
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? 'email-error' : undefined}
               />
               {errors.email && (
-                <p id="email-error" className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-mono">
+                <p id="email-error" className="mt-1.5 text-xs text-clay-ink flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.email}
                 </p>
@@ -253,7 +255,7 @@ export const ContactForm: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Phone / WhatsApp */}
             <div>
-              <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
+              <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
                 Phone / WhatsApp
               </label>
               <input
@@ -263,24 +265,24 @@ export const ContactForm: React.FC = () => {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Your WhatsApp number"
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-panel border border-line text-forest text-sm placeholder-muted focus:outline-none focus:bg-linen focus:border-sage focus:ring-2 focus:ring-sand transition-all"
               />
             </div>
 
             {/* Service Selection */}
             <div>
-              <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-                Select Service <span className="text-indigo-600">*</span>
+              <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
+                Select Service <span className="text-sage-ink">*</span>
               </label>
               <select
                 id="service"
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 rounded-xl bg-slate-50 text-[#25263A] text-sm border focus:outline-none focus:bg-white focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl bg-panel text-forest text-sm border focus:outline-none focus:bg-linen focus:ring-2 transition-all ${
                   errors.service
-                    ? 'border-red-400 focus:ring-red-200'
-                    : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                    ? 'border-clay focus:ring-sand'
+                    : 'border-line focus:border-sage focus:ring-sand'
                 }`}
                 aria-invalid={!!errors.service}
               >
@@ -293,7 +295,7 @@ export const ContactForm: React.FC = () => {
                 <option value="other-custom">Other / Custom AI &amp; Web Project</option>
               </select>
               {errors.service && (
-                <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-mono">
+                <p className="mt-1.5 text-xs text-clay-ink flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.service}
                 </p>
@@ -304,8 +306,8 @@ export const ContactForm: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* Company (Optional) */}
             <div>
-              <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-                Company <span className="text-[#8E90A6] text-[11px] font-normal">(Optional)</span>
+              <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
+                Company <span className="text-muted text-[11px] font-normal">(Optional)</span>
               </label>
               <input
                 id="company"
@@ -314,13 +316,13 @@ export const ContactForm: React.FC = () => {
                 value={formData.company}
                 onChange={handleChange}
                 placeholder="Your business or brand name"
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-panel border border-line text-forest text-sm placeholder-muted focus:outline-none focus:bg-linen focus:border-sage focus:ring-2 focus:ring-sand transition-all"
               />
             </div>
 
             {/* Estimated Budget (INR) */}
             <div>
-              <label htmlFor="budget" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
+              <label htmlFor="budget" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
                 Estimated Budget (₹)
               </label>
               <select
@@ -328,7 +330,7 @@ export const ContactForm: React.FC = () => {
                 name="budget"
                 value={formData.budget}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 text-[#25263A] text-sm border border-slate-200 focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-panel text-forest text-sm border border-line focus:outline-none focus:bg-linen focus:border-sage focus:ring-2 focus:ring-sand transition-all"
               >
                 {RUPEE_BUDGET_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -341,8 +343,8 @@ export const ContactForm: React.FC = () => {
 
           {/* Project Details */}
           <div>
-            <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-[#25263A] mb-2 font-mono">
-              Project Details <span className="text-indigo-600">*</span>
+            <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-forest mb-2 font-mono">
+              Project Details <span className="text-sage-ink">*</span>
             </label>
             <textarea
               id="message"
@@ -351,16 +353,16 @@ export const ContactForm: React.FC = () => {
               value={formData.message}
               onChange={handleChange}
               placeholder="Tell us about what you are building, target timeline, key technical requirements, or problems you need solved..."
-              className={`w-full px-4 py-3 rounded-xl bg-slate-50 border text-[#25263A] text-sm placeholder-[#8E90A6] focus:outline-none focus:bg-white focus:ring-2 transition-all ${
+              className={`w-full px-4 py-3 rounded-xl bg-panel border text-forest text-sm placeholder-muted focus:outline-none focus:bg-linen focus:ring-2 transition-all ${
                 errors.message 
-                  ? 'border-red-400 focus:ring-red-200' 
-                  : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+                  ? 'border-clay focus:ring-sand'
+                  : 'border-line focus:border-sage focus:ring-sand'
               }`}
               aria-invalid={!!errors.message}
               aria-describedby={errors.message ? 'message-error' : undefined}
             />
             {errors.message && (
-              <p id="message-error" className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-mono">
+              <p id="message-error" className="mt-1.5 text-xs text-clay-ink flex items-center gap-1 font-mono">
                 <AlertCircle className="w-3.5 h-3.5" />
                 {errors.message}
               </p>
@@ -379,7 +381,7 @@ export const ContactForm: React.FC = () => {
             Get Free Consultation &amp; Quote
           </Button>
 
-          <p className="text-center text-xs text-[#5B5D7A] font-mono">
+          <p className="text-center text-xs text-muted font-mono">
             We reply within 2 hours, 7 days a week.
           </p>
         </form>

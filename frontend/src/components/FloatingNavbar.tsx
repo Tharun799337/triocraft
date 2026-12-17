@@ -49,10 +49,22 @@ const servicesList: SubItem[] = [
     icon: Globe
   },
   {
-    name: 'Hospital & Healthcare HMS',
-    desc: 'CareGrid clinical ERP, bed telemetry & patient portal',
-    href: '/services',
+    name: 'Websites for Restaurants',
+    desc: 'Online menu, direct ordering, table booking & launch promotion',
+    href: '/restaurant-websites',
+    icon: Globe
+  },
+  {
+    name: 'Clinic & Hospital Websites',
+    desc: 'Doctor booking, AI triage & CareGrid clinical ERP',
+    href: '/clinic-websites',
     icon: Building2
+  },
+  {
+    name: 'Festival & Puja Portals',
+    desc: 'Community celebrations, donations & event schedules',
+    href: '/puja-portals',
+    icon: Globe
   },
   {
     name: 'Real-Time AI & Chatbots',
@@ -169,8 +181,8 @@ export const FloatingNavbar: React.FC = () => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-slate-200/80 py-3'
-          : 'bg-white/90 backdrop-blur-sm py-4 border-b border-slate-100'
+          ? 'bg-linen/95 backdrop-blur-md shadow-md border-b border-line/80 py-3'
+          : 'bg-linen/90 backdrop-blur-sm py-4 border-b border-line'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -187,24 +199,24 @@ export const FloatingNavbar: React.FC = () => {
             className="w-10 h-10 object-contain drop-shadow-sm group-hover:scale-105 group-hover:rotate-1 transition-all duration-300"
           />
           <div className="flex flex-col text-left">
-            <span className="font-display font-medium text-2xl sm:text-[26px] text-slate-900 tracking-tight leading-none">
-              Trio<span className="text-amber-600 font-semibold">Craft</span>
+            <span className="font-display font-medium text-2xl sm:text-[26px] text-forest tracking-tight leading-none">
+              Trio<span className="text-clay-ink font-semibold">Craft</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-slate-500 font-medium mt-1">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-muted font-medium mt-1">
               Design &amp; Development
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links — Multi-Page Routes */}
-        <nav className="hidden lg:flex items-center space-x-7 text-[16px] font-medium text-slate-700">
+        <nav className="hidden lg:flex items-center space-x-7 text-[16px] font-medium text-forest">
           <NavLink
             to="/"
             end
             onClick={closeAll}
             className={({ isActive }) =>
-              `hover:text-amber-600 transition-colors py-1.5 px-1 relative group ${
-                isActive ? 'text-amber-600 font-semibold' : 'text-slate-700'
+              `hover:text-clay-ink transition-colors py-1.5 px-1 relative group ${
+                isActive ? 'text-clay-ink font-semibold' : 'text-forest'
               }`
             }
           >
@@ -212,7 +224,7 @@ export const FloatingNavbar: React.FC = () => {
               <>
                 <span>Home</span>
                 <span
-                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -224,8 +236,8 @@ export const FloatingNavbar: React.FC = () => {
             to="/about"
             onClick={closeAll}
             className={({ isActive }) =>
-              `hover:text-amber-600 transition-colors py-1.5 px-1 relative group ${
-                isActive ? 'text-amber-600 font-semibold' : 'text-slate-700'
+              `hover:text-clay-ink transition-colors py-1.5 px-1 relative group ${
+                isActive ? 'text-clay-ink font-semibold' : 'text-forest'
               }`
             }
           >
@@ -233,7 +245,7 @@ export const FloatingNavbar: React.FC = () => {
               <>
                 <span>About</span>
                 <span
-                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -252,7 +264,7 @@ export const FloatingNavbar: React.FC = () => {
               onClick={closeAll}
               className={({ isActive }) =>
                 `flex items-center gap-1.5 py-0.5 px-1 transition-colors cursor-pointer relative group ${
-                  isActive || servicesOpen ? 'text-amber-600 font-semibold' : 'text-slate-700 hover:text-amber-600'
+                  isActive || servicesOpen ? 'text-clay-ink font-semibold' : 'text-forest hover:text-clay-ink'
                 }`
               }
             >
@@ -260,12 +272,12 @@ export const FloatingNavbar: React.FC = () => {
                 <>
                   <span>Services</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-300 ease-out ${
-                      servicesOpen ? 'rotate-180 text-amber-600' : ''
+                    className={`w-4 h-4 text-muted transition-transform duration-300 ease-out ${
+                      servicesOpen ? 'rotate-180 text-clay-ink' : ''
                     }`}
                   />
                   <span
-                    className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                    className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -275,7 +287,7 @@ export const FloatingNavbar: React.FC = () => {
 
             {/* Smooth Animated Dropdown Container */}
             <div
-              className={`absolute top-full left-0 w-[420px] p-3 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-200/90 transition-all duration-200 ease-out z-50 ${
+              className={`absolute top-full left-0 w-[420px] p-3 bg-linen/98 backdrop-blur-xl rounded-2xl shadow-2xl shadow-forest/10 border border-line/90 transition-all duration-200 ease-out z-50 ${
                 servicesOpen
                   ? 'opacity-100 translate-y-2 pointer-events-auto visible scale-100'
                   : 'opacity-0 translate-y-0 pointer-events-none invisible scale-[0.98]'
@@ -283,12 +295,12 @@ export const FloatingNavbar: React.FC = () => {
             >
               <div className="absolute -top-3 left-0 w-full h-3" />
 
-              <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 border-b border-slate-100 mb-1 flex items-center justify-between">
+              <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-clay-ink border-b border-line mb-1 flex items-center justify-between">
                 <span>Our Capabilities</span>
                 <Link
                   to="/services"
                   onClick={closeAll}
-                  className="text-[10px] text-amber-600 hover:underline font-semibold"
+                  className="text-[10px] text-clay-ink hover:underline font-semibold"
                 >
                   View All &rarr;
                 </Link>
@@ -302,17 +314,17 @@ export const FloatingNavbar: React.FC = () => {
                       key={idx}
                       to={item.href}
                       onClick={closeAll}
-                      className="p-2.5 rounded-xl hover:bg-amber-50/70 border border-transparent hover:border-amber-200/60 transition-all duration-150 group cursor-pointer flex items-start gap-3 text-left"
+                      className="p-2.5 rounded-xl hover:bg-clay-tint/70 border border-transparent hover:border-sand/60 transition-all duration-150 group cursor-pointer flex items-start gap-3 text-left"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-100/70 text-amber-600 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-200 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-clay-tint/70 text-clay-ink flex items-center justify-center flex-shrink-0 group-hover:bg-clay-ink group-hover:text-linen transition-colors duration-200 mt-0.5">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[14.5px] font-medium text-slate-900 group-hover:text-amber-600 transition-colors flex items-center justify-between">
+                        <div className="text-[14.5px] font-medium text-forest group-hover:text-clay-ink transition-colors flex items-center justify-between">
                           <span>{item.name}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-600" />
+                          <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-clay-ink" />
                         </div>
-                        <div className="text-[12px] text-slate-500 font-normal mt-0.5 leading-snug line-clamp-1">
+                        <div className="text-[12px] text-muted font-normal mt-0.5 leading-snug line-clamp-1">
                           {item.desc}
                         </div>
                       </div>
@@ -334,7 +346,7 @@ export const FloatingNavbar: React.FC = () => {
               onClick={closeAll}
               className={({ isActive }) =>
                 `flex items-center gap-1.5 py-0.5 px-1 transition-colors cursor-pointer relative group ${
-                  isActive || projectsOpen ? 'text-amber-600 font-semibold' : 'text-slate-700 hover:text-amber-600'
+                  isActive || projectsOpen ? 'text-clay-ink font-semibold' : 'text-forest hover:text-clay-ink'
                 }`
               }
             >
@@ -342,12 +354,12 @@ export const FloatingNavbar: React.FC = () => {
                 <>
                   <span>Projects</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-300 ease-out ${
-                      projectsOpen ? 'rotate-180 text-amber-600' : ''
+                    className={`w-4 h-4 text-muted transition-transform duration-300 ease-out ${
+                      projectsOpen ? 'rotate-180 text-clay-ink' : ''
                     }`}
                   />
                   <span
-                    className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                    className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -357,7 +369,7 @@ export const FloatingNavbar: React.FC = () => {
 
             {/* Smooth Animated Dropdown Container */}
             <div
-              className={`absolute top-full left-0 w-[440px] p-3 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-200/90 transition-all duration-200 ease-out z-50 ${
+              className={`absolute top-full left-0 w-[440px] p-3 bg-linen/98 backdrop-blur-xl rounded-2xl shadow-2xl shadow-forest/10 border border-line/90 transition-all duration-200 ease-out z-50 ${
                 projectsOpen
                   ? 'opacity-100 translate-y-2 pointer-events-auto visible scale-100'
                   : 'opacity-0 translate-y-0 pointer-events-none invisible scale-[0.98]'
@@ -365,12 +377,12 @@ export const FloatingNavbar: React.FC = () => {
             >
               <div className="absolute -top-3 left-0 w-full h-3" />
 
-              <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 border-b border-slate-100 mb-1 flex items-center justify-between">
+              <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-clay-ink border-b border-line mb-1 flex items-center justify-between">
                 <span>Featured Case Studies</span>
                 <Link
                   to="/projects"
                   onClick={closeAll}
-                  className="text-[10px] text-amber-600 hover:underline font-semibold"
+                  className="text-[10px] text-clay-ink hover:underline font-semibold"
                 >
                   View All &rarr;
                 </Link>
@@ -384,17 +396,17 @@ export const FloatingNavbar: React.FC = () => {
                       key={idx}
                       to={item.href}
                       onClick={closeAll}
-                      className="p-2.5 rounded-xl hover:bg-amber-50/70 border border-transparent hover:border-amber-200/60 transition-all duration-150 group cursor-pointer flex items-start gap-3 text-left"
+                      className="p-2.5 rounded-xl hover:bg-clay-tint/70 border border-transparent hover:border-sand/60 transition-all duration-150 group cursor-pointer flex items-start gap-3 text-left"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-100/70 text-amber-600 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-200 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-clay-tint/70 text-clay-ink flex items-center justify-center flex-shrink-0 group-hover:bg-clay-ink group-hover:text-linen transition-colors duration-200 mt-0.5">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[14.5px] font-medium text-slate-900 group-hover:text-amber-600 transition-colors flex items-center justify-between">
+                        <div className="text-[14.5px] font-medium text-forest group-hover:text-clay-ink transition-colors flex items-center justify-between">
                           <span className="truncate pr-2">{item.name}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-600 flex-shrink-0" />
+                          <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-clay-ink flex-shrink-0" />
                         </div>
-                        <div className="text-[12px] text-slate-500 font-normal mt-0.5 leading-snug line-clamp-1">
+                        <div className="text-[12px] text-muted font-normal mt-0.5 leading-snug line-clamp-1">
                           {item.desc}
                         </div>
                       </div>
@@ -409,8 +421,8 @@ export const FloatingNavbar: React.FC = () => {
             to="/blog"
             onClick={closeAll}
             className={({ isActive }) =>
-              `hover:text-amber-600 transition-colors py-1.5 px-1 relative group ${
-                isActive ? 'text-amber-600 font-semibold' : 'text-slate-700'
+              `hover:text-clay-ink transition-colors py-1.5 px-1 relative group ${
+                isActive ? 'text-clay-ink font-semibold' : 'text-forest'
               }`
             }
           >
@@ -418,7 +430,7 @@ export const FloatingNavbar: React.FC = () => {
               <>
                 <span>Blog</span>
                 <span
-                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -430,8 +442,8 @@ export const FloatingNavbar: React.FC = () => {
             to="/contact"
             onClick={closeAll}
             className={({ isActive }) =>
-              `hover:text-amber-600 transition-colors py-1.5 px-1 relative group ${
-                isActive ? 'text-amber-600 font-semibold' : 'text-slate-700'
+              `hover:text-clay-ink transition-colors py-1.5 px-1 relative group ${
+                isActive ? 'text-clay-ink font-semibold' : 'text-forest'
               }`
             }
           >
@@ -439,7 +451,7 @@ export const FloatingNavbar: React.FC = () => {
               <>
                 <span>Contact</span>
                 <span
-                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-amber-500 transition-transform origin-left duration-200 ${
+                  className={`absolute bottom-0 left-1 right-1 h-0.5 bg-clay-ink transition-transform origin-left duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -452,16 +464,16 @@ export const FloatingNavbar: React.FC = () => {
         <div className="hidden sm:flex items-center gap-3">
           <a
             href={`tel:${SITE_PHONE_TEL}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-amber-600 transition-colors px-2 py-1.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-clay-ink transition-colors px-2 py-1.5 rounded-lg"
             title={`Call ${SITE_PHONE_DISPLAY}`}
           >
-            <Phone className="w-3.5 h-3.5 text-amber-600" />
+            <Phone className="w-3.5 h-3.5 text-clay-ink" />
             <span className="hidden xl:inline">{SITE_PHONE_DISPLAY}</span>
           </a>
           <Link
             to="/contact"
             onClick={closeAll}
-            className="btn-raiseup-gold px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
+            className="btn-brand px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
           >
             <span>Get a Free Quote</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -473,13 +485,13 @@ export const FloatingNavbar: React.FC = () => {
           <Link
             to="/contact"
             onClick={closeAll}
-            className="btn-raiseup-gold px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center"
+            className="btn-brand px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center"
           >
             Get a Free Quote
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-xl text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-forest hover:bg-panel transition-colors cursor-pointer"
             aria-label="Toggle Navigation"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -489,15 +501,15 @@ export const FloatingNavbar: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-2xl animate-in slide-in-from-top-4 max-h-[85vh] overflow-y-auto text-left">
-          <div className="flex flex-col space-y-3 font-medium text-[16px] text-slate-800">
+        <div className="lg:hidden bg-linen border-b border-line px-6 py-5 shadow-2xl animate-in slide-in-from-top-4 max-h-[85vh] overflow-y-auto text-left">
+          <div className="flex flex-col space-y-3 font-medium text-[16px] text-forest">
             <NavLink
               to="/"
               end
               onClick={closeAll}
               className={({ isActive }) =>
-                `py-2 border-b border-slate-100 transition-colors ${
-                  isActive ? 'text-amber-600 font-semibold' : 'hover:text-amber-600'
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
                 }`
               }
             >
@@ -507,8 +519,8 @@ export const FloatingNavbar: React.FC = () => {
               to="/about"
               onClick={closeAll}
               className={({ isActive }) =>
-                `py-2 border-b border-slate-100 transition-colors ${
-                  isActive ? 'text-amber-600 font-semibold' : 'hover:text-amber-600'
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
                 }`
               }
             >
@@ -516,11 +528,11 @@ export const FloatingNavbar: React.FC = () => {
             </NavLink>
 
             {/* Mobile Services List */}
-            <div className="py-2 border-b border-slate-100">
+            <div className="py-2 border-b border-line">
               <Link
                 to="/services"
                 onClick={closeAll}
-                className="text-amber-600 uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
+                className="text-clay-ink uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
               >
                 Services &rarr;
               </Link>
@@ -530,7 +542,7 @@ export const FloatingNavbar: React.FC = () => {
                     key={i}
                     to={s.href}
                     onClick={closeAll}
-                    className="block py-1 text-sm text-slate-600 hover:text-amber-600 font-medium"
+                    className="block py-1 text-sm text-muted hover:text-clay-ink font-medium"
                   >
                     • {s.name}
                   </Link>
@@ -539,11 +551,11 @@ export const FloatingNavbar: React.FC = () => {
             </div>
 
             {/* Mobile Projects List */}
-            <div className="py-2 border-b border-slate-100">
+            <div className="py-2 border-b border-line">
               <Link
                 to="/projects"
                 onClick={closeAll}
-                className="text-amber-600 uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
+                className="text-clay-ink uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
               >
                 Projects &rarr;
               </Link>
@@ -553,7 +565,7 @@ export const FloatingNavbar: React.FC = () => {
                     key={i}
                     to={p.href}
                     onClick={closeAll}
-                    className="block py-1 text-sm text-slate-600 hover:text-amber-600 font-medium"
+                    className="block py-1 text-sm text-muted hover:text-clay-ink font-medium"
                   >
                     • {p.name}
                   </Link>
@@ -565,8 +577,8 @@ export const FloatingNavbar: React.FC = () => {
               to="/blog"
               onClick={closeAll}
               className={({ isActive }) =>
-                `py-2 border-b border-slate-100 transition-colors ${
-                  isActive ? 'text-amber-600 font-semibold' : 'hover:text-amber-600'
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
                 }`
               }
             >
@@ -577,8 +589,8 @@ export const FloatingNavbar: React.FC = () => {
               to="/contact"
               onClick={closeAll}
               className={({ isActive }) =>
-                `py-2 hover:text-amber-600 transition-colors ${
-                  isActive ? 'text-amber-600 font-semibold' : ''
+                `py-2 hover:text-clay-ink transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : ''
                 }`
               }
             >

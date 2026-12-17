@@ -3,6 +3,7 @@ import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
 
 export const RestaurantWebsitesPage: React.FC = () => {
   return (
+    <>
     <NicheLandingTemplate
       seoTitle="Websites for Restaurants in Hyderabad | TrioCraft"
       seoDescription="Custom restaurant websites in Hyderabad with online menus, table booking, ordering, Google reviews, and launch promotion by TrioCraft."
@@ -44,5 +45,12 @@ export const RestaurantWebsitesPage: React.FC = () => {
         },
       ]}
     />
+    <div className="bg-linen border-t border-line py-4 text-center text-xs font-mono text-muted">
+      Also for:{' '}
+      <a href="/clinic-websites" className="text-clay-ink hover:underline font-semibold">Clinics &amp; Hospitals</a>
+      {' · '}
+      <a href="/puja-portals" className="text-clay-ink hover:underline font-semibold">Festival &amp; Puja Portals</a>
+    </div>
+    </>
   );
 };

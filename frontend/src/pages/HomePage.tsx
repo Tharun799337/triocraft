@@ -17,7 +17,7 @@ import { SEO } from '../components/SEO';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="relative min-h-screen text-[#1a1f22] font-sans selection:bg-[#FEE2E2] selection:text-[#991B1B] overflow-x-hidden bg-[#FFFFFF]">
+    <div className="relative min-h-screen text-forest font-sans selection:bg-clay-tint selection:text-clay-ink overflow-x-hidden bg-linen">
       <SEO
         title="TrioCraft | Design & Development"
         description="TrioCraft is a full-service digital agency in Hyderabad. We build custom websites, hospital management systems (HMS), real-time AI chatbots, influencer marketing campaigns, and revenue intelligence platforms."
@@ -71,6 +71,58 @@ export const HomePage: React.FC = () => {
 
         {/* 3. Services */}
         <AgencyServices />
+
+        {/* Who We Build For */}
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold font-display text-forest">
+              Who We Build For
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl glass-card bg-linen/95 border border-line shadow-card-3d p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-bold font-display text-forest mb-2">
+                  Restaurants in Hyderabad
+                </h3>
+                <p className="text-sm text-muted leading-relaxed mb-4">
+                  Online menu, direct ordering, table booking, and launch promotion built to bring diners to your tables.
+                </p>
+              </div>
+              <a href="/restaurant-websites" className="text-sm font-semibold text-clay-ink hover:underline">
+                See how it works →
+              </a>
+            </div>
+
+            <div className="rounded-2xl glass-card bg-linen/95 border border-line shadow-card-3d p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-bold font-display text-forest mb-2">
+                  Clinics &amp; Hospitals
+                </h3>
+                <p className="text-sm text-muted leading-relaxed mb-4">
+                  Doctor booking, 24/7 AI patient triage, and CareGrid clinical management systems.
+                </p>
+              </div>
+              <a href="/clinic-websites" className="text-sm font-semibold text-clay-ink hover:underline">
+                See how it works →
+              </a>
+            </div>
+
+            <div className="rounded-2xl glass-card bg-linen/95 border border-line shadow-card-3d p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-bold font-display text-forest mb-2">
+                  Festival &amp; Puja Portals
+                </h3>
+                <p className="text-sm text-muted leading-relaxed mb-4">
+                  Community celebration portals with event schedules, online donations, and live updates.
+                </p>
+              </div>
+              <a href="/puja-portals" className="text-sm font-semibold text-clay-ink hover:underline">
+                See how it works →
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* 4. Pricing */}
         <PricingSection />

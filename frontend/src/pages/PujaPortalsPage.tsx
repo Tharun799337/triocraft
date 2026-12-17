@@ -3,6 +3,7 @@ import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
 
 export const PujaPortalsPage: React.FC = () => {
   return (
+    <>
     <NicheLandingTemplate
       seoTitle="Festival & Puja Portals | TrioCraft"
       seoDescription="Custom festival and temple puja portals with online puja booking, live aarti streaming, UPI donations, and QR passes."
@@ -44,5 +45,12 @@ export const PujaPortalsPage: React.FC = () => {
         },
       ]}
     />
+    <div className="bg-linen border-t border-line py-4 text-center text-xs font-mono text-muted">
+      Also for:{' '}
+      <a href="/restaurant-websites" className="text-clay-ink hover:underline font-semibold">Restaurants in Hyderabad</a>
+      {' · '}
+      <a href="/clinic-websites" className="text-clay-ink hover:underline font-semibold">Clinics &amp; Hospitals</a>
+    </div>
+    </>
   );
 };

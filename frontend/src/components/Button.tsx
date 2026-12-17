@@ -22,7 +22,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles = 
-    "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]";
+    "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-sage/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]";
 
   const sizeStyles = {
     sm: "px-3.5 py-1.5 text-xs gap-1.5",
@@ -32,15 +32,15 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary: 
-      "bg-[#25263A] hover:bg-indigo-600 text-white font-semibold shadow-md shadow-slate-900/10 transition-all",
+      "bg-forest hover:bg-sage-ink text-linen font-semibold shadow-md shadow-forest/10 transition-all",
     secondary: 
-      "bg-white hover:bg-slate-50 text-[#25263A] border border-slate-200/90 shadow-2xs font-medium transition-all",
+      "bg-linen hover:bg-panel text-forest border border-line/90 shadow-2xs font-medium transition-all",
     outline: 
-      "bg-transparent text-[#25263A] border border-slate-300 hover:bg-slate-100 transition-all font-medium",
+      "bg-transparent text-forest border border-line hover:bg-panel transition-all font-medium",
     ghost: 
-      "bg-transparent text-[#5B5D7A] hover:text-[#25263A] hover:bg-slate-100 transition-all font-medium",
+      "bg-transparent text-muted hover:text-forest hover:bg-panel transition-all font-medium",
     glow:
-      "relative bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-500 text-white font-semibold shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
+      "relative bg-gradient-to-r from-sage-ink via-sage-ink to-clay-ink text-linen font-semibold shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
   };
 
   return (

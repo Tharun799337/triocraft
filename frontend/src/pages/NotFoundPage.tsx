@@ -14,15 +14,15 @@ export const NotFoundPage: React.FC = () => {
 
       <div className="py-24 sm:py-32 flex items-center justify-center min-h-[60vh]">
         <div className="max-w-md mx-auto px-4 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-xs font-mono text-cyan-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-tint border border-sage/50 text-xs font-mono text-sage-ink">
             Error 404 • Resource Not Found
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-linen tracking-tight">
             Lost in Cyberspace?
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-sand leading-relaxed">
             The page you're trying to access doesn't exist or has been relocated. Let's get you back on track.
           </p>
 

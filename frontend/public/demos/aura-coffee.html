@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA // Artisan Coffee Roasters &amp; 3D Kinetic Atelier</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            espresso: {
+              950: '#060403',
+              900: '#0c0908',
+              850: '#110c0a',
+              800: '#18110e',
+              700: '#231813',
+              600: '#32221b',
+            },
+            terracotta: {
+              400: '#e08a54',
+              500: '#c87a3e',
+              600: '#a85e2b',
+            },
+            caramel: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            cream: {
+              100: '#faf7f2',
+              200: '#f4ede2',
+              300: '#e5d7c3',
+            },
+          },
+          boxShadow: {
+            'glow-caramel': '0 0 35px -5px rgba(245, 158, 11, 0.45)',
+            'glow-copper': '0 0 40px -8px rgba(200, 122, 62, 0.4)',
+            'luxury-card': '0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 1px 1px rgba(245, 158, 11, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0c0908; }
+    ::-webkit-scrollbar-thumb { background: #32221b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    /* Ultra-Frosted Atelier Glass */
+    .glass-atelier {
+      background: rgba(18, 13, 10, 0.72);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-atelier:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 30px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Metallic Gold Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #ffffff 15%, #fde68a 45%, #f59e0b 75%, #c87a3e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 3D Tilt Card */
+    .card-3d-tilt {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    }
+    .z-elevate-1 { transform: translateZ(18px); }
+    .z-elevate-2 { transform: translateZ(36px); }
+
+    /* SVG Connector Line styling */
+    .connector-line {
+      stroke: rgba(245, 158, 11, 0.65);
+      stroke-width: 1.5;
+      stroke-dasharray: 4, 3;
+      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.7));
+      transition: opacity 0.25s ease;
+    }
+
+    /* 3D Tag Callout */
+    .spec-callout {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="bg-espresso-950 text-cream-100 font-sans selection:bg-caramel-500 selection:text-black overflow-x-hidden relative">
+
+  <div id="canvas-container" class="fixed inset-0 w-full h-full pointer-events-none z-0">
+    <canvas id="webgl-hero-canvas" class="w-full h-full block pointer-events-auto cursor-grab active:cursor-grabbing"></canvas>
+    <svg id="svg-connectors" class="absolute inset-0 w-full h-full pointer-events-none z-20">
+      <line id="line-lid" class="connector-line" opacity="0"></line>
+      <line id="line-foam" class="connector-line" opacity="0"></line>
+      <line id="line-sleeve" class="connector-line" opacity="0"></line>
+      <line id="line-handle" class="connector-line" opacity="0"></line>
+      <line id="line-saucer" class="connector-line" opacity="0"></line>
+    </svg>
+    <div id="spec-lid" class="spec-callout opacity-0">
+      <div class="glass-atelier px-3.5 py-1.5 rounded-xl border border-caramel-500/40 shadow-glow-caramel flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-md bg-caramel-500/20 text-caramel-400 font-mono text-[10px] font-bold flex items-center justify-center">01</span>
+        <div>
+          <div class="font-mono text-[9px] text-caramel-400 uppercase tracking-wider">Aroma Seal</div>
+          <div class="font-sans font-bold text-[11px] text-white">Silicone Spout Lid</div>
+        </div>
+      </div>
+    </div>
+    <div id="spec-foam" class="spec-callout opacity-0">
+      <div class="glass-atelier px-3.5 py-1.5 rounded-xl border border-caramel-500/40 shadow-glow-caramel flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-md bg-caramel-500/20 text-caramel-400 font-mono text-[10px] font-bold flex items-center justify-center">02</span>
+        <div>
+          <div class="font-mono text-[9px] text-caramel-400 uppercase tracking-wider">Microfoam Art</div>
+          <div class="font-sans font-bold text-[11px] text-white" id="spec-foam-title">Velvet Geisha Swirl</div>
+        </div>
+      </div>
+    </div>
+    <div id="spec-sleeve" class="spec-callout opacity-0">
+      <div class="glass-atelier px-3.5 py-1.5 rounded-xl border border-caramel-500/40 shadow-glow-caramel flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-md bg-caramel-500/20 text-caramel-400 font-mono text-[10px] font-bold flex items-center justify-center">03</span>
+        <div>
+          <div class="font-mono text-[9px] text-caramel-400 uppercase tracking-wider">Thermal Grip</div>
+          <div class="font-sans font-bold text-[11px] text-white">Debossed Kraft Sleeve</div>
+        </div>
+      </div>
+    </div>
+    <div id="spec-handle" class="spec-callout opacity-0">
+      <div class="glass-atelier px-3.5 py-1.5 rounded-xl border border-caramel-500/40 shadow-glow-caramel flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-md bg-caramel-500/20 text-caramel-400 font-mono text-[10px] font-bold flex items-center justify-center">04</span>
+        <div>
+          <div class="font-mono text-[9px] text-caramel-400 uppercase tracking-wider">Balance</div>
+          <div class="font-sans font-bold text-[11px] text-white">Toroidal Ceramic Handle</div>
+        </div>
+      </div>
+    </div>
+    <div id="spec-saucer" class="spec-callout opacity-0">
+      <div class="glass-atelier px-3.5 py-1.5 rounded-xl border border-caramel-500/40 shadow-glow-caramel flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-md bg-caramel-500/20 text-caramel-400 font-mono text-[10px] font-bold flex items-center justify-center">05</span>
+        <div>
+          <div class="font-mono text-[9px] text-caramel-400 uppercase tracking-wider">Foundation</div>
+          <div class="font-sans font-bold text-[11px] text-white">Matte Ceramic Saucer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cursor-glow" class="fixed w-[500px] h-[500px] -ml-[250px] -mt-[250px] rounded-full pointer-events-none z-10 transition-opacity duration-300"
+       style="background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, rgba(200, 122, 62, 0.05) 50%, transparent 70%);">
+  </div>
+
+  <header class="fixed top-5 inset-x-0 z-50 flex justify-center px-4">
+    <nav class="flex items-center justify-between gap-3 md:gap-8 px-6 py-3.5 rounded-full bg-espresso-900/85 backdrop-blur-2xl border border-caramel-500/25 shadow-2xl max-w-5xl w-full">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-caramel-600 via-caramel-400 to-terracotta-400 p-[1.5px] group-hover:rotate-45 transition-transform duration-500 shadow-glow-caramel">
+          <div class="w-full h-full bg-espresso-950 rounded-full flex items-center justify-center">
+            <i data-lucide="coffee" class="w-4 h-4 text-caramel-400"></i>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif font-black tracking-[0.22em] text-sm text-white uppercase group-hover:text-caramel-400 transition-colors">AURA</span>
+          <span class="font-mono text-[8px] tracking-widest text-caramel-400/80 -mt-0.5">ARTISAN ATELIER</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center space-x-1 font-mono text-xs tracking-wider uppercase">
+        <a href="#hero" class="nav-item active px-3.5 py-1.5 rounded-full text-white bg-caramel-500/20 border border-caramel-500/30 transition-all hover:text-caramel-300">3D Anatomy</a>
+        <a href="#brew-bar" class="nav-item px-3.5 py-1.5 rounded-full text-cream-300/60 hover:text-white transition-all">Brew Bar</a>
+        <a href="#roast-lab" class="nav-item px-3.5 py-1.5 rounded-full text-cream-300/60 hover:text-white transition-all">Roast Degree</a>
+        <a href="#menu" class="nav-item px-3.5 py-1.5 rounded-full text-cream-300/60 hover:text-white transition-all">Microlots</a>
+        <a href="#reserve" class="nav-item px-3.5 py-1.5 rounded-full text-cream-300/60 hover:text-white transition-all">Tasting Pass</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCafeSound()" id="sound-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso-800/80 border border-caramel-500/25 text-caramel-400 text-xs font-mono hover:border-caramel-400 transition-all group" title="Toggle Cafe Sound Ambience">
+          <i data-lucide="volume-2" id="sound-icon" class="w-3.5 h-3.5 text-caramel-400 group-hover:scale-110"></i>
+          <span class="hidden lg:inline text-[10px]" id="sound-label">Café Sound: OFF</span>
+        </button>
+        <a href="#reserve" class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-caramel-600 to-caramel-500 hover:from-caramel-500 hover:to-caramel-400 text-black font-semibold text-xs tracking-wide transition-all shadow-glow-caramel">
+          <span>Book Flight</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden text-cream-200 hover:text-white p-1">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="mobile-drawer" class="fixed inset-x-4 top-20 z-40 hidden flex-col p-5 rounded-2xl bg-espresso-900/95 backdrop-blur-2xl border border-caramel-500/30 shadow-2xl space-y-3 font-mono text-xs md:hidden">
+    <a href="#hero" class="mobile-nav-link py-2 text-white hover:text-caramel-400 flex justify-between">3D Anatomy <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+    <a href="#brew-bar" class="mobile-nav-link py-2 text-cream-300/70 hover:text-caramel-400 flex justify-between">Live 3D Brew Bar <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+    <a href="#roast-lab" class="mobile-nav-link py-2 text-cream-300/70 hover:text-caramel-400 flex justify-between">3D Roast Degree Lab <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+    <a href="#menu" class="mobile-nav-link py-2 text-cream-300/70 hover:text-caramel-400 flex justify-between">Microlot Harvests <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+    <a href="#reserve" class="mobile-nav-link py-2 text-cream-300/70 hover:text-caramel-400 flex justify-between">Reserve Tasting Flight <i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+  </div>
+
+  <section id="hero" class="relative z-10 min-h-screen flex flex-col justify-between pt-28 pb-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full pointer-events-none">
+    <div class="pointer-events-auto max-w-xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-600/15 border border-caramel-500/30 backdrop-blur-md text-caramel-400 font-mono text-xs shadow-glow-caramel">
+        <span class="w-2 h-2 rounded-full bg-caramel-400 animate-ping"></span>
+        <span>AWARDS SELECTION // 3D KINETIC VESSEL</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-serif font-black tracking-tight text-white leading-[1.05]">
+        THE KINETIC <br>
+        <span class="text-gold-gradient">ANATOMY OF</span> <br>
+        PURE EXTRACTION
+      </h1>
+      <p class="text-sm sm:text-base text-cream-300/80 font-light leading-relaxed">
+        Scroll downward or drag the kinetic explosion controller to dissect every layer of our double-walled ceramic vessel, single-origin crema, and thermal ergonomics in real-time 3D space.
+      </p>
+    </div>
+
+    <div class="pointer-events-auto self-center lg:self-start w-full max-w-md glass-atelier p-4 sm:p-5 rounded-2xl border border-caramel-500/30 shadow-luxury-card mt-8">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-xs font-bold text-caramel-400 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          Disassembly Controller
+        </span>
+        <span id="disassembly-label" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-caramel-500/20 text-caramel-300 border border-caramel-500/30">0%</span>
+      </div>
+      <input type="range" id="disassembly-slider" min="0" max="100" value="0"
+             class="w-full h-2 bg-espresso-800 rounded-lg appearance-none cursor-pointer accent-caramel-400">
+      <div class="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/10 font-mono text-[10px]">
+        <button onclick="toggleExplosion()" id="btn-explode" class="py-1.5 rounded-lg bg-caramel-500/15 hover:bg-caramel-500/30 text-caramel-400 border border-caramel-500/30 transition-all flex items-center justify-center gap-1">
+          <i data-lucide="split" class="w-3 h-3"></i> Explode
+        </button>
+        <button onclick="toggleWireframe()" id="btn-wireframe" class="py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-cream-300 border border-white/10 transition-all flex items-center justify-center gap-1">
+          <i data-lucide="box" class="w-3 h-3"></i> X-Ray
+        </button>
+        <button onclick="toggleSpin()" id="btn-spin" class="py-1.5 rounded-lg bg-caramel-500/20 text-caramel-400 border border-caramel-500/30 transition-all flex items-center justify-center gap-1">
+          <i data-lucide="rotate-3d" class="w-3 h-3"></i> 360° Spin
+        </button>
+        <button onclick="resetCupView()" class="py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-cream-300 border border-white/10 transition-all flex items-center justify-center gap-1" title="Reset View">
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset
+        </button>
+      </div>
+      <div class="flex items-center justify-between mt-3 text-[10px] font-mono text-cream-300/60">
+        <span>Drag Cup to Orbit in 3D</span>
+        <span class="text-caramel-400">Scroll to Explore Extraction &amp; Craft</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="brew-bar" class="relative z-10 min-h-screen flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full pointer-events-none">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="pointer-events-auto lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-600/15 border border-caramel-500/30 text-caramel-400 font-mono text-xs">
+          <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+          <span>REAL-TIME 3D FLUID &amp; CREMA TRANSFORMATIONS</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+          Interactive 3D <br>
+          <span class="text-gold-gradient">Brew Bar Selector</span>
+        </h2>
+        <p class="text-sm text-cream-300/80 font-light leading-relaxed">
+          Select an artisanal recipe below. Watch the 3D model alter its fluid meniscus level, foam texture, crema color depth, and vapor density in real-time.
+        </p>
+        <div class="grid grid-cols-2 gap-3" id="drink-selector-container">
+          <button onclick="selectDrink('latte')" id="card-latte" class="drink-card active text-left p-4 rounded-2xl glass-atelier border-caramel-400 shadow-glow-caramel transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-serif font-bold text-sm text-white">Velvet Geisha Latte</span>
+              <span class="w-2 h-2 rounded-full bg-caramel-400"></span>
+            </div>
+            <div class="font-mono text-[10px] text-caramel-400">Silky Microfoam &bull; 93.5°C</div>
+            <div class="text-[11px] text-cream-300/70 mt-2">Double ristretto, textured oat milk, rosetta pour.</div>
+          </button>
+          <button onclick="selectDrink('espresso')" id="card-espresso" class="drink-card text-left p-4 rounded-2xl glass-atelier border-white/10 hover:border-caramel-500/40 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-serif font-bold text-sm text-white">Double Ristretto</span>
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+            </div>
+            <div class="font-mono text-[10px] text-caramel-400">Concentrated &bull; 9 Bar</div>
+            <div class="text-[11px] text-cream-300/70 mt-2">18g dry in, 24g out in 22s. Thick golden tiger-stripe crema.</div>
+          </button>
+          <button onclick="selectDrink('cortado')" id="card-cortado" class="drink-card text-left p-4 rounded-2xl glass-atelier border-white/10 hover:border-caramel-500/40 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-serif font-bold text-sm text-white">Smoked Cortado</span>
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+            </div>
+            <div class="font-mono text-[10px] text-caramel-400">1:1 Equal Ratio &bull; Bourbon Cask</div>
+            <div class="text-[11px] text-cream-300/70 mt-2">Charred oak aged beans paired with warm whole milk.</div>
+          </button>
+          <button onclick="selectDrink('nitro')" id="card-nitro" class="drink-card text-left p-4 rounded-2xl glass-atelier border-white/10 hover:border-caramel-500/40 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-serif font-bold text-sm text-white">Nitro Cold Brew</span>
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+            </div>
+            <div class="font-mono text-[10px] text-caramel-400">Cascading Head &bull; 2°C</div>
+            <div class="text-[11px] text-cream-300/70 mt-2">Cold-extracted 24h, pressurized with pure nitrogen.</div>
+          </button>
+        </div>
+        <div class="glass-atelier p-5 rounded-2xl border border-caramel-500/25 space-y-4">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-white font-bold uppercase tracking-wider" id="active-drink-title">Velvet Geisha Latte Flavor Analysis</span>
+            <span class="text-caramel-400 font-bold" id="active-drink-temp">Serving Temp: 65°C</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 font-mono text-center">
+            <div class="p-2.5 rounded-xl bg-espresso-950/70 border border-white/5">
+              <div class="text-[9px] text-cream-300/60 uppercase">Extraction Yield</div>
+              <div class="text-sm font-bold text-caramel-400 mt-0.5" id="metric-yield">20.8% TDS</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso-950/70 border border-white/5">
+              <div class="text-[9px] text-cream-300/60 uppercase">Body &amp; Texture</div>
+              <div class="text-sm font-bold text-caramel-400 mt-0.5" id="metric-body">94% Velvety</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso-950/70 border border-white/5">
+              <div class="text-[9px] text-cream-300/60 uppercase">Crisp Acidity</div>
+              <div class="text-sm font-bold text-caramel-400 mt-0.5" id="metric-acidity">72% Floral</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-mono pt-2 border-t border-white/10 text-cream-300/80">
+            <span>Primary Notes: <strong class="text-white" id="drink-notes">Jasmine, Bergamot, Sweet Honey Peach</strong></span>
+            <button onclick="orderBrewAction()" class="px-3 py-1 rounded-lg bg-caramel-500 text-black font-bold text-[10px] hover:bg-caramel-400 transition-colors">Order This Brew</button>
+          </div>
+        </div>
+      </div>
+      <div class="hidden lg:block lg:col-span-6"></div>
+    </div>
+  </section>
+
+  <section id="roast-lab" class="relative z-10 min-h-screen flex flex-col justify-center py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full pointer-events-none">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="hidden lg:block lg:col-span-6"></div>
+      <div class="pointer-events-auto lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-600/15 border border-caramel-500/30 text-caramel-400 font-mono text-xs">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          <span>LIVE 3D BEAN SHADER &amp; SPECULAR TRANSFORM</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+          3D Kinetic <br>
+          <span class="text-gold-gradient">Roast Degree Lab</span>
+        </h2>
+        <p class="text-sm text-cream-300/80 font-light leading-relaxed">
+          Slide through thermal development profiles. The orbiting 3D coffee bean meshes dynamically adjust melanin pigmentation, oil sheen, and aromatic steam emission in real time.
+        </p>
+        <div class="glass-atelier p-6 rounded-3xl border border-caramel-500/30 space-y-5 shadow-luxury-card">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-caramel-400 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="thermometer" class="w-4 h-4"></i>
+              Roast Development Spectrum
+            </span>
+            <span id="roast-level-name" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-caramel-500/20 text-caramel-300 border border-caramel-500/30">
+              Medium Honey Roast (205°C)
+            </span>
+          </div>
+          <div class="space-y-2">
+            <input type="range" id="roast-slider" min="1" max="3" step="1" value="2" 
+                   class="w-full h-2.5 bg-espresso-800 rounded-lg appearance-none cursor-pointer accent-caramel-400">
+            <div class="flex justify-between text-[11px] font-mono text-cream-300/60 pt-1">
+              <span>1. Light Nordic</span>
+              <span>2. Medium Honey</span>
+              <span>3. Dark Velvet</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-espresso-950/80 border border-white/5 space-y-2">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-white font-bold" id="roast-profile-title">Medium Honey Roast</span>
+              <span class="text-caramel-400" id="roast-drop-time">Drop Time: 10m 45s</span>
+            </div>
+            <p class="text-xs text-cream-300/70 font-light leading-relaxed" id="roast-profile-desc">
+              Sweet spot caramelization. Preserves delicate enzymatic acidity while developing rich brown sugar furans, hazelnut praline, and creamy milk chocolate mouthfeel.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 font-mono text-[10px] text-center">
+            <div class="p-2.5 rounded-xl bg-espresso-900 border border-white/5">
+              <div class="text-cream-300/50 uppercase">Maillard Reaction</div>
+              <div class="text-xs font-bold text-caramel-400 mt-1" id="roast-stat-1">High (88%)</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso-900 border border-white/5">
+              <div class="text-cream-300/50 uppercase">Surface Lipid Oils</div>
+              <div class="text-xs font-bold text-caramel-400 mt-1" id="roast-stat-2">Micro-sheen</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso-900 border border-white/5">
+              <div class="text-cream-300/50 uppercase">Chaff Blowout</div>
+              <div class="text-xs font-bold text-caramel-400 mt-1" id="roast-stat-3">Zero Chaff</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="relative z-10 py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-600/15 border border-caramel-500/30 text-caramel-400 font-mono text-xs mb-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>RESERVE MICROLOTS &bull; LIMITED ROASTS</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">Artisanal Menu</h2>
+      </div>
+      <p class="text-cream-300/80 text-sm max-w-md font-light leading-relaxed">
+        Roasted in micro 6kg batches using convection fluid-bed airflow to preserve fragile organic aromatic esters.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-3d-tilt glass-atelier rounded-3xl p-6 flex flex-col justify-between group shadow-luxury-card" data-tilt>
+        <div>
+          <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-5 border border-caramel-500/20 bg-espresso-900">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+                 alt="Panama Geisha" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/80 backdrop-blur-md border border-caramel-500/30 font-mono text-[10px] text-caramel-400">
+              BOQUETE &bull; 1,900m
+            </div>
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md font-mono text-xs font-bold text-white border border-white/10">
+              $9.50 / Cup
+            </div>
+          </div>
+          <div class="z-elevate-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-mono text-caramel-400 uppercase tracking-widest">Washed Geisha</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white group-hover:text-caramel-400 transition-colors">Panama Esmeralda Private</h3>
+            <p class="text-xs text-cream-300/70 mt-2 leading-relaxed">
+              Jasmine perfume, candied apricot, and wild bergamot tea finish. Extracted via Kalita Wave ceramic dripper.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 font-mono text-[10px]">
+              <div class="flex justify-between text-cream-300">
+                <span>Cup Clarity</span>
+                <span class="text-caramel-400">98%</span>
+              </div>
+              <div class="w-full h-1 bg-espresso-800 rounded-full overflow-hidden">
+                <div class="h-full bg-caramel-400 rounded-full" style="width: 98%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="orderBrewAction('Panama Esmeralda', '$9.50')" class="z-elevate-2 mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-caramel-600 to-caramel-500 hover:from-caramel-500 hover:to-caramel-400 text-black font-semibold text-xs tracking-wider uppercase transition-all shadow-glow-caramel flex items-center justify-center gap-2">
+          <span>Order Cup</span>
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="card-3d-tilt glass-atelier rounded-3xl p-6 flex flex-col justify-between group shadow-luxury-card" data-tilt>
+        <div>
+          <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-5 border border-caramel-500/20 bg-espresso-900">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80" 
+                 alt="Bourbon Oak" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/80 backdrop-blur-md border border-caramel-500/30 font-mono text-[10px] text-caramel-400">
+              COLOMBIA &bull; 45D CASK
+            </div>
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md font-mono text-xs font-bold text-white border border-white/10">
+              $8.00 / Cup
+            </div>
+          </div>
+          <div class="z-elevate-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-mono text-caramel-400 uppercase tracking-widest">Aged Oak Barrel</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white group-hover:text-caramel-400 transition-colors">Kentucky Charred Cortado</h3>
+            <p class="text-xs text-cream-300/70 mt-2 leading-relaxed">
+              Matured inside oak bourbon casks. Heavy notes of vanilla bean, toasted pecan, and butterscotch foam.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 font-mono text-[10px]">
+              <div class="flex justify-between text-cream-300">
+                <span>Sweetness</span>
+                <span class="text-caramel-400">95%</span>
+              </div>
+              <div class="w-full h-1 bg-espresso-800 rounded-full overflow-hidden">
+                <div class="h-full bg-caramel-400 rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="orderBrewAction('Charred Cortado', '$8.00')" class="z-elevate-2 mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-caramel-600 to-caramel-500 hover:from-caramel-500 hover:to-caramel-400 text-black font-semibold text-xs tracking-wider uppercase transition-all shadow-glow-caramel flex items-center justify-center gap-2">
+          <span>Order Cup</span>
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="card-3d-tilt glass-atelier rounded-3xl p-6 flex flex-col justify-between group shadow-luxury-card" data-tilt>
+        <div>
+          <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-5 border border-caramel-500/20 bg-espresso-900">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" 
+                 alt="Kyoto Tower" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90">
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/80 backdrop-blur-md border border-caramel-500/30 font-mono text-[10px] text-caramel-400">
+              ETHIOPIA &bull; SLOW COIL
+            </div>
+            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md font-mono text-xs font-bold text-white border border-white/10">
+              $8.50 / Cup
+            </div>
+          </div>
+          <div class="z-elevate-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-mono text-caramel-400 uppercase tracking-widest">Slow Cold Drip</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-white group-hover:text-caramel-400 transition-colors">Kyoto 24-Hour Extraction</h3>
+            <p class="text-xs text-cream-300/70 mt-2 leading-relaxed">
+              Extracted one ice drop every 1.5 seconds. Silky mouthfeel with dark cacao nibs, dried fig, and whiskey notes.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 font-mono text-[10px]">
+              <div class="flex justify-between text-cream-300">
+                <span>Body Depth</span>
+                <span class="text-caramel-400">92%</span>
+              </div>
+              <div class="w-full h-1 bg-espresso-800 rounded-full overflow-hidden">
+                <div class="h-full bg-caramel-400 rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="orderBrewAction('Kyoto 24h Cold Drip', '$8.50')" class="z-elevate-2 mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-caramel-600 to-caramel-500 hover:from-caramel-500 hover:to-caramel-400 text-black font-semibold text-xs tracking-wider uppercase transition-all shadow-glow-caramel flex items-center justify-center gap-2">
+          <span>Order Cup</span>
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="relative z-10 py-28 px-4 sm:px-6 lg:px-12 max-w-4xl mx-auto w-full">
+    <div class="glass-atelier rounded-3xl p-8 sm:p-12 relative shadow-luxury-card border border-caramel-500/30">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-600/15 border border-caramel-500/30 text-caramel-400 font-mono text-xs mb-3">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          <span>PRIVATE ATELIER BAR SEATING</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Reserve a Tasting Experience</h2>
+        <p class="text-cream-300/70 text-sm mt-2 max-w-md mx-auto">
+          An intimate 45-minute omakase pour flight guided by our head roaster in the downtown atelier.
+        </p>
+      </div>
+      <form id="reserve-form" class="space-y-5" onsubmit="handleReservation(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-mono text-caramel-400 uppercase tracking-wider mb-2">Guest Name</label>
+            <input type="text" required placeholder="Elena Rostova" class="w-full px-4 py-3 rounded-xl bg-espresso-950/80 border border-caramel-500/25 text-white placeholder-cream-300/30 focus:outline-none focus:border-caramel-400 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-caramel-400 uppercase tracking-wider mb-2">Email Address</label>
+            <input type="email" required placeholder="elena@atelier.design" class="w-full px-4 py-3 rounded-xl bg-espresso-950/80 border border-caramel-500/25 text-white placeholder-cream-300/30 focus:outline-none focus:border-caramel-400 text-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-mono text-caramel-400 uppercase tracking-wider mb-2">Reservation Date</label>
+            <input type="date" required class="w-full px-4 py-3 rounded-xl bg-espresso-950/80 border border-caramel-500/25 text-white focus:outline-none focus:border-caramel-400 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-caramel-400 uppercase tracking-wider mb-2">Flight Experience</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-espresso-950/80 border border-caramel-500/25 text-white focus:outline-none focus:border-caramel-400 text-sm">
+              <option>Omakase Pour Flight (3 Single Origins)</option>
+              <option>Bourbon Cask &amp; Nitro Pairing</option>
+              <option>Geisha Vertical (Washed vs Natural vs Anaerobic)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="reserve-submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-caramel-600 via-caramel-500 to-terracotta-500 text-black font-serif font-bold text-sm tracking-wider uppercase shadow-glow-caramel hover:opacity-95 transition-all flex items-center justify-center gap-2">
+          <span>Confirm Atelier Tasting Pass</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+      <div id="reserve-confirmation" class="hidden mt-6 p-4 rounded-xl bg-caramel-500/15 border border-caramel-500/40 text-caramel-300 text-center text-xs font-mono">
+        Tasting Pass Confirmed. Check your inbox for the Barista Station Pass and sensory scorecard!
+      </div>
+    </div>
+  </section>
+
+  <footer class="relative z-10 py-12 px-4 sm:px-6 lg:px-12 border-t border-caramel-500/15 max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between text-xs font-mono text-cream-300/60 gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-6 h-6 rounded-full bg-caramel-500/20 border border-caramel-500/40 flex items-center justify-center text-caramel-400 font-serif font-bold text-[10px]">A</div>
+      <span>&copy; 2026 AURA COFFEE ROASTERS LLC &bull; SAN FRANCISCO</span>
+    </div>
+    <div class="flex items-center space-x-6">
+      <a href="#hero" class="hover:text-caramel-400 transition-colors">3D Anatomy</a>
+      <a href="#brew-bar" class="hover:text-caramel-400 transition-colors">Brew Bar</a>
+      <a href="#roast-lab" class="hover:text-caramel-400 transition-colors">Roast Lab</a>
+      <a href="#menu" class="hover:text-caramel-400 transition-colors">Harvests</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-atelier px-5 py-3 rounded-2xl border border-caramel-400/50 shadow-glow-caramel text-xs font-mono text-white flex items-center gap-3">
+      <i data-lucide="check-circle" class="w-4 h-4 text-caramel-400"></i>
+      <span id="toast-message">Item updated.</span>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    let scene, camera, renderer;
+    let cupGroup, cupBody, cupHandle, cupLid, cupCremaMesh, cupSleeve, cupSaucer, contactShadow;
+    let steamGroup, steamParticles = [];
+    let beanObjects = [];
+    let beanMaterial;
+    let targetMouseX = 0, targetMouseY = 0;
+    let mouseX = 0, mouseY = 0;
+    let isAutoSpinning = true;
+    let isWireframeActive = false;
+    let currentDisassembly = 0.0;
+    let targetDisassembly = 0.0;
+    const offsets = {
+      lid:    { y: 3.4, rotX: 0.18 },
+      foam:   { y: 1.8 },
+      sleeve: { y: -0.85, scale: 1.15 },
+      handle: { x: 2.2, rotY: 0.15 },
+      saucer: { y: -2.8, rotX: -0.1 }
+    };
+    const container = document.getElementById('canvas-container');
+    const canvas = document.getElementById('webgl-hero-canvas');
+
+    function init3DWorld() {
+      scene = new THREE.Scene();
+      const aspect = window.innerWidth / window.innerHeight;
+      camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 100);
+      camera.position.set(0, 0.5, 13.5);
+      camera.lookAt(0, -0.2, 0);
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.3;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      const keyLight = new THREE.DirectionalLight(0xfff5eb, 3.2);
+      keyLight.position.set(6, 9, 8);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+      const amberRimLight = new THREE.PointLight(0xf59e0b, 5.0, 30);
+      amberRimLight.position.set(-8, 6, -5);
+      scene.add(amberRimLight);
+      const copperFillLight = new THREE.DirectionalLight(0xc87a3e, 1.4);
+      copperFillLight.position.set(-6, -3, 6);
+      scene.add(copperFillLight);
+      const ambientLight = new THREE.AmbientLight(0x18110e, 2.0);
+      scene.add(ambientLight);
+      buildCupAssembly();
+      buildOrbitingBeans();
+      buildVolumetricSteam();
+      window.addEventListener('resize', onResize);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('scroll', onPageScroll);
+      const slider = document.getElementById('disassembly-slider');
+      slider.addEventListener('input', (e) => {
+        targetDisassembly = parseFloat(e.target.value) / 100;
+        document.getElementById('disassembly-label').innerText = `${Math.round(targetDisassembly * 100)}%`;
+      });
+    }
+
+    function makeCremaTexture(type = 'latte') {
+      const size = 1024;
+      const cvs = document.createElement('canvas');
+      cvs.width = size;
+      cvs.height = size;
+      const ctx = cvs.getContext('2d');
+      if (type === 'latte') {
+        const grad = ctx.createRadialGradient(size/2, size/2, 50, size/2, size/2, size/2);
+        grad.addColorStop(0, '#fffbf5');
+        grad.addColorStop(0.3, '#f3e3ca');
+        grad.addColorStop(0.65, '#c87a3e');
+        grad.addColorStop(1, '#2c1407');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        for (let i = 0; i < 4000; i++) {
+          const r = Math.random() * (size / 2 - 20);
+          const theta = Math.random() * Math.PI * 2;
+          ctx.fillStyle = Math.random() > 0.4 ? 'rgba(255,250,240,0.12)' : 'rgba(70,30,10,0.12)';
+          ctx.beginPath();
+          ctx.arc(size/2 + Math.cos(theta)*r, size/2 + Math.sin(theta)*r, Math.random()*2 + 0.5, 0, Math.PI*2);
+          ctx.fill();
+        }
+        ctx.save();
+        ctx.translate(size/2, size/2 - 20);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(0, 15);
+        ctx.bezierCurveTo(-130, -70, -140, -180, -40, -200);
+        ctx.bezierCurveTo(0, -210, 0, -100, 0, -100);
+        ctx.bezierCurveTo(0, -100, 0, -210, 40, -200);
+        ctx.bezierCurveTo(140, -180, 130, -70, 0, 15);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 50, 110, 40, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 105, 75, 28, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.strokeStyle = '#9c5421';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -200);
+        ctx.lineTo(0, 150);
+        ctx.stroke();
+        ctx.restore();
+      } else if (type === 'espresso') {
+        const grad = ctx.createRadialGradient(size/2, size/2, 40, size/2, size/2, size/2);
+        grad.addColorStop(0, '#c87a3e');
+        grad.addColorStop(0.5, '#854215');
+        grad.addColorStop(1, '#241005');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        for (let i = 0; i < 35; i++) {
+          ctx.strokeStyle = 'rgba(255, 200, 120, 0.25)';
+          ctx.lineWidth = Math.random() * 8 + 3;
+          ctx.beginPath();
+          ctx.arc(size/2 + (Math.random()-0.5)*120, size/2 + (Math.random()-0.5)*120, Math.random()*240 + 40, 0, Math.PI*2);
+          ctx.stroke();
+        }
+      } else if (type === 'cortado') {
+        const grad = ctx.createRadialGradient(size/2, size/2, 30, size/2, size/2, size/2);
+        grad.addColorStop(0, '#fdfaf5');
+        grad.addColorStop(0.5, '#d48d55');
+        grad.addColorStop(1, '#421f0a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(size/2, size/2, 140, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === 'nitro') {
+        const grad = ctx.createRadialGradient(size/2, size/2, 20, size/2, size/2, size/2);
+        grad.addColorStop(0, '#f5efe6');
+        grad.addColorStop(0.2, '#bb8254');
+        grad.addColorStop(0.7, '#1f130b');
+        grad.addColorStop(1, '#0c0704');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+      }
+      const tex = new THREE.CanvasTexture(cvs);
+      tex.anisotropy = 16;
+      return tex;
+    }
+
+    function makeSleeveTexture() {
+      const cvs = document.createElement('canvas');
+      cvs.width = 1024;
+      cvs.height = 512;
+      const ctx = cvs.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#9c6f45');
+      grad.addColorStop(0.5, '#b48255');
+      grad.addColorStop(1, '#8c5e35');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 9000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(50, 25, 10, 0.07)' : 'rgba(255, 240, 215, 0.07)';
+        ctx.fillRect(Math.random() * 1024, Math.random() * 512, Math.random() * 3 + 1, 1);
+      }
+      ctx.fillStyle = '#402613';
+      ctx.font = 'bold 44px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AURA ROASTERS', 512, 230);
+      ctx.font = '500 18px JetBrains Mono, monospace';
+      ctx.fillText('SINGLE ORIGIN // 93.5°C EXTRACTION', 512, 275);
+      const tex = new THREE.CanvasTexture(cvs);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.repeat.set(2, 1);
+      return tex;
+    }
+
+    function makeSteamSprite() {
+      const cvs = document.createElement('canvas');
+      cvs.width = 256;
+      cvs.height = 256;
+      const ctx = cvs.getContext('2d');
+      const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+      grad.addColorStop(0, 'rgba(255, 245, 230, 0.35)');
+      grad.addColorStop(0.3, 'rgba(240, 220, 200, 0.18)');
+      grad.addColorStop(0.7, 'rgba(180, 150, 130, 0.04)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(cvs);
+    }
+
+    function buildCupAssembly() {
+      cupGroup = new THREE.Group();
+      scene.add(cupGroup);
+      const ceramicMat = new THREE.MeshPhysicalMaterial({ color: 0x140e0b, roughness: 0.18, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.1 });
+      const lidMat = new THREE.MeshStandardMaterial({ color: 0x241a15, roughness: 0.65, metalness: 0.02 });
+      const sleeveMat = new THREE.MeshStandardMaterial({ map: makeSleeveTexture(), roughness: 0.9, metalness: 0.0 });
+      const cremaMat = new THREE.MeshPhysicalMaterial({ map: makeCremaTexture('latte'), roughness: 0.15, clearcoat: 0.95 });
+      const cupProfile = [
+        new THREE.Vector2(1.5, -1.9), new THREE.Vector2(1.6, -1.7), new THREE.Vector2(1.8, -0.5),
+        new THREE.Vector2(2.0, 0.7), new THREE.Vector2(2.15, 1.9), new THREE.Vector2(2.18, 2.0),
+        new THREE.Vector2(2.1, 2.02), new THREE.Vector2(1.95, 1.9), new THREE.Vector2(1.8, 0.7),
+        new THREE.Vector2(1.6, -0.5), new THREE.Vector2(1.4, -1.6), new THREE.Vector2(0.0, -1.6)
+      ];
+      cupBody = new THREE.Mesh(new THREE.LatheGeometry(cupProfile, 64), ceramicMat);
+      cupBody.castShadow = true; cupBody.receiveShadow = true; cupGroup.add(cupBody);
+      cupCremaMesh = new THREE.Mesh(new THREE.CircleGeometry(2.0, 64), cremaMat);
+      cupCremaMesh.rotation.x = -Math.PI / 2; cupCremaMesh.position.y = 1.65; cupGroup.add(cupCremaMesh);
+      cupSleeve = new THREE.Mesh(new THREE.CylinderGeometry(2.08, 1.82, 2.05, 64, 1, true), sleeveMat);
+      cupSleeve.position.y = 0.05; cupGroup.add(cupSleeve);
+      cupHandle = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.2, 32, 64, Math.PI * 1.1), ceramicMat);
+      cupHandle.rotation.z = -Math.PI / 2; cupHandle.rotation.y = Math.PI / 2; cupHandle.position.set(2.2, 0.05, 0);
+      cupHandle.castShadow = true; cupGroup.add(cupHandle);
+      const saucerProfile = [
+        new THREE.Vector2(0.0, -0.25), new THREE.Vector2(2.0, -0.25), new THREE.Vector2(2.3, -0.12),
+        new THREE.Vector2(3.4, 0.3), new THREE.Vector2(3.55, 0.38), new THREE.Vector2(3.4, 0.35),
+        new THREE.Vector2(2.2, -0.05), new THREE.Vector2(0.0, -0.05)
+      ];
+      cupSaucer = new THREE.Mesh(new THREE.LatheGeometry(saucerProfile, 64), ceramicMat);
+      cupSaucer.position.y = -2.15; cupSaucer.castShadow = true; cupSaucer.receiveShadow = true; cupGroup.add(cupSaucer);
+      const shadowCvs = document.createElement('canvas'); shadowCvs.width = 256; shadowCvs.height = 256;
+      const sCtx = shadowCvs.getContext('2d');
+      const sGrad = sCtx.createRadialGradient(128, 128, 10, 128, 128, 128);
+      sGrad.addColorStop(0, 'rgba(0, 0, 0, 0.9)'); sGrad.addColorStop(0.4, 'rgba(0, 0, 0, 0.45)'); sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      sCtx.fillStyle = sGrad; sCtx.fillRect(0, 0, 256, 256);
+      contactShadow = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCvs), transparent: true, opacity: 0.85, depthWrite: false }));
+      contactShadow.rotation.x = -Math.PI / 2; contactShadow.position.y = -2.6; scene.add(contactShadow);
+      const lidGroup = new THREE.Group();
+      const lidProfile = [
+        new THREE.Vector2(0, 0.45), new THREE.Vector2(2.0, 0.45), new THREE.Vector2(2.15, 0.3),
+        new THREE.Vector2(2.28, 0.3), new THREE.Vector2(2.3, 0.08), new THREE.Vector2(2.2, -0.12),
+        new THREE.Vector2(2.12, -0.12), new THREE.Vector2(2.12, 0.18), new THREE.Vector2(1.95, 0.3), new THREE.Vector2(0, 0.3)
+      ];
+      const lidMesh = new THREE.Mesh(new THREE.LatheGeometry(lidProfile, 64), lidMat);
+      lidMesh.castShadow = true; lidGroup.add(lidMesh);
+      const spout = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.2, 0.4), lidMat);
+      spout.position.set(0, 0.5, 1.7); spout.castShadow = true; lidGroup.add(spout);
+      lidGroup.position.y = 2.25; cupLid = lidGroup; cupGroup.add(cupLid);
+      cupGroup.rotation.x = 0.16; cupGroup.rotation.y = -0.4;
+    }
+
+    function buildOrbitingBeans() {
+      beanMaterial = new THREE.MeshStandardMaterial({ color: 0x4a2a16, roughness: 0.35, metalness: 0.1 });
+      for (let i = 0; i < 14; i++) {
+        const bean = new THREE.Group();
+        const halfGeo = new THREE.SphereGeometry(0.3, 16, 16);
+        halfGeo.scale(1.0, 1.45, 0.65);
+        const left = new THREE.Mesh(halfGeo, beanMaterial); left.position.x = -0.035; bean.add(left);
+        const right = new THREE.Mesh(halfGeo, beanMaterial); right.position.x = 0.035; bean.add(right);
+        const r = 4.2 + Math.random() * 3.5; const theta = Math.random() * Math.PI * 2; const y = (Math.random() - 0.5) * 5.0;
+        bean.position.set(Math.cos(theta) * r, y, Math.sin(theta) * r);
+        bean.userData = { radius: r, theta: theta, baseY: y, speed: 0.003 + Math.random() * 0.003, rotX: (Math.random() - 0.5) * 0.02, rotY: (Math.random() - 0.5) * 0.025 };
+        scene.add(bean); beanObjects.push(bean);
+      }
+    }
+
+    function buildVolumetricSteam() {
+      steamGroup = new THREE.Group(); cupGroup.add(steamGroup); steamGroup.position.y = 2.0;
+      const tex = makeSteamSprite();
+      for (let i = 0; i < 35; i++) {
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(1.4, 1.4, 1);
+        sprite.position.set((Math.random() - 0.5) * 1.2, Math.random() * 3.0, (Math.random() - 0.5) * 1.2);
+        sprite.userData = { speedY: 0.012 + Math.random() * 0.015, offset: Math.random() * Math.PI * 2, initY: sprite.position.y, maxLife: 3.8 };
+        steamGroup.add(sprite); steamParticles.push(sprite);
+      }
+    }
+
+    function onMouseMove(e) {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      const glow = document.getElementById('cursor-glow');
+      glow.style.left = `${e.clientX}px`; glow.style.top = `${e.clientY}px`;
+    }
+
+    function onPageScroll() {
+      const progress = Math.min(window.scrollY / (window.innerHeight * 0.8), 1);
+      targetDisassembly = progress;
+      const slider = document.getElementById('disassembly-slider');
+      if (slider) {
+        slider.value = Math.round(progress * 100);
+        document.getElementById('disassembly-label').innerText = `${Math.round(progress * 100)}%`;
+      }
+    }
+
+    function toggleExplosion() {
+      targetDisassembly = targetDisassembly > 0.5 ? 0.0 : 1.0;
+      document.getElementById('disassembly-slider').value = Math.round(targetDisassembly * 100);
+      document.getElementById('disassembly-label').innerText = `${Math.round(targetDisassembly * 100)}%`;
+    }
+
+    function toggleWireframe() {
+      isWireframeActive = !isWireframeActive;
+      const btn = document.getElementById('btn-wireframe');
+      btn.classList.toggle('bg-caramel-500/20', isWireframeActive);
+      btn.classList.toggle('text-caramel-400', isWireframeActive);
+      cupGroup.traverse((child) => { if (child.isMesh && child.material) { child.material.wireframe = isWireframeActive; } });
+    }
+
+    function toggleSpin() {
+      isAutoSpinning = !isAutoSpinning;
+      const btn = document.getElementById('btn-spin');
+      btn.classList.toggle('bg-caramel-500/20', isAutoSpinning);
+      btn.classList.toggle('text-caramel-400', isAutoSpinning);
+    }
+
+    function resetCupView() {
+      targetDisassembly = 0.0;
+      document.getElementById('disassembly-slider').value = 0;
+      document.getElementById('disassembly-label').innerText = '0%';
+      cupGroup.rotation.set(0.16, -0.4, 0);
+      camera.position.set(0, 0.5, 13.5);
+    }
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    const drinks = {
+      latte: { title: "Velvet Geisha Latte Flavor Analysis", temp: "Serving Temp: 65°C", yield: "20.8% TDS", body: "94% Velvety", acidity: "72% Floral", notes: "Jasmine, Bergamot, Sweet Honey Peach", foamY: 1.65, steamDensity: 0.32, specName: "Velvet Geisha Heart Swirl" },
+      espresso: { title: "Double Ristretto Extraction Profile", temp: "Serving Temp: 88°C", yield: "22.4% TDS", body: "98% Syrupy", acidity: "86% Bright Malic", notes: "Dark Cocoa Nibs, Black Cherry, Hazelnut", foamY: 1.25, steamDensity: 0.55, specName: "Tiger-Stripe Golden Crema" },
+      cortado: { title: "Bourbon Cask Cortado Dynamics", temp: "Serving Temp: 70°C", yield: "21.2% TDS", body: "91% Creamy", acidity: "68% Balanced", notes: "Toasted Pecan, Salted Caramel, Vanilla Oak", foamY: 1.45, steamDensity: 0.38, specName: "Microfoam Macchiato Crown" },
+      nitro: { title: "Kyoto Nitro Atmospheric Head", temp: "Serving Temp: 2°C", yield: "19.5% TDS", body: "88% Cascading Stout", acidity: "60% Low Bitter", notes: "Stout Crema, Molasses, Dried Plum", foamY: 1.85, steamDensity: 0.08, specName: "Nitrogen Microbubble Head" }
+    };
+
+    function selectDrink(type) {
+      const d = drinks[type]; if (!d) return;
+      document.querySelectorAll('.drink-card').forEach(c => { c.classList.remove('active', 'border-caramel-400', 'shadow-glow-caramel'); c.classList.add('border-white/10'); });
+      const activeCard = document.getElementById(`card-${type}`);
+      if (activeCard) { activeCard.classList.add('active', 'border-caramel-400', 'shadow-glow-caramel'); activeCard.classList.remove('border-white/10'); }
+      document.getElementById('active-drink-title').innerText = d.title;
+      document.getElementById('active-drink-temp').innerText = d.temp;
+      document.getElementById('metric-yield').innerText = d.yield;
+      document.getElementById('metric-body').innerText = d.body;
+      document.getElementById('metric-acidity').innerText = d.acidity;
+      document.getElementById('drink-notes').innerText = d.notes;
+      document.getElementById('spec-foam-title').innerText = d.specName;
+      cupCremaMesh.material.map = makeCremaTexture(type); cupCremaMesh.material.needsUpdate = true; cupCremaMesh.position.y = d.foamY;
+      showToast(`3D Brew Switched: ${type.toUpperCase()}`);
+    }
+
+    const roastSlider = document.getElementById('roast-slider');
+    const roastProfiles = {
+      1: { name: "Light Nordic Cinnamon (194°C)", title: "Light Nordic Cinnamon Profile", dropTime: "Drop Time: 8m 30s", desc: "High citric acidity and delicate floral terpenes. Unopened bean cleft, zero surface lipids, clean tea-like cup structure.", stat1: "Subtle (45%)", stat2: "Matte Dry", stat3: "High Chaff", color: 0x825433, roughness: 0.65, metalness: 0.02 },
+      2: { name: "Medium Honey Roast (205°C)", title: "Medium Honey Roast", dropTime: "Drop Time: 10m 45s", desc: "Sweet spot caramelization. Preserves delicate enzymatic acidity while developing rich brown sugar furans, hazelnut praline, and creamy mouthfeel.", stat1: "High (88%)", stat2: "Micro-sheen", stat3: "Zero Chaff", color: 0x4a2a16, roughness: 0.35, metalness: 0.1 },
+      3: { name: "Dark Velvet Italian (218°C)", title: "Dark Velvet Italian Profile", dropTime: "Drop Time: 13m 15s", desc: "Second crack triggered. Heavy migration of aromatic lipid oils to the exterior, pronounced bittersweet chocolate notes, and smoky bourbon finish.", stat1: "Peak Carbon (99%)", stat2: "Glossy Oils", stat3: "Full Expulsion", color: 0x241108, roughness: 0.12, metalness: 0.28 }
+    };
+
+    roastSlider.addEventListener('input', (e) => {
+      const prof = roastProfiles[parseInt(e.target.value)]; if (!prof) return;
+      document.getElementById('roast-level-name').innerText = prof.name;
+      document.getElementById('roast-profile-title').innerText = prof.title;
+      document.getElementById('roast-drop-time').innerText = prof.dropTime;
+      document.getElementById('roast-profile-desc').innerText = prof.desc;
+      document.getElementById('roast-stat-1').innerText = prof.stat1;
+      document.getElementById('roast-stat-2').innerText = prof.stat2;
+      document.getElementById('roast-stat-3').innerText = prof.stat3;
+      beanMaterial.color.setHex(prof.color); beanMaterial.roughness = prof.roughness; beanMaterial.metalness = prof.metalness; beanMaterial.needsUpdate = true;
+    });
+
+    const scratchVec = new THREE.Vector3();
+    function update3DCallout(calloutId, lineId, mesh, offset3D) {
+      const el = document.getElementById(calloutId); const line = document.getElementById(lineId);
+      if (!el || !mesh) return;
+      if (currentDisassembly < 0.15) { el.style.opacity = '0'; if (line) line.style.opacity = '0'; return; }
+      mesh.getWorldPosition(scratchVec);
+      const originX = scratchVec.x, originY = scratchVec.y, originZ = scratchVec.z;
+      scratchVec.project(camera);
+      if (scratchVec.z > 1) { el.style.opacity = '0'; if (line) line.style.opacity = '0'; return; }
+      const w = window.innerWidth, h = window.innerHeight;
+      const screenX0 = (scratchVec.x * 0.5 + 0.5) * w, screenY0 = (-(scratchVec.y * 0.5) + 0.5) * h;
+      scratchVec.set(originX + offset3D.x, originY + offset3D.y, originZ + offset3D.z); scratchVec.project(camera);
+      const screenX1 = (scratchVec.x * 0.5 + 0.5) * w, screenY1 = (-(scratchVec.y * 0.5) + 0.5) * h;
+      el.style.left = `${screenX1}px`; el.style.top = `${screenY1}px`;
+      const alpha = Math.min((currentDisassembly - 0.15) * 2.2, 1);
+      el.style.opacity = alpha;
+      if (line) { line.setAttribute('x1', screenX0); line.setAttribute('y1', screenY0); line.setAttribute('x2', screenX1); line.setAttribute('y2', screenY1); line.style.opacity = alpha * 0.8; }
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = clock.getElapsedTime();
+      currentDisassembly += (targetDisassembly - currentDisassembly) * 0.08;
+      mouseX += (targetMouseX - mouseX) * 0.04; mouseY += (targetMouseY - mouseY) * 0.04;
+      if (isAutoSpinning) { cupGroup.rotation.y += 0.005; }
+      else { cupGroup.rotation.y += (mouseX * 0.7 - (cupGroup.rotation.y % (Math.PI * 2))) * 0.04; }
+      cupGroup.rotation.x = 0.16 + mouseY * 0.22;
+      if (cupLid) { cupLid.position.y = 2.25 + currentDisassembly * offsets.lid.y; cupLid.rotation.x = currentDisassembly * offsets.lid.rotX; }
+      if (cupCremaMesh) { cupCremaMesh.position.y = 1.65 + currentDisassembly * offsets.foam.y; }
+      if (cupSleeve) { cupSleeve.position.y = 0.05 + currentDisassembly * offsets.sleeve.y; const s = 1.0 + currentDisassembly * 0.15; cupSleeve.scale.set(s, 1.0, s); }
+      if (cupHandle) { cupHandle.position.x = 2.2 + currentDisassembly * offsets.handle.x; cupHandle.rotation.y = Math.PI / 2 + currentDisassembly * offsets.handle.rotY; }
+      if (cupSaucer) { cupSaucer.position.y = -2.15 + currentDisassembly * offsets.saucer.y; cupSaucer.rotation.x = currentDisassembly * offsets.saucer.rotX; }
+      if (contactShadow) { contactShadow.material.opacity = Math.max(0.2, 0.85 * (1 - currentDisassembly * 0.5)); }
+      steamParticles.forEach(p => {
+        p.position.y += p.userData.speedY; p.position.x += Math.sin(time * 1.5 + p.userData.offset) * 0.004; p.position.z += Math.cos(time * 1.5 + p.userData.offset) * 0.004;
+        const life = (p.position.y - p.userData.initY) / p.userData.maxLife;
+        p.material.opacity = Math.sin(life * Math.PI) * 0.3;
+        if (p.position.y > p.userData.initY + p.userData.maxLife) { p.position.y = p.userData.initY; p.position.x = (Math.random() - 0.5) * 1.2; p.position.z = (Math.random() - 0.5) * 1.2; }
+      });
+      beanObjects.forEach(b => {
+        b.userData.theta += b.userData.speed;
+        b.position.x = Math.cos(b.userData.theta) * b.userData.radius; b.position.z = Math.sin(b.userData.theta) * b.userData.radius;
+        b.position.y = b.userData.baseY + Math.sin(time * 0.8 + b.userData.theta) * 0.25;
+        b.rotation.x += b.userData.rotX; b.rotation.y += b.userData.rotY;
+      });
+      update3DCallout('spec-lid', 'line-lid', cupLid, new THREE.Vector3(2.4, 0.4, 0));
+      update3DCallout('spec-foam', 'line-foam', cupCremaMesh, new THREE.Vector3(2.5, 0.2, 0));
+      update3DCallout('spec-sleeve', 'line-sleeve', cupSleeve, new THREE.Vector3(2.5, -0.3, 0));
+      update3DCallout('spec-handle', 'line-handle', cupHandle, new THREE.Vector3(2.4, 0.2, 0));
+      update3DCallout('spec-saucer', 'line-saucer', cupSaucer, new THREE.Vector3(-2.6, -0.3, 0));
+      renderer.render(scene, camera);
+    }
+
+    let audioCtx = null, isSoundOn = false, noiseSource = null;
+    function toggleCafeSound() {
+      if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; audioCtx = new AudioContext(); }
+      if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+      isSoundOn = !isSoundOn;
+      const label = document.getElementById('sound-label'), icon = document.getElementById('sound-icon');
+      if (isSoundOn) { startAmbientSound(); label.innerText = 'Café Sound: ON'; icon.classList.add('text-caramel-400'); showToast('Atelier Steam & Ambient Acoustics Active'); }
+      else { stopAmbientSound(); label.innerText = 'Café Sound: OFF'; icon.classList.remove('text-caramel-400'); }
+    }
+    function startAmbientSound() {
+      if (!audioCtx) return;
+      const bufferSize = audioCtx.sampleRate * 2, noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate), output = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179; b1 = 0.99332 * b1 + white * 0.0750759; b2 = 0.96900 * b2 + white * 0.1538520;
+        output[i] = (b0 + b1 + b2) * 0.02;
+      }
+      noiseSource = audioCtx.createBufferSource(); noiseSource.buffer = noiseBuffer; noiseSource.loop = true;
+      const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 1600; filter.Q.value = 1.0;
+      const gain = audioCtx.createGain(); gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      noiseSource.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noiseSource.start();
+    }
+    function stopAmbientSound() { if (noiseSource) { try { noiseSource.stop(); noiseSource.disconnect(); } catch(e) {} } }
+
+    document.querySelectorAll('[data-tilt]').forEach(elem => {
+      elem.addEventListener('mousemove', (e) => {
+        const rect = elem.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top, cx = rect.width / 2, cy = rect.height / 2;
+        elem.style.transform = `perspective(1000px) rotateX(${((y - cy) / cy) * -9}deg) rotateY(${((x - cx) / cx) * 9}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      elem.addEventListener('mouseleave', () => { elem.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`; });
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast'); document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0'); toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => { toast.classList.remove('translate-y-0', 'opacity-100'); toast.classList.add('translate-y-24', 'opacity-0'); }, 3500);
+    }
+    function orderBrewAction(name = "Selected Brew", price = "$8.50") { showToast(`Added 1x ${name} (${price}) to your tasting flight.`); }
+    function handleReservation(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reserve-submit-btn'), conf = document.getElementById('reserve-confirmation');
+      btn.disabled = true; btn.innerHTML = `<span>Reserving Barista Station...</span>`;
+      setTimeout(() => { conf.classList.remove('hidden'); btn.innerHTML = `<span>Tasting Pass Dispatched</span>`; e.target.reset(); }, 1200);
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn'), mobileDrawer = document.getElementById('mobile-drawer');
+    mobileBtn.addEventListener('click', () => { mobileDrawer.classList.toggle('hidden'); mobileDrawer.classList.toggle('flex'); });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => { link.addEventListener('click', () => { mobileDrawer.classList.add('hidden'); mobileDrawer.classList.remove('flex'); }); });
+
+    window.onload = function() { init3DWorld(); animate(); };
+  </script>
+</body>
+</html>
