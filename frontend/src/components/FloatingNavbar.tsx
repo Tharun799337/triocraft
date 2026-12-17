@@ -527,51 +527,41 @@ export const FloatingNavbar: React.FC = () => {
               About
             </NavLink>
 
-            {/* Mobile Services List */}
-            <div className="py-2 border-b border-line">
-              <Link
-                to="/services"
-                onClick={closeAll}
-                className="text-clay-ink uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
-              >
-                Services &rarr;
-              </Link>
-              <div className="space-y-1.5 pl-2">
-                {servicesList.map((s, i) => (
-                  <Link
-                    key={i}
-                    to={s.href}
-                    onClick={closeAll}
-                    className="block py-1 text-sm text-muted hover:text-clay-ink font-medium"
-                  >
-                    • {s.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <NavLink
+              to="/services"
+              onClick={closeAll}
+              className={({ isActive }) =>
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
+                }`
+              }
+            >
+              Services
+            </NavLink>
 
-            {/* Mobile Projects List */}
-            <div className="py-2 border-b border-line">
-              <Link
-                to="/projects"
-                onClick={closeAll}
-                className="text-clay-ink uppercase text-xs font-semibold tracking-wider block mb-2 hover:underline"
-              >
-                Projects &rarr;
-              </Link>
-              <div className="space-y-1.5 pl-2">
-                {projectsList.map((p, i) => (
-                  <Link
-                    key={i}
-                    to={p.href}
-                    onClick={closeAll}
-                    className="block py-1 text-sm text-muted hover:text-clay-ink font-medium"
-                  >
-                    • {p.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <NavLink
+              to="/projects"
+              onClick={closeAll}
+              className={({ isActive }) =>
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
+                }`
+              }
+            >
+              Projects
+            </NavLink>
+
+            <NavLink
+              to="/estimate"
+              onClick={closeAll}
+              className={({ isActive }) =>
+                `py-2 border-b border-line transition-colors ${
+                  isActive ? 'text-clay-ink font-semibold' : 'hover:text-clay-ink'
+                }`
+              }
+            >
+              Instant Estimate
+            </NavLink>
 
             <NavLink
               to="/blog"
