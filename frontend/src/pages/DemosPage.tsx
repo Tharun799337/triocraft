@@ -26,6 +26,26 @@ const LIVE_DEMOS = [
     href: '/demos/godavari-vantillu.html',
     tags: ['E-Commerce', 'Food & Retail', 'Responsive', 'High Conversion'],
   },
+  {
+    id: 'restaurant-menu',
+    badge: 'Sample Build · Restaurant Menu',
+    title: 'Sample — Spice Route Kitchen (Demo)',
+    subtitle: 'Tappable Digital Menu with Instant WhatsApp Ordering',
+    description:
+      'Interactive sample menu featuring category filters, veg/non-veg indicators, INR pricing, and one-tap WhatsApp ordering per dish.',
+    href: '/demos/restaurant-menu',
+    tags: ['Digital Menu', 'WhatsApp Ordering', 'Mobile-First', 'Sample Build'],
+  },
+  {
+    id: 'estimate-calculator',
+    badge: 'Interactive Tool',
+    title: 'Instant Project Estimate Calculator',
+    subtitle: 'Live INR Pricing & Delivery Timeline Estimator',
+    description:
+      'Select your project type, feature add-ons, and timeline to get an instant ballpark price range and working-day delivery estimate.',
+    href: '/estimate',
+    tags: ['Calculator', 'Transparent Pricing', 'Interactive'],
+  },
 ];
 
 export const DemosPage: React.FC = () => {
@@ -42,7 +62,7 @@ export const DemosPage: React.FC = () => {
         <div className="max-w-2xl mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-panel border border-line text-xs font-mono uppercase tracking-wider text-clay-ink mb-4">
             <span className="w-2 h-2 rounded-full bg-sage-ink animate-pulse" />
-            Live Client Demos
+            All demos are sample builds by TrioCraft.
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-display text-forest tracking-tight">
             Interactive <span className="text-clay-ink">Live Demos</span>

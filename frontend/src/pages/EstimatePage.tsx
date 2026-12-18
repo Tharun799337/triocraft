@@ -7,6 +7,7 @@ import {
   FEATURE_ADDONS,
   TIMELINE_MULTIPLIERS,
 } from '../config/estimate';
+import { PRICING_DISCLAIMER } from '../config/site';
 
 export const EstimatePage: React.FC = () => {
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0].id);
@@ -177,6 +178,9 @@ export const EstimatePage: React.FC = () => {
             </div>
             <p className="text-xs sm:text-sm text-muted">
               This is a ballpark. Get an exact fixed quote free.
+            </p>
+            <p className="text-[11px] text-muted/80 font-mono">
+              {PRICING_DISCLAIMER}
             </p>
             <Link
               to={`/contact?message=${encodeURIComponent(prefillMessage)}`}

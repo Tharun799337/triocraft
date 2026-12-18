@@ -1,7 +1,8 @@
+import { PACKAGE_PRICES } from './site';
+
 /**
  * Estimate Calculator Configuration
- * Pricing and delivery estimates aligned with TrioCraft Launch (₹4,999 / 3 days),
- * Grow (₹9,999 / 7 days), and Scale (₹14,999 / 15 days) tiers.
+ * Pricing and delivery estimates aligned with TrioCraft Launch, Grow, and Scale tiers.
  */
 export interface EstimateOption {
   id: string;
@@ -13,11 +14,13 @@ export interface EstimateOption {
 }
 
 export const PROJECT_TYPES: EstimateOption[] = [
-  { id: 'business-website', label: 'Business Website', minPrice: 4999, maxPrice: 7999, minDays: 3, maxDays: 5 },
-  { id: 'ecommerce', label: 'E-Commerce', minPrice: 9999, maxPrice: 14999, minDays: 7, maxDays: 12 },
-  { id: 'web-app', label: 'Web App', minPrice: 14999, maxPrice: 24999, minDays: 12, maxDays: 18 },
+  { id: 'business-website', label: 'Business Website', minPrice: PACKAGE_PRICES.launch, maxPrice: 7999, minDays: 3, maxDays: 5 },
+  { id: 'restaurant-website', label: 'Restaurant Website', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 10 },
+  { id: 'clinic-website', label: 'Clinic Website', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 10 },
+  { id: 'ecommerce', label: 'E-Commerce', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 12 },
+  { id: 'web-app', label: 'Web App', minPrice: PACKAGE_PRICES.scale, maxPrice: 24999, minDays: 12, maxDays: 18 },
   { id: 'ai-chatbot', label: 'AI Chatbot', minPrice: 7999, maxPrice: 12999, minDays: 5, maxDays: 8 },
-  { id: 'puja-portal', label: 'Puja Portal', minPrice: 9999, maxPrice: 14999, minDays: 7, maxDays: 12 },
+  { id: 'puja-portal', label: 'Puja Portal', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 12 },
 ];
 
 export const FEATURE_ADDONS: EstimateOption[] = [

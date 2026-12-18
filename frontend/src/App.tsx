@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { DemosPage } from './pages/DemosPage';
+import { RestaurantMenuDemoPage } from './pages/RestaurantMenuDemoPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
@@ -29,6 +30,7 @@ export function App() {
           <Route path="services" element={<ServicesPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="demos" element={<DemosPage />} />
+          <Route path="demos/restaurant-menu" element={<RestaurantMenuDemoPage />} />
           <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="blog" element={<BlogPage />} />

@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SERVICES } from '../data/services';
 import { PROFILE } from '../data/profile';
 import { palette } from '../config/palette';
+import { BUDGET_OPTIONS } from '../config/site';
 import { submitContact } from '../lib/contacts';
 import { Button } from './Button';
 import { 
@@ -29,13 +30,7 @@ interface FormErrors {
   message?: string;
 }
 
-const RUPEE_BUDGET_OPTIONS = [
-  'Under ₹25,000',
-  '₹25,000 – ₹75,000',
-  '₹75,000 – ₹2,00,000',
-  '₹2,00,000+',
-  'Not sure yet — need consultation',
-];
+const RUPEE_BUDGET_OPTIONS = [...BUDGET_OPTIONS];
 
 export const ContactForm: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -368,6 +363,17 @@ export const ContactForm: React.FC = () => {
               </p>
             )}
           </div>
+
+          <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+            <input type="checkbox" required className="mt-0.5 accent-clay-ink" />
+            <span>
+              I agree to the{' '}
+              <a href="/privacy" className="text-clay-ink underline">
+                Privacy Policy
+              </a>{' '}
+              and consent to TrioCraft contacting me regarding my enquiry.
+            </span>
+          </label>
 
           {/* Submit CTA */}
           <Button

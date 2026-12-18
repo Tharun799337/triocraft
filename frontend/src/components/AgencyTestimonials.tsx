@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { TESTIMONIALS_VERIFIED, PILOT_SLOTS, SITE_WHATSAPP } from '../config/site';
 import { Star, Quote, CheckCircle2, MessageSquareQuote, Send, Sparkles, ArrowLeft, ArrowRight } from 'lucide-react';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -165,6 +167,43 @@ const ReviewCard: React.FC<{ t: Review; isCurrent?: boolean }> = ({ t, isCurrent
 
 // ── Main Component ────────────────────────────────────────────────────────────
 export const AgencyTestimonials: React.FC = () => {
+  if (!TESTIMONIALS_VERIFIED) {
+    const pilotWhatsApp = `${SITE_WHATSAPP}?text=${encodeURIComponent(
+      'Hi TrioCraft, I am interested in the Founding Partner Pilot Offer.'
+    )}`;
+    return (
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="rounded-3xl bg-forest-deep text-linen p-8 sm:p-12 space-y-6 shadow-sm">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-linen/10 text-sand text-xs font-mono font-bold uppercase tracking-wider">
+            Founding Partner Pilot Offer · {PILOT_SLOTS.restaurant} Slots Open
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-display font-extrabold">
+            Be One of Our Founding Hyderabad Partners
+          </h2>
+          <p className="text-sm sm:text-base text-sand max-w-2xl leading-relaxed">
+            We are onboarding founding restaurant and clinic partners at pilot pricing in exchange for showcase permission and an honest review. Explore our live sample builds first, then claim a pilot slot.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href={pilotWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brand px-6 py-3.5 rounded-full text-xs uppercase tracking-wider font-bold inline-flex items-center gap-2"
+            >
+              <span>Claim a Pilot Slot on WhatsApp</span>
+            </a>
+            <Link
+              to="/demos"
+              className="px-6 py-3.5 rounded-full border border-linen/30 text-linen hover:bg-linen/10 transition-colors text-xs uppercase tracking-wider font-bold"
+            >
+              Explore Sample Builds
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const [activeTab, setActiveTab] = useState<'stories' | 'write'>('stories');
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);

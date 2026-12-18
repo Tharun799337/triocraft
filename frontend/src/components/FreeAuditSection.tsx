@@ -51,7 +51,7 @@ export const FreeAuditSection: React.FC = () => {
             <div className="pt-2 flex items-center gap-2 text-xs font-mono text-muted">
               <FileDown className="w-4 h-4 text-sage-ink shrink-0" />
               <span>
-                Bonus: 10-Point Website Checklist for Business Owners (PDF [TO FILL] — sent via auto-reply)
+                Bonus: 10-Point Website Checklist for Business Owners (sent via auto-reply)
               </span>
             </div>
           </div>
@@ -83,6 +83,16 @@ export const FreeAuditSection: React.FC = () => {
                   placeholder="Your WhatsApp number or Email"
                   className="w-full px-4 py-3 rounded-xl bg-panel border border-line text-sm text-forest focus:outline-none focus:border-sage"
                 />
+                <label className="flex items-start gap-2 text-xs text-muted cursor-pointer">
+                  <input type="checkbox" required className="mt-0.5 accent-clay-ink" />
+                  <span>
+                    I agree to the{' '}
+                    <a href="/privacy" className="text-clay-ink underline">
+                      Privacy Policy
+                    </a>{' '}
+                    and consent to TrioCraft contacting me.
+                  </span>
+                </label>
                 <button
                   type="submit"
                   disabled={loading}

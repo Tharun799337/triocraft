@@ -1,7 +1,9 @@
 import React from 'react';
 import { FloatingNavbar } from '../components/FloatingNavbar';
 import { LuxuryHero } from '../components/LuxuryHero';
+import { HeroDemoStrip } from '../components/HeroDemoStrip';
 import { BuildPromoteSection } from '../components/BuildPromoteSection';
+import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { AgencyServices } from '../components/AgencyServices';
 import { PricingSection } from '../components/PricingSection';
@@ -19,7 +21,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="relative min-h-screen text-forest font-sans selection:bg-clay-tint selection:text-clay-ink overflow-x-hidden bg-linen">
       <SEO
-        title="TrioCraft | Design & Development"
+        title="TrioCraft | Website, AI Chatbot & App Development in Hyderabad"
         description="TrioCraft is a full-service digital agency in Hyderabad. We build custom websites, hospital management systems (HMS), real-time AI chatbots, influencer marketing campaigns, and revenue intelligence platforms."
         structuredData={{
           '@context': 'https://schema.org',
@@ -65,9 +67,11 @@ export const HomePage: React.FC = () => {
       <main className="w-full flex flex-col items-center">
         {/* 1. Hero */}
         <LuxuryHero />
+        <HeroDemoStrip />
 
         {/* 2. Build + Promote */}
         <BuildPromoteSection />
+        <BeforeAfterSlider />
 
         {/* 3. Services */}
         <AgencyServices />
