@@ -12,10 +12,10 @@ export const RestaurantWebsitesPage: React.FC = () => {
   return (
     <>
       <NicheLandingTemplate
-        seoTitle="Websites for Restaurants in Hyderabad | TrioCraft"
-        seoDescription="Custom restaurant websites in Hyderabad from ₹9,999 with online menus, table booking, WhatsApp ordering, Google reviews, and launch promotion by TrioCraft."
+        seoTitle="Websites for Restaurants Everywhere | TrioCraft"
+        seoDescription="Custom restaurant websites from ₹9,999 with online menus, table booking, WhatsApp ordering, Google reviews, and launch promotion by TrioCraft."
         badge={`Restaurant & Cafe Solutions · From ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')}`}
-        headline="Websites for Restaurants in Hyderabad"
+        headline="Websites for Restaurants Everywhere"
         subheadline="Turn hungry searchers into dine-in guests and direct online orders — with a fast mobile menu, table booking, Google reviews setup, and launch promotion by our promotion team."
         benefits={[
           {

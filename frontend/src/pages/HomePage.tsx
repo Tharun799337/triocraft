@@ -87,7 +87,7 @@ export const HomePage: React.FC = () => {
             <div className="rounded-2xl glass-card bg-linen/95 border border-line shadow-card-3d p-6 flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold font-display text-forest mb-2">
-                  Restaurants in Hyderabad
+                  Restaurants &amp; Cafes
                 </h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">
                   Online menu, direct ordering, table booking, and launch promotion built to bring diners to your tables.
