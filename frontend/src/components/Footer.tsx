@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 import { SITE_LINKEDIN, SITE_INSTAGRAM } from '../config/site';
 
@@ -165,6 +165,14 @@ export const Footer: React.FC = () => {
             &copy; {currentYear} TrioCraft Digital &amp; AI Agency. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+            <Link
+              to="/admin"
+              aria-label="Admin login"
+              title="Admin login"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-clay-tint hover:text-clay-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay transition-colors"
+            >
+              <ShieldCheck className="size-4" aria-hidden="true" />
+            </Link>
             <Link to="/privacy" className="text-muted hover:text-forest transition-colors">
               Privacy Policy
             </Link>
