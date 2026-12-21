@@ -15,8 +15,8 @@ export interface EstimateOption {
 
 export const PROJECT_TYPES: EstimateOption[] = [
   { id: 'business-website', label: 'Business Website', minPrice: PACKAGE_PRICES.launch, maxPrice: 7999, minDays: 3, maxDays: 5 },
-  { id: 'restaurant-website', label: 'Restaurant Website', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 10 },
-  { id: 'clinic-website', label: 'Clinic Website', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 10 },
+  { id: 'restaurant-website', label: 'Restaurant Website', minPrice: PACKAGE_PRICES.launch, maxPrice: PACKAGE_PRICES.scale, minDays: 3, maxDays: 10 },
+  { id: 'clinic-website', label: 'Clinic Website', minPrice: PACKAGE_PRICES.launch, maxPrice: PACKAGE_PRICES.scale, minDays: 3, maxDays: 10 },
   { id: 'ecommerce', label: 'E-Commerce', minPrice: PACKAGE_PRICES.grow, maxPrice: PACKAGE_PRICES.scale, minDays: 7, maxDays: 12 },
   { id: 'web-app', label: 'Web App', minPrice: PACKAGE_PRICES.scale, maxPrice: 24999, minDays: 12, maxDays: 18 },
   { id: 'ai-chatbot', label: 'AI Chatbot', minPrice: 7999, maxPrice: 12999, minDays: 5, maxDays: 8 },

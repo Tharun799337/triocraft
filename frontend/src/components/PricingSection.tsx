@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { PRICING_DISCLAIMER } from '../config/site';
 import { CheckCircle2, ArrowRight, Clock } from 'lucide-react';
 
 interface PricingTier {
@@ -133,7 +134,7 @@ export const PricingSection: React.FC = () => {
 
         <div className="mt-8 text-center space-y-3">
           <p className="text-xs sm:text-sm font-mono text-muted">
-            50% to start, 50% at launch. No hidden charges.
+            {PRICING_DISCLAIMER}
           </p>
           <Link
             to="/estimate"
