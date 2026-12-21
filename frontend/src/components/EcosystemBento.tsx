@@ -74,7 +74,7 @@ export const EcosystemBento: React.FC = () => {
             </div>
             <h4 className="text-lg font-display font-bold text-forest">Zero-Trust Security</h4>
             <p className="mt-2 text-muted text-xs leading-relaxed">
-              HIPAA &amp; NABH compliant data masks with granular role-based access for medical &amp; enterprise data.
+              DPDP Act &amp; NABH compliant data masks with granular role-based access for medical &amp; enterprise data.
             </p>
           </div>
           <div className="mt-6 pt-4 border-t border-line/80 flex items-center justify-between text-xs font-mono text-muted">

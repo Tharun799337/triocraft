@@ -89,7 +89,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingProps> = ({
         {/* Relevant Case Study */}
         <section className="rounded-3xl bg-forest-deep text-linen p-8 sm:p-12 border border-linen/10 space-y-4">
           <span className="text-xs font-mono uppercase tracking-wider text-sand">
-            Featured Case Study
+            Sample Build
           </span>
           <h2 className="text-2xl sm:text-3xl font-display font-extrabold">
             {caseStudyTitle}
@@ -103,7 +103,7 @@ export const NicheLandingTemplate: React.FC<NicheLandingProps> = ({
                 to={caseStudyLink}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-sand hover:text-linen"
               >
-                <span>View Full Case Study</span>
+                <span>View Sample Demo</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

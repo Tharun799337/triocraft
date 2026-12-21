@@ -205,7 +205,7 @@ export const ProjectShowcase: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clay-tint border border-sand text-clay-ink text-xs font-mono font-semibold mb-3">
               <Layers className="w-3.5 h-3.5 text-clay-ink" />
-              <span>✦ REAL-WORLD PROJECTS &amp; CASE STUDIES</span>
+              <span>✦ SAMPLE BUILDS &amp; CAPABILITIES</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-forest">
               Our Featured Projects

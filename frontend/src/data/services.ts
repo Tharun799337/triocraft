@@ -24,7 +24,7 @@ export const SERVICES: Service[] = [
     businessBenefit: "Builds massive brand trust, drives viral social momentum, and accelerates product adoption through verified creator advocacy.",
     deliverables: [
       "Targeted Creator Matchmaking (Micro, Macro & Celebrity Influencers)",
-      "Viral Reels, YouTube Shorts & TikTok Campaign Strategy",
+      "Viral Instagram Reels & YouTube Shorts Campaign Strategy",
       "Full Contract Negotiation, Rights Management & Script Direction",
       "Custom Trackable Promo Codes & UTM Attribution Tracking",
       "Comprehensive Campaign Reach, Impressions & Engagement Audits"

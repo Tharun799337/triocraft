@@ -18,11 +18,11 @@ export const NotFoundPage: React.FC = () => {
             Error 404 • Resource Not Found
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-linen tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-forest tracking-tight">
             Lost in Cyberspace?
           </h1>
 
-          <p className="text-sm sm:text-base text-sand leading-relaxed">
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
             The page you're trying to access doesn't exist or has been relocated. Let's get you back on track.
           </p>
 
