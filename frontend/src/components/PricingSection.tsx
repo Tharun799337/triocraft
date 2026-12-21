@@ -117,7 +117,13 @@ export const PricingSection: React.FC = () => {
 
               <div className="mt-8">
                 <Link
-                  to={`/contact?message=${encodeURIComponent(`Selected Package: ${tier.name} (${tier.price})`)}`}
+                  to={`/contact?message=${encodeURIComponent(`Selected Package: ${tier.name} (${tier.price})`)}&budget=${encodeURIComponent(
+                    tier.name === 'Launch'
+                      ? 'Under ₹5,000'
+                      : tier.name === 'Grow'
+                      ? '₹5,000–10,000'
+                      : '₹10,000–15,000'
+                  )}`}
                   className={`w-full py-3.5 px-5 rounded-full text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 transition-all ${
                     tier.highlighted
                       ? 'bg-gradient-to-r from-sage-ink to-clay-ink text-linen hover:opacity-90'

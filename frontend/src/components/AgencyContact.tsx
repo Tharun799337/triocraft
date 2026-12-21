@@ -73,7 +73,7 @@ export const AgencyContact: React.FC = () => {
                 <div>
                   <div className="text-xs font-mono font-bold text-muted uppercase">Consultation &amp; Scoping</div>
                   <div className="text-sm font-bold text-forest group-hover:text-sage-ink transition-colors mt-0.5">
-                    Schedule Discovery Call
+                    Email Us to Book a Call
                   </div>
                   <div className="text-xs text-sage-ink font-semibold">Free architecture &amp; feasibility session ➔</div>
                 </div>
