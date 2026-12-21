@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Sparkles, ArrowRight } from 'lucide-react';
-import { FloatingNavbar } from '../components/FloatingNavbar';
-import { Footer } from '../components/Footer';
 import { SEO } from '../components/SEO';
 
 const LIVE_DEMOS = [
@@ -55,8 +53,6 @@ export const DemosPage: React.FC = () => {
         title="Live Interactive Demos | TrioCraft"
         description="Explore live interactive website demos built by TrioCraft — from real-time 3D product experiences to high-converting e-commerce storefronts."
       />
-
-      <FloatingNavbar />
 
       <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-24">
         <div className="max-w-2xl mb-12">
@@ -129,8 +125,6 @@ export const DemosPage: React.FC = () => {
           ))}
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 };
