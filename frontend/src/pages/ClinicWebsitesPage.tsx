@@ -13,8 +13,8 @@ export const ClinicWebsitesPage: React.FC = () => {
     <>
       <NicheLandingTemplate
         seoTitle="Clinic & Hospital Websites in Hyderabad | TrioCraft"
-        seoDescription="Clinic and hospital websites in Hyderabad from ₹9,999 with online appointment booking, doctor profiles, WhatsApp reminders, and AI triage chat by TrioCraft."
-        badge={`Healthcare & Clinics · From ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')}`}
+        seoDescription={`Clinic and hospital websites in Hyderabad from ₹${PACKAGE_PRICES.launch.toLocaleString('en-IN')} (most clinics choose Grow ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')}) with online appointment booking, doctor profiles, and AI triage chat.`}
+        badge={`Clinics & Hospitals · From ₹${PACKAGE_PRICES.launch.toLocaleString('en-IN')} (Grow ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')})`}
         headline="Websites for Clinics & Hospitals in Hyderabad"
         subheadline="Make it effortless for patients to book appointments online, find your clinic on Google Maps, and get instant answers 24/7 via WhatsApp or AI chat."
         benefits={[

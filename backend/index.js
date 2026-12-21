@@ -4,6 +4,7 @@ import cors from 'cors';
 import reviewsRouter from './routes/reviews.js';
 import contactsRouter from './routes/contacts.js';
 import adminRouter from './routes/admin.js';
+import healthScoreRouter from './routes/healthScore.js';
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use(
 app.use('/api/reviews', reviewsRouter);
 app.use('/api/contacts', contactsRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/health-score', healthScoreRouter);
 
 // Health check for Render uptime monitoring
 app.get('/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));

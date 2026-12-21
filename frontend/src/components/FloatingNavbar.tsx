@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site';
+import { useLanguage } from '../context/LanguageContext';
 import {
   Menu,
   X,
@@ -470,24 +471,40 @@ export const FloatingNavbar: React.FC = () => {
             <Phone className="w-3.5 h-3.5 text-clay-ink" />
             <span className="hidden xl:inline">{SITE_PHONE_DISPLAY}</span>
           </a>
+          <button
+            type="button"
+            onClick={useLanguage().toggleLang}
+            className="px-3 py-1.5 rounded-full border border-line bg-panel text-xs font-mono font-bold text-forest hover:border-clay transition-colors cursor-pointer"
+            aria-label="Toggle Language"
+          >
+            {useLanguage().lang === 'en' ? 'తెలుగు' : 'EN'}
+          </button>
           <Link
             to="/contact"
             onClick={closeAll}
             className="btn-brand px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
           >
-            <span>Get a Free Quote</span>
+            <span>{useLanguage().t.nav.getQuote}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {/* Mobile Hamburger Button */}
         <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={useLanguage().toggleLang}
+            className="px-2.5 py-1.5 rounded-full border border-line bg-panel text-[11px] font-mono font-bold text-forest"
+            aria-label="Toggle Language"
+          >
+            {useLanguage().lang === 'en' ? 'తెలుగు' : 'EN'}
+          </button>
           <Link
             to="/contact"
             onClick={closeAll}
             className="btn-brand px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center"
           >
-            Get a Free Quote
+            {useLanguage().t.nav.getQuote}
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

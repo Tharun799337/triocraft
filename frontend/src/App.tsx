@@ -6,6 +6,8 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { DemosPage } from './pages/DemosPage';
 import { RestaurantMenuDemoPage } from './pages/RestaurantMenuDemoPage';
+import { HealthScorePage } from './pages/HealthScorePage';
+import { QrMenuGeneratorPage } from './pages/QrMenuGeneratorPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
@@ -18,11 +20,13 @@ import { ClinicWebsitesPage } from './pages/ClinicWebsitesPage';
 import { EstimatePage } from './pages/EstimatePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminPage } from './pages/AdminPage';
+import { LanguageProvider } from './context/LanguageContext';
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <LanguageProvider>
+      <BrowserRouter>
+        <Routes>
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/" element={<RootLayout />}>
           <Route index element={<HomePage />} />
@@ -31,6 +35,8 @@ export function App() {
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="demos" element={<DemosPage />} />
           <Route path="demos/restaurant-menu" element={<RestaurantMenuDemoPage />} />
+          <Route path="demos/qr-menu" element={<QrMenuGeneratorPage />} />
+          <Route path="health-score" element={<HealthScorePage />} />
           <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="blog" element={<BlogPage />} />
@@ -44,7 +50,8 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

@@ -18,11 +18,11 @@ export const PACKAGE_PRICES = {
 } as const;
 
 export const BUDGET_OPTIONS = [
-  'Under ₹10,000',
-  '₹10,000–25,000',
-  '₹25,000–50,000',
-  '₹50,000–1,00,000',
-  '₹1,00,000+',
+  'Under ₹5,000',
+  '₹5,000–10,000',
+  '₹10,000–15,000',
+  '₹15,000+',
+  'Not sure yet',
 ] as const;
 
 export const PRICING_DISCLAIMER =
@@ -36,10 +36,16 @@ export const TESTIMONIALS_VERIFIED = false; // Set true only after confirming te
 export const PILOT_SLOTS = {
   restaurant: 3,
   clinic: 3,
-  puja: 5,
+  puja: 3,
 } as const;
 
 export const NEXT_FESTIVAL = {
   name: 'Vinayaka Chavithi',
   date: '2027-09-04T00:00:00+05:30',
 } as const;
+
+export const PUJA_BOOKING_DEADLINE_TEXT = 'Committees book 60–90 days before the festival';
+export const SUPPORT_HOURS = 'Mon–Sat, 10:00 AM – 7:00 PM IST';
+export const GRIEVANCE_CONTACT = SITE_EMAIL;
+export const SITE_URL =
+  typeof window !== 'undefined' ? window.location.origin : 'https://triocraft.in';

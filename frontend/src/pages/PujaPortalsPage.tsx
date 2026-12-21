@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, ArrowRight, Sparkles, Clock } from 'lucide-react';
 import { NicheLandingTemplate } from '../components/NicheLandingTemplate';
-import { NEXT_FESTIVAL, PACKAGE_PRICES, PILOT_SLOTS, SITE_WHATSAPP } from '../config/site';
+import { NEXT_FESTIVAL, PACKAGE_PRICES, PILOT_SLOTS, PUJA_BOOKING_DEADLINE_TEXT, SITE_WHATSAPP } from '../config/site';
 
 export const PujaPortalsPage: React.FC = () => {
   const [daysLeft, setDaysLeft] = useState<number>(() => {
@@ -26,10 +26,10 @@ export const PujaPortalsPage: React.FC = () => {
     <>
       {/* Live Festival Countdown Banner */}
       <div className="bg-forest-deep text-linen py-3 px-4 text-center text-xs font-mono">
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex flex-wrap items-center justify-center gap-2">
           <Clock className="w-3.5 h-3.5 text-clay-ink" />
           <span>
-            <strong>{daysLeft} days</strong> to {NEXT_FESTIVAL.name} — festival portal slots fill fast.
+            <strong>{daysLeft} days</strong> to {NEXT_FESTIVAL.name} — {PUJA_BOOKING_DEADLINE_TEXT}.
           </span>
           <a
             href={committeeWhatsAppUrl}
@@ -44,8 +44,8 @@ export const PujaPortalsPage: React.FC = () => {
 
       <NicheLandingTemplate
         seoTitle="Festival & Puja Portals in Hyderabad | TrioCraft"
-        seoDescription="Festival and puja portals from ₹9,999 with online seva bookings, UPI donations, QR pass entry, and live darshan schedules by TrioCraft."
-        badge={`Temples & Festival Committees · From ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')}`}
+        seoDescription={`Festival and puja portals from ₹${PACKAGE_PRICES.launch.toLocaleString('en-IN')} (most committees choose Grow ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')}) with online seva bookings, UPI donations, and QR pass entry.`}
+        badge={`Festival & Puja Portals · From ₹${PACKAGE_PRICES.launch.toLocaleString('en-IN')} (Grow ₹${PACKAGE_PRICES.grow.toLocaleString('en-IN')})`}
         headline="Festival & Puja Portals Built for Scale"
         subheadline="Handle festival-scale traffic smoothly with online seva & pass booking, instant UPI donations, QR-code gate verification, and bilingual (Telugu/English) devotee portals."
         benefits={[

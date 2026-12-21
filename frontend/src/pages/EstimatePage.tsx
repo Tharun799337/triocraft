@@ -7,7 +7,7 @@ import {
   FEATURE_ADDONS,
   TIMELINE_MULTIPLIERS,
 } from '../config/estimate';
-import { PRICING_DISCLAIMER } from '../config/site';
+import { PRICING_DISCLAIMER, PACKAGE_PRICES } from '../config/site';
 
 export const EstimatePage: React.FC = () => {
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0].id);
@@ -172,12 +172,17 @@ export const EstimatePage: React.FC = () => {
             <div className="text-3xl sm:text-4xl font-display font-extrabold text-forest">
               {rangeDisplay}
             </div>
+            {maxPrice > PACKAGE_PRICES.scale && (
+              <div className="inline-block px-3 py-1 rounded-full bg-clay-tint border border-sand text-clay-ink text-xs font-mono font-bold">
+                Custom quote above Scale (₹{PACKAGE_PRICES.scale.toLocaleString('en-IN')}+)
+              </div>
+            )}
             <div className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage-tint border border-sand text-sage-ink text-xs font-mono font-bold">
               <Clock className="w-3.5 h-3.5" />
               <span>Estimated Delivery: {deliveryDisplay}</span>
             </div>
             <p className="text-xs sm:text-sm text-muted">
-              This is a ballpark. Get an exact fixed quote free.
+              Aligned with our Launch (₹{PACKAGE_PRICES.launch.toLocaleString('en-IN')}), Grow (₹{PACKAGE_PRICES.grow.toLocaleString('en-IN')}), and Scale (₹{PACKAGE_PRICES.scale.toLocaleString('en-IN')}) packages. Get an exact fixed quote free.
             </p>
             <p className="text-[11px] text-muted/80 font-mono">
               {PRICING_DISCLAIMER}

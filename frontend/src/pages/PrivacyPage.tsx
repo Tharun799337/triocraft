@@ -1,6 +1,6 @@
 import React from 'react';
 import { SEO } from '../components/SEO';
-import { SITE_EMAIL } from '../config/site';
+import { SITE_EMAIL, SUPPORT_HOURS, GRIEVANCE_CONTACT } from '../config/site';
 
 export const PrivacyPage: React.FC = () => {
   return (
@@ -12,7 +12,12 @@ export const PrivacyPage: React.FC = () => {
       <div className="py-16 md:py-24 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-forest">
         <div className="space-y-2 border-b border-line pb-6">
           <h1 className="text-3xl sm:text-4xl font-display font-extrabold">Privacy Policy</h1>
-          <p className="text-xs font-mono text-muted">Last updated: December 2026 · TrioCraft (Hyderabad, Telangana)</p>
+          <p className="text-xs font-mono text-muted">
+            Last updated: 21 December 2026 · TrioCraft (Hyderabad, Telangana) · Support Hours: {SUPPORT_HOURS} · Grievance Contact:{' '}
+            <a href={`mailto:${GRIEVANCE_CONTACT}`} className="text-clay-ink underline">
+              {GRIEVANCE_CONTACT}
+            </a>
+          </p>
         </div>
 
         <section className="space-y-3 text-sm text-muted leading-relaxed">
