@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, X, Send, MessageCircle, ArrowRight } from 'lucide-react';
+import { Bot, X, Send, MessageCircle, ArrowRight, Mic, Volume2, VolumeX } from 'lucide-react';
 import { SITE_WHATSAPP } from '../config/site';
 
 interface ChatMessage {
@@ -44,12 +44,41 @@ function matchFaq(input: string): string {
 export const TrioCraftChatbot: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [listening, setListening] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       sender: 'bot',
       text: 'Hi! Ask me about TrioCraft services, packages, timelines, or share your Name + WhatsApp number to get a callback within 2 hours.',
     },
   ]);
+
+  const speakText = (text: string) => {
+    if (!voiceEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-IN';
+    utterance.rate = 1;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const startListening = () => {
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }).SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition;
+    if (!SpeechRec) return;
+    const recognition = new SpeechRec();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    setListening(true);
+    recognition.onresult = (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => {
+      const transcript = event.results[0]?.[0]?.transcript || '';
+      if (transcript) setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
+    };
+    recognition.onerror = () => setListening(false);
+    recognition.onend = () => setListening(false);
+    recognition.start();
+  };
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,6 +120,7 @@ export const TrioCraftChatbot: React.FC = () => {
 
     const reply = matchFaq(trimmed);
     setMessages((prev) => [...prev, { sender: 'bot', text: reply }]);
+    speakText(reply);
   };
 
   return (
@@ -179,6 +209,26 @@ export const TrioCraftChatbot: React.FC = () => {
               placeholder="Ask a question or share Name, WhatsApp..."
               className="flex-1 bg-linen/10 border border-linen/15 rounded-xl px-3 py-2 text-xs text-linen placeholder-sand focus:outline-none focus:border-sage"
             />
+            <button
+              type="button"
+              onClick={startListening}
+              aria-label="Voice input"
+              title={listening ? 'Listening...' : 'Speak'}
+              className={`p-2 rounded-xl cursor-pointer transition-colors ${
+                listening ? 'bg-clay-ink text-linen animate-pulse' : 'bg-linen/10 text-sand hover:text-linen'
+              }`}
+            >
+              <Mic className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setVoiceEnabled((v) => !v)}
+              aria-label="Toggle voice reply"
+              title={voiceEnabled ? 'Voice reply on' : 'Voice reply off'}
+              className="p-2 rounded-xl bg-linen/10 text-sand hover:text-linen cursor-pointer"
+            >
+              {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+            </button>
             <button
               type="submit"
               aria-label="Send message"
