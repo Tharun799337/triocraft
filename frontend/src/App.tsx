@@ -8,6 +8,12 @@ import { DemosPage } from './pages/DemosPage';
 import { RestaurantMenuDemoPage } from './pages/RestaurantMenuDemoPage';
 import { HealthScorePage } from './pages/HealthScorePage';
 import { QrMenuGeneratorPage } from './pages/QrMenuGeneratorPage';
+import { RoiCalculatorPage } from './pages/RoiCalculatorPage';
+import { ReviewBoosterPage } from './pages/ReviewBoosterPage';
+import { ClinicTokenDemoPage } from './pages/ClinicTokenDemoPage';
+import { PujaDonationDemoPage } from './pages/PujaDonationDemoPage';
+import { FestivalPosterPage } from './pages/FestivalPosterPage';
+import { ClientDashboardDemoPage } from './pages/ClientDashboardDemoPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
@@ -36,6 +42,12 @@ export function App() {
           <Route path="demos" element={<DemosPage />} />
           <Route path="demos/restaurant-menu" element={<RestaurantMenuDemoPage />} />
           <Route path="demos/qr-menu" element={<QrMenuGeneratorPage />} />
+          <Route path="demos/roi-calculator" element={<RoiCalculatorPage />} />
+          <Route path="demos/review-booster" element={<ReviewBoosterPage />} />
+          <Route path="demos/clinic-token" element={<ClinicTokenDemoPage />} />
+          <Route path="demos/puja-donation" element={<PujaDonationDemoPage />} />
+          <Route path="demos/festival-poster" element={<FestivalPosterPage />} />
+          <Route path="demos/client-dashboard" element={<ClientDashboardDemoPage />} />
           <Route path="health-score" element={<HealthScorePage />} />
           <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="contact" element={<ContactPage />} />
