@@ -71,12 +71,28 @@ export const TrioCraftChatbot: React.FC = () => {
     recognition.lang = 'en-IN';
     recognition.interimResults = false;
     setListening(true);
+    let silenceTimer: number | undefined;
+    let latestTranscript = '';
     recognition.onresult = (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => {
       const transcript = event.results[0]?.[0]?.transcript || '';
-      if (transcript) setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      if (transcript) {
+        latestTranscript = transcript;
+        setInput(transcript);
+        if (silenceTimer) window.clearTimeout(silenceTimer);
+        silenceTimer = window.setTimeout(() => {
+          recognition.stop();
+        }, 3000);
+      }
     };
     recognition.onerror = () => setListening(false);
-    recognition.onend = () => setListening(false);
+    recognition.onend = () => {
+      setListening(false);
+      if (silenceTimer) window.clearTimeout(silenceTimer);
+      if (latestTranscript.trim()) {
+        const form = document.querySelector<HTMLFormElement>('form[data-triocraft-chat-form]');
+        if (form) form.requestSubmit();
+      }
+    };
     recognition.start();
   };
 
@@ -201,7 +217,7 @@ export const TrioCraftChatbot: React.FC = () => {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSend} className="p-2.5 border-t border-linen/10 flex gap-2">
+          <form data-triocraft-chat-form onSubmit={handleSend} className="p-2.5 border-t border-linen/10 flex gap-2">
             <input
               type="text"
               value={input}
