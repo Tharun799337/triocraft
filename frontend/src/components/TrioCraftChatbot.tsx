@@ -38,7 +38,7 @@ function matchFaq(input: string): string {
       return item.answer;
     }
   }
-  return 'Thanks for asking! You can share your Name and WhatsApp number right here (e.g. "Rahul, 9876543210") and our team will reply within 2 hours — or use the quick actions below.';
+  return 'Thanks for asking! You can share your Name and WhatsApp number right here (e.g. "Rahul, 9000012345") and our team will reply within 2 hours — or use the quick actions below.';
 }
 
 export const TrioCraftChatbot: React.FC = () => {
