@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import { Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { DeveloperHero3D } from './DeveloperHero3D';
 
@@ -32,13 +33,12 @@ export const LuxuryHero: React.FC = () => {
 
             {/* Giant Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-forest leading-[1.08]">
-              We Build Websites That{' '}
-              <span className="text-clay-ink">Bring You Customers.</span>
+              {useLanguage().t.hero.headline}
             </h1>
 
             {/* Subtitle Value Proposition */}
             <p className="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-              TrioCraft is a Hyderabad design &amp; development studio. We build your website — and our promotion team brings your first customers to it.
+              {useLanguage().t.hero.subheadline}
             </p>
 
             {/* Action Buttons */}
@@ -47,7 +47,7 @@ export const LuxuryHero: React.FC = () => {
                 to="/contact"
                 className="btn-brand px-8 py-4 rounded-full text-sm uppercase tracking-wider font-bold inline-flex items-center gap-2.5 cursor-pointer"
               >
-                <span>Get a Free Quote</span>
+                <span>{useLanguage().t.hero.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -55,14 +55,14 @@ export const LuxuryHero: React.FC = () => {
                 to="/projects"
                 className="px-7 py-4 rounded-full bg-linen hover:bg-panel text-forest border border-line font-bold text-sm shadow-sm hover:border-clay transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <span>See Our Work</span>
+                <span>{useLanguage().t.hero.ctaWork}</span>
               </Link>
 
               <Link
                 to="/demos"
                 className="px-7 py-4 rounded-full bg-forest hover:bg-forest/90 text-linen font-bold text-sm shadow-sm transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Live Demos</span>
+                <span>{useLanguage().t.hero.ctaDemos}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

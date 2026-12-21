@@ -16,6 +16,14 @@ export const TRANSLATIONS = {
       contact: 'Contact',
       getQuote: 'Get a Free Quote',
     },
+    hero: {
+      headline: 'We Build Websites That Bring You Customers.',
+      subheadline:
+        'TrioCraft is a Hyderabad design & development studio. We build your website — and our promotion team brings your first customers to it.',
+      ctaPrimary: 'Get a Free Quote',
+      ctaWork: 'See Our Work',
+      ctaDemos: 'Live Demos',
+    },
     pricing: {
       badge: 'Transparent Packages',
       heading: 'Simple, Clear Pricing',
@@ -41,6 +49,14 @@ export const TRANSLATIONS = {
       blog: 'బ్లాగ్',
       contact: 'సంప్రదించండి',
       getQuote: 'ఉచిత కోట్ పొందండి',
+    },
+    hero: {
+      headline: 'మీ వ్యాపారానికి కస్టమర్లను తెచ్చే వెబ్‌సైట్లు మేము నిర్మిస్తాము.',
+      subheadline:
+        'TrioCraft హైదరాబాద్‌లోని డిజైన్ & డెవలప్‌మెంట్ స్టూడియో. మేము మీ వెబ్‌సైట్‌ను నిర్మిస్తాము — మా ప్రమోషన్ టీమ్ మీకు మొదటి కస్టమర్లను తీసుకువస్తుంది.',
+      ctaPrimary: 'ఉచిత కోట్ పొందండి',
+      ctaWork: 'మా ప్రాజెక్టులు చూడండి',
+      ctaDemos: 'లైవ్ డెమోలు',
     },
     pricing: {
       badge: 'పారదర్శక ప్యాకేజీలు',
