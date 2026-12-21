@@ -162,7 +162,7 @@ export const ContactForm: React.FC = () => {
                 phone: '',
                 company: '',
                 service: '',
-                budget: 'Not sure yet — need consultation',
+                budget: '',
                 message: ''
               });
             }}
@@ -282,6 +282,9 @@ export const ContactForm: React.FC = () => {
                 aria-invalid={!!errors.service}
               >
                 <option value="">-- Choose a service --</option>
+                <option value="Restaurant Website">Restaurant Website</option>
+                <option value="Clinic Website">Clinic Website</option>
+                <option value="Puja Portal">Puja Portal</option>
                 {SERVICES.map(srv => (
                   <option key={srv.id} value={srv.id}>
                     {srv.title}
