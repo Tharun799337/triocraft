@@ -64,23 +64,21 @@ export const TrioCraftChatbot: React.FC = () => {
     if (phoneMatch) {
       const phone = phoneMatch[1].trim();
       const nameGuess = trimmed.replace(phoneMatch[0], '').replace(/[,:-]/g, '').trim() || 'Chatbot Visitor';
-      try {
-        const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000';
-        await fetch(`${apiBase}/api/contacts`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: nameGuess,
-            email: '',
-            phone,
-            service: 'Chatbot Lead',
-            message: `Captured via live chatbot: ${trimmed}`,
-            tag: 'CHATBOT',
-          }),
-        });
-      } catch {
+      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+      fetch(`${apiBase}/api/contacts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: nameGuess,
+          email: '',
+          phone,
+          service: 'Chatbot Lead',
+          message: `Captured via live chatbot: ${trimmed}`,
+          tag: 'CHATBOT',
+        }),
+      }).catch(() => {
         // Non-blocking fallback
-      }
+      });
       setMessages((prev) => [
         ...prev,
         {
