@@ -173,14 +173,14 @@ export const TrioCraftChatbot: React.FC = () => {
           </div>
 
           {/* Messages */}
-          <div className="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs">
+          <div className="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs bg-white">
             {messages.map((m, i) => (
               <div
                 key={i}
                 className={`p-2.5 rounded-xl leading-relaxed ${
                   m.sender === 'bot'
-                    ? 'bg-linen/10 text-sand mr-6'
-                    : 'bg-sage-ink text-linen ml-6'
+                    ? 'bg-panel text-forest border border-line mr-6'
+                    : 'bg-forest-deep text-linen ml-6'
                 }`}
               >
                 {m.text}
@@ -189,18 +189,18 @@ export const TrioCraftChatbot: React.FC = () => {
           </div>
 
           {/* Quick Actions */}
-          <div className="px-3 pb-2 flex flex-wrap gap-1.5">
+          <div className="px-3 pb-2 flex flex-wrap gap-1.5 bg-white">
             <a
               href="/#pricing"
               onClick={() => setOpen(false)}
-              className="px-2.5 py-1 rounded-full bg-linen/10 hover:bg-linen/20 text-[11px] font-medium"
+              className="px-2.5 py-1 rounded-full bg-panel border border-line text-forest hover:border-clay text-[11px] font-medium"
             >
               See Packages
             </a>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="px-2.5 py-1 rounded-full bg-clay-ink/20 text-sand hover:bg-clay-ink/30 text-[11px] font-medium inline-flex items-center gap-1"
+              className="px-2.5 py-1 rounded-full bg-clay-tint border border-sand text-clay-ink hover:opacity-90 text-[11px] font-medium inline-flex items-center gap-1"
             >
               <span>Get a Free Quote</span>
               <ArrowRight className="w-3 h-3" />
@@ -209,7 +209,7 @@ export const TrioCraftChatbot: React.FC = () => {
               href={SITE_WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 rounded-full bg-sage-ink/20 text-sand hover:bg-sage-ink/30 text-[11px] font-medium inline-flex items-center gap-1"
+              className="px-2.5 py-1 rounded-full bg-sage-tint border border-sand text-sage-ink hover:opacity-90 text-[11px] font-medium inline-flex items-center gap-1"
             >
               <MessageCircle className="w-3 h-3" />
               <span>Chat on WhatsApp</span>
@@ -217,13 +217,13 @@ export const TrioCraftChatbot: React.FC = () => {
           </div>
 
           {/* Input */}
-          <form data-triocraft-chat-form onSubmit={handleSend} className="p-2.5 border-t border-linen/10 flex gap-2">
+          <form data-triocraft-chat-form onSubmit={handleSend} className="p-2.5 border-t border-line bg-white flex gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question or share Name, WhatsApp..."
-              className="flex-1 bg-linen/10 border border-linen/15 rounded-xl px-3 py-2 text-xs text-linen placeholder-sand focus:outline-none focus:border-sage"
+              className="flex-1 bg-panel border border-line rounded-xl px-3 py-2 text-xs text-forest placeholder-muted focus:outline-none focus:border-sage"
             />
             <button
               type="button"
@@ -231,7 +231,7 @@ export const TrioCraftChatbot: React.FC = () => {
               aria-label="Voice input"
               title={listening ? 'Listening...' : 'Speak'}
               className={`p-2 rounded-xl cursor-pointer transition-colors ${
-                listening ? 'bg-clay-ink text-linen animate-pulse' : 'bg-linen/10 text-sand hover:text-linen'
+                listening ? 'bg-clay-ink text-linen animate-pulse' : 'bg-panel border border-line text-forest hover:border-clay'
               }`}
             >
               <Mic className="w-4 h-4" />
@@ -241,7 +241,7 @@ export const TrioCraftChatbot: React.FC = () => {
               onClick={() => setVoiceEnabled((v) => !v)}
               aria-label="Toggle voice reply"
               title={voiceEnabled ? 'Voice reply on' : 'Voice reply off'}
-              className="p-2 rounded-xl bg-linen/10 text-sand hover:text-linen cursor-pointer"
+              className="p-2 rounded-xl bg-panel border border-line text-forest hover:border-clay cursor-pointer"
             >
               {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
