@@ -5,7 +5,7 @@
   --color-sage: #6B7F5B;
   --color-sand: #D9C9B2;
   --color-clay: #C96F4F;
-  --color-linen: #F8F6EE;
+  --color-linen: #FFFFFF;
 
   --color-forest-deep: color-mix(in srgb, var(--color-forest) 82%, black);
   --color-sage-ink: color-mix(in srgb, var(--color-sage) 62%, var(--color-forest));
