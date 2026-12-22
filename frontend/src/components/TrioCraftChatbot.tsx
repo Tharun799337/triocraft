@@ -151,22 +151,22 @@ export const TrioCraftChatbot: React.FC = () => {
           <span className="hidden sm:inline text-xs font-semibold">AI Demo Chat</span>
         </button>
       ) : (
-        <div className="w-80 sm:w-96 rounded-2xl bg-forest-deep text-linen border border-linen/15 shadow-2xl overflow-hidden flex flex-col">
+        <div className="w-80 sm:w-96 rounded-2xl bg-white text-forest border border-line shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
-          <div className="p-3.5 bg-gradient-to-r from-sage-ink/30 to-clay-ink/20 border-b border-linen/10 flex items-start justify-between gap-2">
+          <div className="p-3.5 bg-panel border-b border-line flex items-start justify-between gap-2">
             <div>
-              <div className="flex items-center gap-1.5 text-sm font-bold">
-                <Bot className="w-4 h-4 text-sand" />
+              <div className="flex items-center gap-1.5 text-sm font-bold text-forest">
+                <Bot className="w-4 h-4 text-clay-ink" />
                 <span>TrioCraft Assistant</span>
               </div>
-              <p className="text-[11px] text-sand mt-0.5">
+              <p className="text-[11px] text-muted mt-0.5">
                 Try me — this is a live demo of the chatbots we build for clients.
               </p>
             </div>
             <button
               onClick={() => setOpen(false)}
               aria-label="Close chatbot"
-              className="p-1 rounded-lg text-sand hover:text-linen hover:bg-linen/10 cursor-pointer"
+              className="p-1 rounded-lg text-muted hover:text-forest hover:bg-line/30 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
