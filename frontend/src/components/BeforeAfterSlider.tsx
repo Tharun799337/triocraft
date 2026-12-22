@@ -5,7 +5,6 @@ export const BeforeAfterSlider: React.FC = () => {
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const hasAutoPlayedRef = useRef(false);
   const userInteractedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
 
@@ -33,10 +32,8 @@ export const BeforeAfterSlider: React.FC = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (!entry?.isIntersecting || hasAutoPlayedRef.current || userInteractedRef.current) return;
-
-        hasAutoPlayedRef.current = true;
-        observer.disconnect();
+        if (!entry?.isIntersecting || userInteractedRef.current) return;
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
 
         // Keyframes: centre (50) -> Before (88, pause 700ms) -> After (12, pause 700ms) -> centre (50)
         const segments: Array<{ from: number; to: number; duration: number }> = [
