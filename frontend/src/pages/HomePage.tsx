@@ -4,7 +4,6 @@ import { LuxuryHero } from '../components/LuxuryHero';
 import { HeroDemoStrip } from '../components/HeroDemoStrip';
 import { BuildPromoteSection } from '../components/BuildPromoteSection';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
-import { ProjectShowcase } from '../components/ProjectShowcase';
 import { PricingSection } from '../components/PricingSection';
 import { AgencyTestimonials } from '../components/AgencyTestimonials';
 import { WhyTrioCraftStrip } from '../components/WhyTrioCraftStrip';
@@ -128,7 +127,7 @@ export const HomePage: React.FC = () => {
         <PricingSection />
 
         {/* 5. Projects */}
-        <ProjectShowcase />
+
 
         {/* 6. Testimonials */}
         <AgencyTestimonials />
