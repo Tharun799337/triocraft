@@ -5,7 +5,6 @@ import { HeroDemoStrip } from '../components/HeroDemoStrip';
 import { BuildPromoteSection } from '../components/BuildPromoteSection';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ProjectShowcase } from '../components/ProjectShowcase';
-import { AgencyServices } from '../components/AgencyServices';
 import { PricingSection } from '../components/PricingSection';
 import { AgencyTestimonials } from '../components/AgencyTestimonials';
 import { WhyTrioCraftStrip } from '../components/WhyTrioCraftStrip';
@@ -72,9 +71,6 @@ export const HomePage: React.FC = () => {
         {/* 2. Build + Promote */}
         <BuildPromoteSection />
         <BeforeAfterSlider />
-
-        {/* 3. Services */}
-        <AgencyServices />
 
         {/* Who We Build For */}
         <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12">
